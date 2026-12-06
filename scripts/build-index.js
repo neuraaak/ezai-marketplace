@@ -24,7 +24,7 @@ function buildIndex() {
       name: 'ezai-marketplace',
       version: PKG_VERSION,
       description: 'Marketplace of AI skills for developers',
-      owner: { name: 'ezai', email: 'floriansalort@gmail.com' },
+      owner: { name: 'ezai', email: 'floriansalort@outlook.fr' },
       updatedAt: today(),
       plugins: [],
     };
@@ -54,7 +54,7 @@ function buildIndex() {
     name: 'ezai-marketplace',
     version: PKG_VERSION,
     description: 'Curated marketplace of AI skills for senior developers (Python / JS/TS)',
-    owner: { name: 'ezai', email: 'floriansalort@gmail.com' },
+    owner: { name: 'ezai', email: 'floriansalort@outlook.fr' },
     updatedAt: today(),
     plugins: entries,
   };
