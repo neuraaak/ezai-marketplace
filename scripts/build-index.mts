@@ -1,22 +1,45 @@
 #!/usr/bin/env node
-'use strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { findPluginDirs } from './lib/find-plugins.mts';
 
-const fs = require('node:fs');
-const path = require('node:path');
-const { findPluginDirs } = require('./lib/find-plugins');
+type Json = Record<string, unknown>;
 
-const ROOT = path.resolve(__dirname, '..');
+interface CatalogueEntry {
+  name: string;
+  description: string;
+  source: string;
+  category: string;
+  version?: string;
+  author?: unknown;
+  capabilities?: unknown;
+  composes?: unknown;
+}
+
+interface Assertion {
+  id?: string;
+  type?: string;
+  value?: unknown;
+}
+
+interface EvalCase {
+  id?: unknown;
+  prompt?: unknown;
+  assertions?: Assertion[];
+}
+
+const ROOT = path.resolve(import.meta.dirname, '..');
 const PLUGINS_DIR = path.join(ROOT, 'plugins');
 const { version: PKG_VERSION } = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')
 );
 const OUTPUT = path.join(ROOT, '.claude-plugin', 'marketplace.json');
 
-function today() {
+function today(): string {
   return new Date().toISOString().split('T')[0];
 }
 
-function buildIndex() {
+function buildIndex(): Json & { plugins: CatalogueEntry[] } {
   if (!fs.existsSync(PLUGINS_DIR)) {
     console.info('Dossier plugins/ introuvable. Catalogue vide généré.');
     return {
@@ -35,7 +58,7 @@ function buildIndex() {
       const pluginJsonPath = path.join(pluginDir, '.claude-plugin', 'plugin.json');
       const meta = JSON.parse(fs.readFileSync(pluginJsonPath, 'utf8'));
       const relSource = path.relative(ROOT, pluginDir).replaceAll('\\', '/');
-      const entry = {
+      const entry: CatalogueEntry = {
         name: meta.name,
         description: meta.description || '',
         source: `./${relSource}`,
@@ -60,7 +83,7 @@ function buildIndex() {
   };
 }
 
-const VALID_ASSERTION_TYPES = new Set([
+const VALID_ASSERTION_TYPES = new Set<string | undefined>([
   'contains',
   'regex',
   'not_contains',
@@ -70,8 +93,8 @@ const VALID_ASSERTION_TYPES = new Set([
 
 // Chaque niveau retourne ses messages au lieu d'incrémenter un compteur partagé :
 // le comptage et l'affichage restent à la charge de validateEvals.
-function validateAssertion(a, loc) {
-  const warnings = [];
+function validateAssertion(a: Assertion, loc: string): string[] {
+  const warnings: string[] = [];
   if (!VALID_ASSERTION_TYPES.has(a.type)) {
     warnings.push(
       `${loc} assertion "${a.id ?? '?'}" : type "${a.type}" inconnu (valides : ${[...VALID_ASSERTION_TYPES].join(', ')})`
@@ -83,9 +106,9 @@ function validateAssertion(a, loc) {
   return warnings;
 }
 
-function validateEval(ev, prefix) {
+function validateEval(ev: EvalCase, prefix: string): string[] {
   const loc = `${prefix}#${ev.id ?? '?'}`;
-  const warnings = [];
+  const warnings: string[] = [];
   if (typeof ev.id !== 'number') warnings.push(`${loc} : id doit être un number`);
   if (typeof ev.prompt !== 'string' || ev.prompt.trim() === '') {
     warnings.push(`${loc} : prompt manquant`);
@@ -98,15 +121,15 @@ function validateEval(ev, prefix) {
   return warnings;
 }
 
-function validateEvalFile(filePath, prefix) {
-  let data;
+function validateEvalFile(filePath: string, prefix: string): string[] {
+  let data: { skill_name?: unknown; evals?: EvalCase[] };
   try {
     data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
   } catch {
     return [`${prefix} : JSON invalide`];
   }
 
-  const warnings = [];
+  const warnings: string[] = [];
   if (typeof data.skill_name !== 'string') {
     warnings.push(`${prefix} : champ skill_name manquant ou non-string`);
   }
@@ -117,15 +140,15 @@ function validateEvalFile(filePath, prefix) {
 
   for (const ev of data.evals) warnings.push(...validateEval(ev, prefix));
 
-  if (data.skill_name && !data.skill_name.startsWith('ezai-')) {
+  if (typeof data.skill_name === 'string' && !data.skill_name.startsWith('ezai-')) {
     warnings.push(`${prefix} : skill_name "${data.skill_name}" ne commence pas par "ezai-"`);
   }
   return warnings;
 }
 
-function validateEvals(pluginsDir) {
+function validateEvals(pluginsDir: string): void {
   if (!fs.existsSync(pluginsDir)) return;
-  const warnings = [];
+  const warnings: string[] = [];
 
   for (const pluginDir of findPluginDirs(pluginsDir)) {
     const evalsDir = path.join(pluginDir, 'evals');

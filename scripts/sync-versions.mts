@@ -1,11 +1,9 @@
 #!/usr/bin/env node
-'use strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { findPluginDirs } from './lib/find-plugins.mts';
 
-const fs = require('node:fs');
-const path = require('node:path');
-const { findPluginDirs } = require('./lib/find-plugins');
-
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(import.meta.dirname, '..');
 const PLUGINS_DIR = path.join(ROOT, 'plugins');
 const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 

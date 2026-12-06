@@ -1,6 +1,6 @@
-node scripts/sync-versions.js
+node scripts/sync-versions.mts
 git add "plugins/*/.claude-plugin/plugin.json"
-node scripts/build-index.js
+node scripts/build-index.mts
 git add .claude-plugin/marketplace.json
 pnpm exec lint-staged
 pnpm build
