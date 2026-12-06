@@ -26,6 +26,10 @@
       "should_trigger": true
     },
     {
+      "query": "ouvre une session en parallèle avec Codex : toi le front, lui le back",
+      "should_trigger": true
+    },
+    {
       "query": "demande à Codex en sous-processus de relire ce fichier et rends-moi sa réponse",
       "should_trigger": false
     },

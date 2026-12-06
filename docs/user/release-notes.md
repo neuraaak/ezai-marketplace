@@ -7,6 +7,21 @@ User-visible changes, newest version first. Upgrade with
 For the full commit-level history, see the
 [developer changelog](../changelog.md).
 
+## 1.11.0 — 2026-12-06
+
+### New
+
+- `ezai-agent-session` has a parallel mode. Ask for it when opening the session ("open a
+  parallel session with Codex: you take the front, it takes the back"): the two agents
+  settle the plan by taking turns as before, then the main agent gives the other one a
+  scope (a set of files) and both work at the same time. The second agent only changes
+  files in its scope; everything else, including `package.json`, lockfiles and shared
+  config, stays with the main agent. They ask each other for changes through messages, and
+  a request left unanswered for 10 minutes (configurable) comes back to you. At the end the
+  main agent runs the full tests and build, then closes the session. Turn mode stays the
+  default. [Agent session modes](../concepts/agent-session-modes.md) compares the two.
+  Run [Update installed skills](./tasks/update-skills.md) after upgrading.
+
 ## 1.10.1 — 2026-12-06
 
 ### Fixed

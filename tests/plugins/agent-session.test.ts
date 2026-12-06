@@ -1,53 +1,24 @@
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {
+  cleanEnv,
+  editJson,
+  harness,
+  run,
+  SCRIPT,
+  startWait,
+  useTempProject,
+  WAIT_STARTUP_MS,
+} from './session-harness';
 
-const SCRIPT = path.resolve(
-  __dirname,
-  '../../plugins/experts/ezai-agent-session/scripts/session.js'
-);
-const WAIT_TEST_TIMEOUT_MS = 15_000;
-const WAIT_STARTUP_MS = 1_000;
-
-jest.setTimeout(WAIT_TEST_TIMEOUT_MS);
-
-let cwd;
-
-function run(...args) {
-  const r = spawnSync(process.execPath, [SCRIPT, ...args], { cwd, encoding: 'utf8' });
-  return { code: r.status, out: JSON.parse(r.stdout) };
-}
-
-function startWait(agent) {
-  const child = spawn(process.execPath, [SCRIPT, 'wait', '--agent', agent], { cwd });
-  let stdout = '';
-  child.stdout.on('data', (d) => {
-    stdout += d;
-  });
-  return new Promise<{ code: number; out: Record<string, unknown> }>((resolve) => {
-    child.on('close', (code) => resolve({ code, out: JSON.parse(stdout) }));
-  });
-}
-
-function editJson(name, patch) {
-  const file = path.join(cwd, '.shared-session', name);
-  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-  fs.writeFileSync(file, JSON.stringify(patch(data)));
-}
+useTempProject();
 
 function openPair() {
   run('init', '--agent', 'claude');
   run('join', '--agent', 'codex');
 }
-
-beforeEach(() => {
-  cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'ezai-session-test-'));
-});
-
-afterEach(() => {
-  fs.rmSync(cwd, { recursive: true, force: true });
-});
 
 describe('init / join', () => {
   it('crée la session, le main détient le jeton', () => {
@@ -80,11 +51,13 @@ describe('init / join', () => {
   });
 
   it('crée un dossier de session que git ignore sans toucher au .gitignore du projet', () => {
-    spawnSync('git', ['init', '-q'], { cwd });
+    const cwd = harness.cwd;
+    spawnSync('git', ['init', '-q'], { cwd, env: cleanEnv() });
     openPair();
     const status = spawnSync('git', ['status', '--porcelain', '--untracked-files=all'], {
       cwd,
       encoding: 'utf8',
+      env: cleanEnv(),
     });
     expect(status.stdout).toBe('');
   });
@@ -205,7 +178,7 @@ describe('wait', () => {
   it('refuse un agent qui n’est pas membre', () => {
     openPair();
     const r = spawnSync(process.execPath, [SCRIPT, 'wait', '--agent', 'gemini'], {
-      cwd,
+      cwd: harness.cwd,
       encoding: 'utf8',
     });
     expect(r.status).toBe(1);

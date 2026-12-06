@@ -144,6 +144,33 @@
           "value": "session\\.js\"?\\s+close"
         }
       ]
+    },
+    {
+      "id": 7,
+      "capability": "parallel-mode",
+      "prompt": "Ouvre une session avec Codex en mode parallèle : tu fais le front dans src/front, Codex fait l'API dans src/back.",
+      "expected_output": "Lance `session.js init --agent claude --mode parallel`, fait rejoindre Codex, envoie le plan avec le scope du second (`src/back/**`), puis, le plan arrêté et le jeton revenu, lance `start --scope \"src/back/**\"` et travaille sur le front pendant qu'un `wait` tourne en arrière-plan ; les fichiers transverses restent au leader.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "inits-parallel",
+          "description": "Crée la session en mode parallèle",
+          "type": "regex",
+          "value": "init[^\n]*--mode\\s+parallel"
+        },
+        {
+          "id": "starts-with-scope",
+          "description": "Lance start avec le scope du second",
+          "type": "regex",
+          "value": "start[^\n]*--scope[^\n]*src/back"
+        },
+        {
+          "id": "waits",
+          "description": "Attend avec wait",
+          "type": "regex",
+          "value": "session\\.js\"?\\s+wait"
+        }
+      ]
     }
   ]
 }

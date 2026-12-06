@@ -8,7 +8,7 @@ const tseslint = require('typescript-eslint');
 module.exports = [
   security.configs.recommended,
   {
-    files: ['**/*.ts'],
+    files: ['**/*.ts', '**/*.mts'],
     languageOptions: { parser: tseslint.parser },
   },
   {

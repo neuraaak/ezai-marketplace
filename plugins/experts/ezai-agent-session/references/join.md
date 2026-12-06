@@ -8,7 +8,8 @@ steps the plan gives you, and you review.
      try another name.
    - `ALREADY_JOINED` → you are resuming: go straight to step 2.
 2. **Enter the loop** in `protocol.md`. Your first `TOKEN_RECEIVED` carries the
-   plan.
+   plan. In a parallel session, the plan must give you a scope; once main runs
+   `start`, follow `parallel.md`.
 
 ## The plan
 

@@ -3,9 +3,10 @@
   "compilerOptions": {
     "rootDir": ".",
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["node", "jest"],
     "strict": false,
     "noUncheckedIndexedAccess": false
   },
-  "include": ["src", "tests"]
+  "include": ["src", "tests", "scripts"]
 }
