@@ -18,6 +18,17 @@ token. Ending it is the one thing that takes you out of the session: the other
 agent would then report you as silent and the user would have to bring you
 back.
 
+## Parallel mode
+
+You cannot be interrupted while you work, so do not wait on a process during
+the parallel phase. Run `inbox` between your steps, and handle what it returns
+before the next step; a non-empty `unanswered` in the result goes to the user.
+
+- As **second**: when your part is done and you have sent `done`, go back to
+  waiting as above until `SESSION_CLOSED`.
+- As **leader**: when your part is done, wait as above for the second's `done`
+  (`MESSAGE_RECEIVED`, then `inbox`), then finish as `parallel.md` says.
+
 ## Sandbox
 
 The runtime only reads and writes `.shared-session/` in the project, which the

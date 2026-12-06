@@ -11,6 +11,8 @@ turn has ended — so you can end your turn while you wait.
 - When it exits, read its single JSON line and act on it (`protocol.md`).
 - Start a new `wait` after every `handoff`, and after `init` (to catch the
   join).
+- In parallel mode, keep one `wait` running in the background while you work,
+  and start a new one after each `inbox`.
 
 ## Permissions
 

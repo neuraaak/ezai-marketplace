@@ -7,6 +7,7 @@ All paths below are written from this `references/` root.
 | `protocol.md`            | Always                         | Session files, commands, the turn loop, every exit code         |
 | `create.md`              | You open the session (main)    | Init, getting the other agent in, the plan, closing             |
 | `join.md`                | You join a session (assistant) | Join, the single plan revision, signalling the end of your part |
+| `parallel.md`            | The session runs in parallel   | Scopes, start, messages, inbox, check, the leader's close       |
 | `clients/claude-code.md` | You run in Claude Code         | Waiting in the background, permissions                          |
 | `clients/codex.md`       | You run in Codex               | Waiting on a persistent process, sandbox                        |
 
