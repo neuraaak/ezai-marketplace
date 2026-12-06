@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/ezai-marketplace?style=flat&logo=npm&logoColor=white)](https://www.npmjs.com/package/ezai-marketplace)
 [![node versions](https://img.shields.io/node/v/ezai-marketplace?style=flat&logo=nodedotjs&logoColor=white)](https://www.npmjs.com/package/ezai-marketplace)
 [![CI](https://img.shields.io/github/actions/workflow/status/neuraaak/ezai-marketplace/01-ci.yml?style=flat&label=ci&logo=githubactions&logoColor=white)](https://github.com/neuraaak/ezai-marketplace/actions/workflows/01-ci.yml)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue?style=flat&logo=materialformkdocs&logoColor=white)](https://neuraaak.github.io/ezai-marketplace/)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue?style=flat&logo=vitepress&logoColor=white)](https://neuraaak.github.io/ezai-marketplace/)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat&logo=github&logoColor=white)](https://github.com/neuraaak/ezai-marketplace/blob/main/LICENSE)
 [![package manager](https://img.shields.io/badge/package%20manager-pnpm-F69220?style=flat&logo=pnpm&logoColor=white)](https://pnpm.io/)
 [![linter](https://img.shields.io/badge/linter-biome-60A5FA?style=flat&logo=biome&logoColor=white)](https://biomejs.dev/)
@@ -29,8 +29,8 @@ npm install -g ezai-marketplace
 ### From git (no registry needed)
 
 ```bash
-# Pin a tag (recommended)
-npm install -g "git+https://github.com/neuraaak/ezai-marketplace.git#v1.6.3"
+# Latest v1 release (recommended)
+npm install -g "git+https://github.com/neuraaak/ezai-marketplace.git#v1-latest"
 
 # Short form (latest default branch)
 npm install -g github:neuraaak/ezai-marketplace
@@ -105,7 +105,7 @@ Complete documentation is available at **[neuraaak.github.io/ezai-marketplace](h
 | ----------------------------------------------------------------------------------- | ------------ | ------------------------------------------------- |
 | **[User Guide](https://neuraaak.github.io/ezai-marketplace/user/)**                 | End users    | Get started, task guides, troubleshooting, FAQ    |
 | **[Release Notes](https://neuraaak.github.io/ezai-marketplace/user/release-notes)** | End users    | What changed in each version, and what to redo    |
-| **[Getting Started](https://neuraaak.github.io/ezai-marketplace/getting-started/)** | Contributors | Every installation route, including from a clone  |
+| **[Developer setup](https://neuraaak.github.io/ezai-marketplace/getting-started/)** | Contributors | Every installation route, including from a clone  |
 | **[CLI Reference](https://neuraaak.github.io/ezai-marketplace/cli/)**               | Contributors | All commands, options, and flags                  |
 | **[Available Skills](https://neuraaak.github.io/ezai-marketplace/skills/)**         | Contributors | Catalogue of skills with descriptions             |
 | **[Concepts](https://neuraaak.github.io/ezai-marketplace/concepts/)**               | Contributors | How installation works, and the design trade-offs |
