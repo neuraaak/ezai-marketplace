@@ -196,6 +196,7 @@ function handoff() {
   const agent = agentArg();
   const to = agentArg('to');
   const session = loadSession(agent);
+  if (!session.assistant) throw new Fail('aucun assistant n’a rejoint : lancer wait d’abord');
   if (to === agent || (to !== session.main && to !== session.assistant))
     throw new Fail(`destinataire invalide : ${to}`);
   if (!MESSAGE_TYPES.includes(values.type))

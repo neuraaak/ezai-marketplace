@@ -130,6 +130,13 @@ describe('handoff / claim', () => {
     expect(run('handoff', ...args).code).toBe(1);
   });
 
+  it('refuse un handoff avant le join et renvoie vers wait', () => {
+    run('init', '--agent', 'claude');
+    const r = run('handoff', '--agent', 'claude', '--to', 'codex', '--summary', 'x');
+    expect(r.code).toBe(1);
+    expect(r.out.error).toMatch(/wait/);
+  });
+
   it('refuse un handoff avant claim', () => {
     openPair();
     run('handoff', '--agent', 'claude', '--to', 'codex', '--summary', 'x');
