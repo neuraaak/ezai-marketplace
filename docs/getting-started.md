@@ -1,6 +1,6 @@
-# Getting started
+# Developer setup
 
-Install ezai-marketplace and run your first skill installation in under two minutes.
+Every way to install ezai-marketplace, including from a clone, for contributors and restricted environments. If you only want the skills, follow the [user guide](./user/get-started.md) instead.
 
 ## 🔧 Prerequisites
 
@@ -21,8 +21,8 @@ npm install -g ezai-marketplace
 **From git** (no registry needed):
 
 ```bash
-# Pin a tag (recommended)
-npm install -g "git+https://github.com/neuraaak/ezai-marketplace.git#v1.6.3"
+# Latest v1 release (recommended)
+npm install -g "git+https://github.com/neuraaak/ezai-marketplace.git#v1-latest"
 
 # Short form
 npm install -g github:neuraaak/ezai-marketplace

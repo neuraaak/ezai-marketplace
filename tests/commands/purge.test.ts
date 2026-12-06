@@ -1,7 +1,7 @@
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const { runPurge, collectManagedSkills } = require('../../src/commands/purge');
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { collectManagedSkills, runPurge } from '../../src/commands/purge';
 
 const originalAllowedRoot = process.env.EZAI_ALLOWED_DEST_ROOT;
 beforeAll(() => {
@@ -71,7 +71,7 @@ describe('runPurge', () => {
   });
 
   const catalogue = {
-    fetchCatalogue: async () => ({ plugins: [{ name: 'ezai-docs-writer' }] }),
+    fetchCatalogue: async () => ({ plugins: [{ name: 'ezai-docs-writer', description: '' }] }),
   };
 
   function options(platform) {

@@ -30,7 +30,7 @@ export default defineVersionedConfig(
 
     // Version-switcher dropdown — the VitePress analogue of mike. latestVersion must equal package.json version.
     versioning: {
-      latestVersion: '1.10.0',
+      latestVersion: '1.10.1',
     },
 
     themeConfig: {
@@ -41,7 +41,7 @@ export default defineVersionedConfig(
 
       nav: [
         { text: 'User guide', link: '/user/' },
-        { text: 'Getting Started', link: '/getting-started' },
+        { text: 'Developer setup', link: '/getting-started' },
         { text: 'CLI Reference', link: '/cli/' },
         { text: 'Skills', link: '/skills/' },
         { text: 'Concepts', link: '/concepts/' },
@@ -63,8 +63,8 @@ export default defineVersionedConfig(
             ],
           },
           {
-            text: 'Tutorial',
-            items: [{ text: 'Getting Started', link: '/getting-started' }],
+            text: 'Developer reference',
+            items: [{ text: 'Developer setup', link: '/getting-started' }],
           },
           {
             text: 'Reference',

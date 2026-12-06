@@ -1,7 +1,7 @@
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const { spawn, spawnSync } = require('node:child_process');
+import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 const SCRIPT = path.resolve(
   __dirname,
@@ -25,7 +25,7 @@ function startWait(agent) {
   child.stdout.on('data', (d) => {
     stdout += d;
   });
-  return new Promise((resolve) => {
+  return new Promise<{ code: number; out: Record<string, unknown> }>((resolve) => {
     child.on('close', (code) => resolve({ code, out: JSON.parse(stdout) }));
   });
 }
@@ -128,6 +128,13 @@ describe('handoff / claim', () => {
   ])('refuse un handoff %s', (_, args) => {
     openPair();
     expect(run('handoff', ...args).code).toBe(1);
+  });
+
+  it('refuse un handoff avant le join et renvoie vers wait', () => {
+    run('init', '--agent', 'claude');
+    const r = run('handoff', '--agent', 'claude', '--to', 'codex', '--summary', 'x');
+    expect(r.code).toBe(1);
+    expect(r.out.error).toMatch(/wait/);
   });
 
   it('refuse un handoff avant claim', () => {

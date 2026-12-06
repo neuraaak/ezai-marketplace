@@ -1,18 +1,19 @@
-const fs = require('node:fs');
-const path = require('node:path');
-const { resolveAgentsSkillsDir, resolvePlatforms } = require('../platforms');
-const { unlinkFromPlatforms } = require('./uninstall');
+import fs from 'node:fs';
+import path from 'node:path';
+import { resolveAgentsSkillsDir, resolvePlatforms } from '../platforms';
+import type { CatalogueSource, Platform, TargetOptions } from '../types';
+import { unlinkFromPlatforms } from './uninstall';
 
-const MANAGED_PREFIX = 'ezai-';
+export const MANAGED_PREFIX = 'ezai-';
 
 // Recense tous les skills « gérés » (préfixe ezai-) actuellement présents, qu'ils
 // soient encore dans le catalogue ou devenus obsolètes (renommés / retirés). On
 // scanne .agents/skills/ ET chaque dossier skills/ de plateforme pour attraper
 // aussi un symlink dont la cible .agents a déjà disparu.
-function collectManagedSkills(agentsSkillsDir, platformDirs) {
-  const managed = new Set();
+export function collectManagedSkills(agentsSkillsDir: string, platformDirs: Platform[]): string[] {
+  const managed = new Set<string>();
 
-  const scan = (dir) => {
+  const scan = (dir: string): void => {
     if (!fs.existsSync(dir)) return;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       if (entry.name.startsWith(MANAGED_PREFIX)) managed.add(entry.name);
@@ -27,7 +28,7 @@ function collectManagedSkills(agentsSkillsDir, platformDirs) {
   return [...managed].sort((a, b) => a.localeCompare(b));
 }
 
-async function runPurge(options, catalogue) {
+export async function runPurge(options: TargetOptions, catalogue: CatalogueSource): Promise<void> {
   const agentsSkillsDir = resolveAgentsSkillsDir(options.dest);
   const platformDirs = options._platformDirs || resolvePlatforms(options);
 
@@ -59,5 +60,3 @@ async function runPurge(options, catalogue) {
   const label = stale.length === 1 ? `"${stale[0]}"` : `${stale.length} skills obsolètes`;
   console.info(`\n${label} purgé(s).\n`);
 }
-
-module.exports = { runPurge, collectManagedSkills, MANAGED_PREFIX };

@@ -1,0 +1,53 @@
+{
+  "skill_name": "ezai-project-quality",
+  "triggers": [
+    {
+      "query": "write tests for this date parsing function",
+      "should_trigger": true
+    },
+    {
+      "query": "ajoute une validation de schéma sur le body de cet endpoint avec Zod",
+      "should_trigger": true
+    },
+    {
+      "query": "est-ce que cette entrée utilisateur est bien assainie avant la requête SQL ?",
+      "should_trigger": true
+    },
+    {
+      "query": "où est-ce que je dois stocker ma clé API, là elle est en dur dans le code",
+      "should_trigger": true
+    },
+    {
+      "query": "add property-based tests with Hypothesis to the tokenizer",
+      "should_trigger": true
+    },
+    {
+      "query": "durcis ce endpoint d'upload de fichiers",
+      "should_trigger": true
+    },
+    {
+      "query": "how should I test this module that calls an external HTTP API?",
+      "should_trigger": true
+    },
+    {
+      "query": "mon pipeline GitLab ne lance pas les tests en parallèle",
+      "should_trigger": false
+    },
+    {
+      "query": "configure ruff et mypy dans pyproject.toml",
+      "should_trigger": false
+    },
+    {
+      "query": "ce traitement est trop lent, accélère-le",
+      "should_trigger": false
+    },
+    {
+      "query": "audite toute la documentation du site",
+      "should_trigger": false
+    },
+    {
+      "query": "remets les méthodes de cette classe dans l'ordre constructeur puis public puis privé",
+      "should_trigger": false
+    }
+  ]
+}

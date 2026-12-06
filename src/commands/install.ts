@@ -1,27 +1,33 @@
-const fs = require('node:fs');
-const path = require('node:path');
-const { DEFAULT_PLATFORMS, resolveAgentsSkillsDir, resolvePlatforms } = require('../platforms');
+import fs from 'node:fs';
+import path from 'node:path';
+import { DEFAULT_PLATFORMS, resolveAgentsSkillsDir, resolvePlatforms } from '../platforms';
+import type { CatalogueSource, Platform, Plugin, TargetOptions } from '../types';
+
+interface RuntimeFile {
+  src: string;
+  dest: string;
+}
 
 // Entrées (fichier ou dossier) à la racine d'un plugin qui sont copiées chez
 // l'utilisateur. Tout le reste (`.claude-plugin/`, `evals/`, `graphify-out/`, …)
 // est outillage dev/CI et n'a aucune utilité au runtime du skill.
-const RUNTIME_INCLUDE = ['SKILL.md', 'references', 'scripts'];
+export const RUNTIME_INCLUDE: readonly string[] = ['SKILL.md', 'references', 'scripts'];
 
-function assertSafeRelPath(p) {
+export function assertSafeRelPath(p: unknown): asserts p is string {
   if (typeof p !== 'string' || p.length === 0) throw new Error('chemin invalide');
   if (path.isAbsolute(p) || p.split(/[\\/]/).includes('..')) {
     throw new Error(`chemin non sûr détecté : ${p}`);
   }
 }
 
-function assertSafePluginName(name) {
+export function assertSafePluginName(name: unknown): asserts name is string {
   if (typeof name !== 'string' || !/^ezai-[a-z0-9-]+$/.test(name)) {
     throw new Error(`nom de plugin invalide : ${name}`);
   }
   assertSafeRelPath(name);
 }
 
-function collectFiles(dir, baseDir, result) {
+function collectFiles(dir: string, baseDir: string, result: RuntimeFile[]): void {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
@@ -36,15 +42,18 @@ function collectFiles(dir, baseDir, result) {
 // Construit la liste des fichiers à installer en ne retenant que les entrées
 // présentes dans la whitelist RUNTIME_INCLUDE (fichiers copiés tels quels,
 // dossiers parcourus récursivement).
-function collectRuntimeFiles(pluginDir, include = RUNTIME_INCLUDE) {
-  const files = [];
+export function collectRuntimeFiles(
+  pluginDir: string,
+  include: readonly string[] = RUNTIME_INCLUDE
+): RuntimeFile[] {
+  const files: RuntimeFile[] = [];
   for (const name of include) {
     const entryPath = path.join(pluginDir, name);
-    let stat;
+    let stat: fs.Stats;
     try {
       stat = fs.statSync(entryPath);
     } catch (e) {
-      if (e.code === 'ENOENT') continue;
+      if ((e as NodeJS.ErrnoException).code === 'ENOENT') continue;
       throw e;
     }
     if (stat.isDirectory()) {
@@ -58,14 +67,15 @@ function collectRuntimeFiles(pluginDir, include = RUNTIME_INCLUDE) {
 
 // Libère `dest` avant la pose du lien. Retourne false si la place est prise par
 // un vrai dossier : on ne supprime jamais autre chose qu'un lien.
-function clearLinkTarget(dest, platformName) {
+function clearLinkTarget(dest: string, platformName: string): boolean {
   try {
     fs.readlinkSync(dest);
     fs.rmSync(dest, { recursive: true, force: true });
     return true;
   } catch (e) {
-    if (e.code === 'ENOENT') return true;
-    if (e.code === 'EINVAL') {
+    const code = (e as NodeJS.ErrnoException).code;
+    if (code === 'ENOENT') return true;
+    if (code === 'EINVAL') {
       console.warn(
         `  [warn] ${platformName} : ${dest} est un dossier réel, non remplacé — supprimez-le manuellement si nécessaire`
       );
@@ -75,7 +85,11 @@ function clearLinkTarget(dest, platformName) {
   }
 }
 
-function linkToPlatforms(skillNames, agentsDir, platformDirs = DEFAULT_PLATFORMS) {
+export function linkToPlatforms(
+  skillNames: string[],
+  agentsDir: string,
+  platformDirs: Platform[] = DEFAULT_PLATFORMS
+): void {
   const symlinkType = process.platform === 'win32' ? 'junction' : 'dir';
   let linked = 0;
 
@@ -101,7 +115,7 @@ function linkToPlatforms(skillNames, agentsDir, platformDirs = DEFAULT_PLATFORMS
         linked++;
       } catch (err) {
         console.warn(
-          `  [warn] ${platform.name} : impossible de créer le lien pour ${skillName} — ${err.message}`
+          `  [warn] ${platform.name} : impossible de créer le lien pour ${skillName} — ${(err as Error).message}`
         );
       }
     }
@@ -110,7 +124,7 @@ function linkToPlatforms(skillNames, agentsDir, platformDirs = DEFAULT_PLATFORMS
   if (linked > 0) console.info('');
 }
 
-function resolvePluginDir(plugin) {
+function resolvePluginDir(plugin: Plugin): string {
   const rawSource = plugin.source;
   const pluginRelPath = (
     typeof rawSource === 'string' ? rawSource : rawSource?.path || plugin.path || ''
@@ -119,7 +133,11 @@ function resolvePluginDir(plugin) {
   return path.join(path.resolve(__dirname, '..', '..'), pluginRelPath);
 }
 
-async function runInstall(pluginName, options, catalogue) {
+export async function runInstall(
+  pluginName: string | undefined,
+  options: TargetOptions,
+  catalogue: CatalogueSource
+): Promise<void> {
   const { plugins } = await catalogue.fetchCatalogue();
 
   const targets = pluginName ? plugins.filter((p) => p.name === pluginName) : plugins;
@@ -132,7 +150,7 @@ async function runInstall(pluginName, options, catalogue) {
 
   const agentsSkillsDir = resolveAgentsSkillsDir(options.dest);
   const platformDirs = options._platformDirs || resolvePlatforms(options);
-  const installedNames = [];
+  const installedNames: string[] = [];
 
   // Tout est vérifié avant la première suppression : un catalogue distant peut
   // référencer un plugin absent de ce paquet, et l'install existante doit survivre.
@@ -176,12 +194,3 @@ async function runInstall(pluginName, options, catalogue) {
     installedNames.length === 1 ? `"${installedNames[0]}"` : `${installedNames.length} plugins`;
   console.info(`${label} installé(s) dans ${agentsSkillsDir}\n`);
 }
-
-module.exports = {
-  assertSafeRelPath,
-  assertSafePluginName,
-  runInstall,
-  linkToPlatforms,
-  collectRuntimeFiles,
-  RUNTIME_INCLUDE,
-};

@@ -1,6 +1,6 @@
-const { formatList } = require('../../src/commands/list');
-const { formatSearch } = require('../../src/commands/search');
-const { formatInfo } = require('../../src/commands/info');
+import { formatInfo } from '../../src/commands/info';
+import { formatList } from '../../src/commands/list';
+import { formatSearch } from '../../src/commands/search';
 
 const plugins = [
   { name: 'skill-seo', description: 'Expert SEO', category: 'marketing', version: '1.0.0' },

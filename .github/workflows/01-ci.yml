@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Two consumers only (quality, test): no type-check job in a plain-JS repo,
+  # Two consumers only (quality, test): the type-check runs inside `quality`,
   # and `security` audits the lockfile without installing. The ~3-consumer
   # heuristic would drop this primer; it is kept on purpose, so this chain
   # reads identically to the Python repos that share the 00-04 architecture.
@@ -49,6 +49,11 @@ jobs:
       # pattern rules, so ESLint survives for this one command, and the security
       # job has no separate scanner to run.
       - run: pnpm lint:security
+      - run: pnpm typecheck
+      # dist/ is committed so git installs work with --ignore-scripts: it must
+      # match a fresh build of src/.
+      - name: Verify dist is up to date
+        run: pnpm build:check
       - name: Verify catalogue is up to date
         run: |
           pnpm build-index

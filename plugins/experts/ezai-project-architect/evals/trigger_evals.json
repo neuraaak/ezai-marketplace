@@ -1,0 +1,53 @@
+{
+  "skill_name": "ezai-project-architect",
+  "triggers": [
+    {
+      "query": "comment je devrais structurer ce module de facturation, tout est dans un seul fichier de 900 lignes",
+      "should_trigger": true
+    },
+    {
+      "query": "design a repository layer for the orders table, we use SQLAlchemy",
+      "should_trigger": true
+    },
+    {
+      "query": "est-ce que l'architecture hexagonale vaut le coup pour ce petit service ?",
+      "should_trigger": true
+    },
+    {
+      "query": "quel pattern pour créer des exporters PDF, CSV et Excel sans un gros switch ?",
+      "should_trigger": true
+    },
+    {
+      "query": "define the public API of this package, what should index.ts export?",
+      "should_trigger": true
+    },
+    {
+      "query": "je veux une interface pour le client de paiement afin de pouvoir changer de fournisseur",
+      "should_trigger": true
+    },
+    {
+      "query": "should this be a value object or an entity? it's an email address with validation",
+      "should_trigger": true
+    },
+    {
+      "query": "configure tsconfig et eslint pour ce monorepo",
+      "should_trigger": false
+    },
+    {
+      "query": "add property-based tests to the parser",
+      "should_trigger": false
+    },
+    {
+      "query": "mon endpoint met 2 secondes à répondre, optimise-le",
+      "should_trigger": false
+    },
+    {
+      "query": "ajoute les séparateurs de sections et regroupe les imports de ce fichier",
+      "should_trigger": false
+    },
+    {
+      "query": "écris le README du projet",
+      "should_trigger": false
+    }
+  ]
+}

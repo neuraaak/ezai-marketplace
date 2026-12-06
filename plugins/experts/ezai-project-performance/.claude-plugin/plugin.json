@@ -1,10 +1,10 @@
 {
   "name": "ezai-project-performance",
   "description": "Concurrency, async patterns, and performance optimization for Python and JS/TS projects: async/await, threading vs multiprocessing, profiling, streaming, and cancellation patterns.",
-  "version": "1.10.0",
+  "version": "1.10.1",
   "author": {
     "name": "ezai",
-    "email": "floriansalort@gmail.com"
+    "email": "floriansalort@outlook.fr"
   },
   "category": "development",
   "capabilities": [

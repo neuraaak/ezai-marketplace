@@ -1,0 +1,53 @@
+{
+  "skill_name": "ezai-cicd-expert",
+  "triggers": [
+    {
+      "query": "mon workflow GitHub Actions plante avec exit code 137 sur le job de tests, tu peux regarder ?",
+      "should_trigger": true
+    },
+    {
+      "query": "set up a GitLab CI pipeline that runs pytest on Python 3.11, 3.12 and 3.13 in parallel",
+      "should_trigger": true
+    },
+    {
+      "query": "comment je mets en cache le store pnpm entre deux runs dans .github/workflows/ci.yml ?",
+      "should_trigger": true
+    },
+    {
+      "query": "I want to publish to PyPI from CI without storing an API token, using trusted publishing",
+      "should_trigger": true
+    },
+    {
+      "query": "ajoute une approbation manuelle avant le déploiement en prod dans notre pipeline",
+      "should_trigger": true
+    },
+    {
+      "query": "make this reusable workflow inherit the secrets from the caller",
+      "should_trigger": true
+    },
+    {
+      "query": "la CI est rouge depuis ce matin sur main, le job lint échoue sans message clair",
+      "should_trigger": true
+    },
+    {
+      "query": "écris un Dockerfile multi-stage pour cette API Node",
+      "should_trigger": false
+    },
+    {
+      "query": "configure ruff et pre-commit dans pyproject.toml",
+      "should_trigger": false
+    },
+    {
+      "query": "rédige la page de doc qui explique comment contribuer au projet",
+      "should_trigger": false
+    },
+    {
+      "query": "write unit tests for the payment service",
+      "should_trigger": false
+    },
+    {
+      "query": "pourquoi mon script Python met 3 minutes à parser ce CSV ?",
+      "should_trigger": false
+    }
+  ]
+}

@@ -25,7 +25,7 @@ script instead.
    git instead:
 
    ```bash
-   npm install -g "git+https://github.com/neuraaak/ezai-marketplace.git#v1.6.3"
+   npm install -g "git+https://github.com/neuraaak/ezai-marketplace.git#v1-latest"
    ```
 
    ::: tip

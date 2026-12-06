@@ -1,16 +1,19 @@
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import type { Platform, TargetOptions } from './types';
 
 // Codex, Gemini CLI, Copilot CLI, Vibe et Kimi Code découvrent ~/.agents/skills/
 // nativement : leur lien n'apporte rien. Claude Code ne lit que ~/.claude/skills/,
 // d'où le seul lien à créer.
-const DEFAULT_PLATFORMS = [{ name: 'Claude Code', dir: path.join(os.homedir(), '.claude') }];
+export const DEFAULT_PLATFORMS: Platform[] = [
+  { name: 'Claude Code', dir: path.join(os.homedir(), '.claude') },
+];
 
 // `--dest` vient de la ligne de commande et sert de racine à des rmSync/mkdirSync :
 // il est résolu en absolu et doit désigner un dossier existant, pour qu'une faute
 // de frappe ne fabrique pas une arborescence ailleurs sur le disque.
-function isWithin(parent, child) {
+function isWithin(parent: string, child: string): boolean {
   const relative = path.relative(parent, child);
   return (
     relative === '' ||
@@ -18,7 +21,7 @@ function isWithin(parent, child) {
   );
 }
 
-function resolveAgentsSkillsDir(dest) {
+export function resolveAgentsSkillsDir(dest?: string | null): string {
   if (dest === undefined || dest === null) {
     return path.join(os.homedir(), '.agents', 'skills');
   }
@@ -31,7 +34,7 @@ function resolveAgentsSkillsDir(dest) {
     throw new Error('EZAI_ALLOWED_DEST_ROOT : chemin absolu requis');
   }
   const allowedRoots = [os.homedir(), process.cwd(), extraRoot]
-    .filter(Boolean)
+    .filter((value): value is string => Boolean(value))
     .map((value) => path.resolve(value));
   if (!allowedRoots.some((value) => isWithin(value, root))) {
     throw new Error(`--dest : dossier hors des emplacements autorisés — ${root}`);
@@ -60,7 +63,7 @@ function resolveAgentsSkillsDir(dest) {
   return skillsDir;
 }
 
-function resolvePlatforms(options = {}) {
+export function resolvePlatforms(options: TargetOptions = {}): Platform[] {
   if (options.links === false) {
     if (options.claude) {
       throw new Error('--no-links : incompatible avec --claude');
@@ -69,9 +72,3 @@ function resolvePlatforms(options = {}) {
   }
   return [...DEFAULT_PLATFORMS];
 }
-
-module.exports = {
-  DEFAULT_PLATFORMS,
-  resolveAgentsSkillsDir,
-  resolvePlatforms,
-};

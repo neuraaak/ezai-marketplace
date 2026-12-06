@@ -1,0 +1,53 @@
+{
+  "skill_name": "ezai-project-config",
+  "triggers": [
+    {
+      "query": "set up the project: pyproject.toml with uv, ruff and ty",
+      "should_trigger": true
+    },
+    {
+      "query": "écris un Dockerfile multi-stage pour cette app Python, l'image fait 1,2 Go",
+      "should_trigger": true
+    },
+    {
+      "query": "configure pre-commit pour lancer ruff et les tests avant chaque commit",
+      "should_trigger": true
+    },
+    {
+      "query": "my pnpm lockfile keeps conflicting between branches, how should we handle it?",
+      "should_trigger": true
+    },
+    {
+      "query": "comment organiser les variables d'environnement entre dev, staging et prod ?",
+      "should_trigger": true
+    },
+    {
+      "query": "add OpenTelemetry tracing setup to this FastAPI service",
+      "should_trigger": true
+    },
+    {
+      "query": "configure tsconfig strict pour ce package Node 24",
+      "should_trigger": true
+    },
+    {
+      "query": "mon job GitHub Actions échoue sur l'étape de cache",
+      "should_trigger": false
+    },
+    {
+      "query": "design a repository pattern for the users table",
+      "should_trigger": false
+    },
+    {
+      "query": "write tests for the config loader",
+      "should_trigger": false
+    },
+    {
+      "query": "pourquoi cette boucle consomme autant de mémoire ?",
+      "should_trigger": false
+    },
+    {
+      "query": "rédige un how-to pour installer le projet",
+      "should_trigger": false
+    }
+  ]
+}

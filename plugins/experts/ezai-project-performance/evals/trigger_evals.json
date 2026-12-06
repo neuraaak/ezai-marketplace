@@ -1,0 +1,53 @@
+{
+  "skill_name": "ezai-project-performance",
+  "triggers": [
+    {
+      "query": "c'est lent : ce script met 10 minutes à traiter 2 millions de lignes",
+      "should_trigger": true
+    },
+    {
+      "query": "asyncio, threading ou multiprocessing pour télécharger 5000 fichiers ?",
+      "should_trigger": true
+    },
+    {
+      "query": "my Node server runs out of memory when streaming a large export",
+      "should_trigger": true
+    },
+    {
+      "query": "should I move this image processing to a Web Worker? the UI freezes",
+      "should_trigger": true
+    },
+    {
+      "query": "comment profiler cette fonction Python pour trouver le goulot ?",
+      "should_trigger": true
+    },
+    {
+      "query": "add cancellation with AbortSignal to these fetch calls",
+      "should_trigger": true
+    },
+    {
+      "query": "the GIL is killing my CPU-bound loop, what are my options?",
+      "should_trigger": true
+    },
+    {
+      "query": "configure le cache pnpm dans la CI",
+      "should_trigger": false
+    },
+    {
+      "query": "write integration tests for the export endpoint",
+      "should_trigger": false
+    },
+    {
+      "query": "structure ce module en ports et adapters",
+      "should_trigger": false
+    },
+    {
+      "query": "ajoute la validation des entrées sur ce formulaire",
+      "should_trigger": false
+    },
+    {
+      "query": "écris un Dockerfile plus léger pour ce service",
+      "should_trigger": false
+    }
+  ]
+}

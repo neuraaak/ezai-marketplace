@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/ezai-marketplace?style=flat&logo=npm&logoColor=white)](https://www.npmjs.com/package/ezai-marketplace)
 [![node versions](https://img.shields.io/node/v/ezai-marketplace?style=flat&logo=nodedotjs&logoColor=white)](https://www.npmjs.com/package/ezai-marketplace)
 [![CI](https://img.shields.io/github/actions/workflow/status/neuraaak/ezai-marketplace/01-ci.yml?style=flat&label=ci&logo=githubactions&logoColor=white)](https://github.com/neuraaak/ezai-marketplace/actions/workflows/01-ci.yml)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue?style=flat&logo=materialformkdocs&logoColor=white)](https://neuraaak.github.io/ezai-marketplace/)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue?style=flat&logo=vitepress&logoColor=white)](https://neuraaak.github.io/ezai-marketplace/)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat&logo=github&logoColor=white)](https://github.com/neuraaak/ezai-marketplace/blob/main/LICENSE)
 [![package manager](https://img.shields.io/badge/package%20manager-pnpm-F69220?style=flat&logo=pnpm&logoColor=white)](https://pnpm.io/)
 [![linter](https://img.shields.io/badge/linter-biome-60A5FA?style=flat&logo=biome&logoColor=white)](https://biomejs.dev/)
@@ -29,8 +29,8 @@ npm install -g ezai-marketplace
 ### From git (no registry needed)
 
 ```bash
-# Pin a tag (recommended)
-npm install -g "git+https://github.com/neuraaak/ezai-marketplace.git#v1.6.3"
+# Latest v1 release (recommended)
+npm install -g "git+https://github.com/neuraaak/ezai-marketplace.git#v1-latest"
 
 # Short form (latest default branch)
 npm install -g github:neuraaak/ezai-marketplace
@@ -105,7 +105,7 @@ Complete documentation is available at **[neuraaak.github.io/ezai-marketplace](h
 | ----------------------------------------------------------------------------------- | ------------ | ------------------------------------------------- |
 | **[User Guide](https://neuraaak.github.io/ezai-marketplace/user/)**                 | End users    | Get started, task guides, troubleshooting, FAQ    |
 | **[Release Notes](https://neuraaak.github.io/ezai-marketplace/user/release-notes)** | End users    | What changed in each version, and what to redo    |
-| **[Getting Started](https://neuraaak.github.io/ezai-marketplace/getting-started/)** | Contributors | Every installation route, including from a clone  |
+| **[Developer setup](https://neuraaak.github.io/ezai-marketplace/getting-started/)** | Contributors | Every installation route, including from a clone  |
 | **[CLI Reference](https://neuraaak.github.io/ezai-marketplace/cli/)**               | Contributors | All commands, options, and flags                  |
 | **[Available Skills](https://neuraaak.github.io/ezai-marketplace/skills/)**         | Contributors | Catalogue of skills with descriptions             |
 | **[Concepts](https://neuraaak.github.io/ezai-marketplace/concepts/)**               | Contributors | How installation works, and the design trade-offs |
@@ -134,17 +134,18 @@ npm install
 npm run build-index
 ```
 
-The `prepare` script configures a `pre-commit` hook that rebuilds `marketplace.json`, stages it, runs lint-staged, and executes the test suite before each commit.
+The `prepare` script configures a `pre-commit` hook that rebuilds `marketplace.json`, stages it, runs lint-staged, rebuilds `dist/` from the TypeScript sources and stages it, and executes the test suite before each commit.
 
 ## 🎨 Main Components
 
-- **`src/catalogue.js`** — loads and queries the bundled `marketplace.json` catalogue
-- **`src/commands/install.js`** — copies skill files and creates platform symlinks or junctions
-- **`src/commands/uninstall.js`** — removes marketplace-managed skills and symlinks safely
-- **`src/commands/purge.js`** — drops stale `ezai-` skills no longer in the catalogue
-- **`src/commands/list.js`** — lists all skills available in the catalogue
-- **`src/commands/search.js`** — filters skills by name, category, or description keyword
-- **`src/commands/info.js`** — displays detailed metadata for a single skill
+- **`src/cli.ts`** — Commander entry point, compiled to `dist/cli.js` and started by `bin/ezai.js`
+- **`src/catalogue.ts`** — loads and queries the bundled `marketplace.json` catalogue
+- **`src/commands/install.ts`** — copies skill files and creates platform symlinks or junctions
+- **`src/commands/uninstall.ts`** — removes marketplace-managed skills and symlinks safely
+- **`src/commands/purge.ts`** — drops stale `ezai-` skills no longer in the catalogue
+- **`src/commands/list.ts`** — lists all skills available in the catalogue
+- **`src/commands/search.ts`** — filters skills by name, category, or description keyword
+- **`src/commands/info.ts`** — displays detailed metadata for a single skill
 
 ## 💻 CLI Usage
 

@@ -17,17 +17,20 @@ Instructions for AI coding agents (Codex, Claude Code, Gemini CLI, Copilot, Vibe
 ## Repository layout
 
 ```text
-bin/ezai.js                        CLI entry point (Commander.js)
-src/
-  catalogue.js                     Loads .claude-plugin/marketplace.json
-  platforms.js                     Platform directories, --dest, --claude and --no-links resolution
+bin/ezai.js                        Launcher: requires dist/cli.js
+src/                               TypeScript sources (compiled to dist/)
+  cli.ts                           CLI entry point (Commander.js)
+  types.ts                         Shared types (Plugin, Catalogue, Platform, options)
+  catalogue.ts                     Loads .claude-plugin/marketplace.json
+  platforms.ts                     Platform directories, --dest, --claude and --no-links resolution
   commands/
-    install.js                     ezai install [plugin] [--dest] [--claude] [--no-links]
-    uninstall.js                   ezai uninstall [skill]
-    purge.js                       ezai purge — removes ezai- skills no longer in the catalogue
-    list.js                        ezai list
-    search.js                      ezai search <term>
-    info.js                        ezai info <plugin>
+    install.ts                     ezai install [plugin] [--dest] [--claude] [--no-links]
+    uninstall.ts                   ezai uninstall [skill]
+    purge.ts                       ezai purge — removes ezai- skills no longer in the catalogue
+    list.ts                        ezai list
+    search.ts                      ezai search <term>
+    info.ts                        ezai info <plugin>
+dist/                              Compiled CommonJS output — committed, never edited by hand
 plugins/{experts,personas}/<name>/
   .claude-plugin/plugin.json       Plugin metadata
   SKILL.md                         Skill content (always at plugin root)
@@ -44,7 +47,9 @@ docs/                              VitePress documentation site
 ## Commands
 
 ```bash
-pnpm test            # Jest — all tests must pass
+pnpm build           # tsc — compile src/ to dist/
+pnpm typecheck       # tsc — type-check src/ and tests/ without emitting
+pnpm test            # Jest (ts-jest) — all tests must pass
 pnpm lint            # Biome lint (biome.json)
 pnpm lint:security   # ESLint, eslint-plugin-security only (eslint.config.js)
 pnpm format:check    # Biome format check
@@ -59,8 +64,9 @@ pnpm test:coverage   # Jest with coverage report (≥70 % lines required)
 
 ## Coding conventions
 
-- **CommonJS only** — `require()` throughout, no ESM (`import`). Do not add `"type": "module"` to `package.json`.
-- **No TypeScript** — plain `.js` files.
+- **TypeScript for the CLI** — sources in `src/*.ts` (strict), compiled by `tsc` to CommonJS in `dist/`. Do not add `"type": "module"` to `package.json`.
+- **`dist/` is committed** — git installs (`npm install -g git+…`, even with `--ignore-scripts`) run it without a build. The pre-commit hook rebuilds and stages it; CI fails if it is stale (`pnpm build:check`). Never edit `dist/` by hand.
+- **Scripts stay JavaScript** — `scripts/` and the skills' runtime scripts (`plugins/*/scripts/`) are plain CommonJS `.js`: they run with `node` straight from a clone or an installed skill, with no build.
 - **Language convention** — CLI messages and code comments are in French; documentation (`docs/`, `AGENTS.md`, plugin descriptions, `## Capabilities`) is in English. This split is intentional and must be preserved.
 - **No comments** unless the _why_ is non-obvious. Never describe what the code does.
 - **No magic numbers** — enforced by `herald.config.json`.

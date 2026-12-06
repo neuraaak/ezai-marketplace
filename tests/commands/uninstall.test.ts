@@ -1,11 +1,7 @@
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const {
-  runUninstall,
-  unlinkFromPlatforms,
-  resolvePlatforms,
-} = require('../../src/commands/uninstall');
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { resolvePlatforms, runUninstall, unlinkFromPlatforms } from '../../src/commands/uninstall';
 
 const originalAllowedRoot = process.env.EZAI_ALLOWED_DEST_ROOT;
 beforeAll(() => {

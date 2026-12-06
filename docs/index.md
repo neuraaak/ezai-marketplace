@@ -49,7 +49,7 @@ The site has two zones. Pick the one that matches why you are here.
 
 | Page                                     | Audience     | Description                                      |
 | ---------------------------------------- | ------------ | ------------------------------------------------ |
-| **[Getting Started](./getting-started)** | Contributors | Every installation route, including from a clone |
+| **[Developer setup](./getting-started)** | Contributors | Every installation route, including from a clone |
 | **[CLI Reference](./cli/)**              | Contributors | All commands, options, and flags                 |
 | **[Available Skills](./skills/)**        | Contributors | Catalogue of skills with descriptions            |
 | **[Concepts](./concepts/)**              | Contributors | Design rationale and architecture explanations   |

@@ -1,4 +1,5 @@
 const security = require('eslint-plugin-security');
+const tseslint = require('typescript-eslint');
 
 // Biome owns formatting and the style/correctness lint (see biome.json). ESLint
 // survives for eslint-plugin-security alone: Biome has no equivalent for its
@@ -6,6 +7,10 @@ const security = require('eslint-plugin-security');
 // would leave the CI security job with no command to run.
 module.exports = [
   security.configs.recommended,
+  {
+    files: ['**/*.ts'],
+    languageOptions: { parser: tseslint.parser },
+  },
   {
     rules: {
       // Every fs path in this CLI is dynamic by nature; the real boundary is

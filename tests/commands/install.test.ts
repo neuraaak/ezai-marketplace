@@ -1,14 +1,15 @@
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const {
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {
   assertSafeRelPath,
-  runInstall,
-  linkToPlatforms,
   collectRuntimeFiles,
+  linkToPlatforms,
   RUNTIME_INCLUDE,
-} = require('../../src/commands/install');
-const { resolvePlatforms } = require('../../src/platforms');
+  runInstall,
+} from '../../src/commands/install';
+import { resolvePlatforms } from '../../src/platforms';
+import type { TargetOptions } from '../../src/types';
 
 const originalAllowedRoot = process.env.EZAI_ALLOWED_DEST_ROOT;
 beforeAll(() => {
@@ -120,7 +121,7 @@ describe('runInstall', () => {
     fs.writeFileSync(existing, '# ancienne version');
     const catalogue = {
       fetchCatalogue: async () => ({
-        plugins: [{ name: 'ezai-ghost', source: './plugins/experts/ezai-ghost' }],
+        plugins: [{ name: 'ezai-ghost', description: '', source: './plugins/experts/ezai-ghost' }],
       }),
     };
 
@@ -137,6 +138,7 @@ describe('runInstall', () => {
         plugins: [
           {
             name: 'ezai-docs-writer',
+            description: '',
             source: './plugins/experts/ezai-docs-writer',
           },
         ],
@@ -158,6 +160,7 @@ describe('runInstall', () => {
         plugins: [
           {
             name: '../important.txt',
+            description: '',
             source: './plugins/experts/ezai-docs-writer',
           },
         ],
@@ -307,7 +310,7 @@ describe('resolvePlatforms', () => {
   });
 
   it('ignore les anciens flags --gemini et --copilot', () => {
-    const result = resolvePlatforms({ gemini: true, copilot: true });
+    const result = resolvePlatforms({ gemini: true, copilot: true } as TargetOptions);
     expect(result.map((p) => p.name)).toEqual(['Claude Code']);
   });
 });

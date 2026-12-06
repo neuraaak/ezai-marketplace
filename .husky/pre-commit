@@ -3,4 +3,6 @@ git add "plugins/*/.claude-plugin/plugin.json"
 node scripts/build-index.js
 git add .claude-plugin/marketplace.json
 pnpm exec lint-staged
+pnpm build
+git add dist
 pnpm test

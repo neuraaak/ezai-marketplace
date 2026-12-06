@@ -1,7 +1,7 @@
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const { resolveAgentsSkillsDir } = require('../src/platforms');
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { resolveAgentsSkillsDir } from '../src/platforms';
 
 describe('resolveAgentsSkillsDir', () => {
   const originalAllowedRoot = process.env.EZAI_ALLOWED_DEST_ROOT;
@@ -36,7 +36,7 @@ describe('resolveAgentsSkillsDir', () => {
 
   it('refuse un --dest vide ou non-string', () => {
     expect(() => resolveAgentsSkillsDir('')).toThrow(/chemin invalide/);
-    expect(() => resolveAgentsSkillsDir(42)).toThrow(/chemin invalide/);
+    expect(() => resolveAgentsSkillsDir(42 as unknown as string)).toThrow(/chemin invalide/);
   });
 
   it('refuse un fichier comme --dest', () => {
