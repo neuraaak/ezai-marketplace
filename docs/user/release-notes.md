@@ -7,6 +7,22 @@ User-visible changes, newest version first. Upgrade with
 For the full commit-level history, see the
 [developer changelog](../changelog.md).
 
+## 1.10.1 — 2026-12-06
+
+### Fixed
+
+- `ezai-agent-session`: an agent that tries to hand the token over before the other agent
+  has joined now gets an error that tells it to wait for the join, instead of passing the
+  token to nobody. Run [Update installed skills](./tasks/update-skills.md) after upgrading.
+- The git install examples now point at `v1-latest`, which always follows the newest v1
+  release, instead of the old `v1.6.3` tag.
+
+### Changed
+
+- The CLI is now written in TypeScript. Nothing changes for you: the commands, options and
+  messages are the same, and installing from git still works without a build step, with or
+  without `--ignore-scripts`.
+
 ## 1.10.0 — 2026-11-27
 
 ### New
