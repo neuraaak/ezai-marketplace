@@ -12,8 +12,8 @@ For the full commit-level history, see the
 ### Fixed
 
 - `ezai-agent-session`: an agent that tries to hand the token over before the other agent
-  has joined now gets an error that tells it to wait for the join, instead of passing the
-  token to nobody. Run [Update installed skills](./tasks/update-skills.md) after upgrading.
+  has joined now gets an error that tells it to wait for the join, instead of a misleading
+  "invalid recipient" error. Run [Update installed skills](./tasks/update-skills.md) after upgrading.
 - The git install examples now point at `v1-latest`, which always follows the newest v1
   release, instead of the old `v1.6.3` tag.
 
