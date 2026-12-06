@@ -111,7 +111,7 @@ jobs:
         run: |
           npm pack --ignore-scripts >/dev/null
           TARBALL=$(ls ./*.tgz | head -1)
-          for entry in package/bin/ezai.js package/src/catalogue.js package/.claude-plugin/marketplace.json; do
+          for entry in package/bin/ezai.js package/dist/catalogue.js package/dist/cli.js package/.claude-plugin/marketplace.json; do
             tar -tzf "$TARBALL" | grep -qx "$entry" || {
               echo "::error::Missing from published tarball: $entry"; exit 1; }
           done

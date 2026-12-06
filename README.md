@@ -134,17 +134,18 @@ npm install
 npm run build-index
 ```
 
-The `prepare` script configures a `pre-commit` hook that rebuilds `marketplace.json`, stages it, runs lint-staged, and executes the test suite before each commit.
+The `prepare` script configures a `pre-commit` hook that rebuilds `marketplace.json`, stages it, runs lint-staged, rebuilds `dist/` from the TypeScript sources and stages it, and executes the test suite before each commit.
 
 ## 🎨 Main Components
 
-- **`src/catalogue.js`** — loads and queries the bundled `marketplace.json` catalogue
-- **`src/commands/install.js`** — copies skill files and creates platform symlinks or junctions
-- **`src/commands/uninstall.js`** — removes marketplace-managed skills and symlinks safely
-- **`src/commands/purge.js`** — drops stale `ezai-` skills no longer in the catalogue
-- **`src/commands/list.js`** — lists all skills available in the catalogue
-- **`src/commands/search.js`** — filters skills by name, category, or description keyword
-- **`src/commands/info.js`** — displays detailed metadata for a single skill
+- **`src/cli.ts`** — Commander entry point, compiled to `dist/cli.js` and started by `bin/ezai.js`
+- **`src/catalogue.ts`** — loads and queries the bundled `marketplace.json` catalogue
+- **`src/commands/install.ts`** — copies skill files and creates platform symlinks or junctions
+- **`src/commands/uninstall.ts`** — removes marketplace-managed skills and symlinks safely
+- **`src/commands/purge.ts`** — drops stale `ezai-` skills no longer in the catalogue
+- **`src/commands/list.ts`** — lists all skills available in the catalogue
+- **`src/commands/search.ts`** — filters skills by name, category, or description keyword
+- **`src/commands/info.ts`** — displays detailed metadata for a single skill
 
 ## 💻 CLI Usage
 

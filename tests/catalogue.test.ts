@@ -1,4 +1,4 @@
-const { fetchCatalogue, filterPlugins } = require('../src/catalogue');
+import { fetchCatalogue, filterPlugins } from '../src/catalogue';
 
 describe('fetchCatalogue', () => {
   const originalEnv = process.env.EZAI_CATALOGUE_URL;

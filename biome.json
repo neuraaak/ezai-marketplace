@@ -127,7 +127,7 @@
   },
   "overrides": [
     {
-      "includes": ["tests/**/*.js"],
+      "includes": ["tests/**/*.ts"],
       "javascript": {
         "globals": [
           "describe",

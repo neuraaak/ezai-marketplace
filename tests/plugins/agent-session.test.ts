@@ -1,7 +1,7 @@
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const { spawn, spawnSync } = require('node:child_process');
+import { spawn, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 const SCRIPT = path.resolve(
   __dirname,
@@ -25,7 +25,7 @@ function startWait(agent) {
   child.stdout.on('data', (d) => {
     stdout += d;
   });
-  return new Promise((resolve) => {
+  return new Promise<{ code: number; out: Record<string, unknown> }>((resolve) => {
     child.on('close', (code) => resolve({ code, out: JSON.parse(stdout) }));
   });
 }

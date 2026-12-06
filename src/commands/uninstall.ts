@@ -1,10 +1,16 @@
-const fs = require('node:fs');
-const path = require('node:path');
-const { DEFAULT_PLATFORMS, resolveAgentsSkillsDir, resolvePlatforms } = require('../platforms');
-const { assertSafePluginName } = require('./install');
+import fs from 'node:fs';
+import path from 'node:path';
+import { DEFAULT_PLATFORMS, resolveAgentsSkillsDir, resolvePlatforms } from '../platforms';
+import type { CatalogueSource, Platform, TargetOptions } from '../types';
+import { assertSafePluginName } from './install';
 
-function unlinkFromPlatforms(skillNames, platformDirs = DEFAULT_PLATFORMS) {
-  skillNames.forEach(assertSafePluginName);
+export { resolvePlatforms };
+
+export function unlinkFromPlatforms(
+  skillNames: string[],
+  platformDirs: Platform[] = DEFAULT_PLATFORMS
+): void {
+  for (const name of skillNames) assertSafePluginName(name);
   for (const platform of platformDirs) {
     const skillsDir = path.join(platform.dir, 'skills');
     for (const skillName of skillNames) {
@@ -14,27 +20,32 @@ function unlinkFromPlatforms(skillNames, platformDirs = DEFAULT_PLATFORMS) {
         fs.rmSync(dest, { recursive: true, force: true });
         console.info(`  ✕ ${platform.name.padEnd(12)} → ${dest}`);
       } catch (err) {
-        if (err.code === 'ENOENT') continue;
-        if (err.code === 'EINVAL') {
+        const code = (err as NodeJS.ErrnoException).code;
+        if (code === 'ENOENT') continue;
+        if (code === 'EINVAL') {
           console.warn(`  [warn] ${platform.name} : ${dest} est un dossier réel, non supprimé`);
           continue;
         }
         console.warn(
-          `  [warn] ${platform.name} : impossible de supprimer le lien pour ${skillName} — ${err.message}`
+          `  [warn] ${platform.name} : impossible de supprimer le lien pour ${skillName} — ${(err as Error).message}`
         );
       }
     }
   }
 }
 
-async function runUninstall(skillName, options, catalogue) {
+export async function runUninstall(
+  skillName: string | undefined,
+  options: TargetOptions,
+  catalogue: CatalogueSource
+): Promise<void> {
   const agentsSkillsDir = resolveAgentsSkillsDir(options.dest);
 
   // Source de vérité : seuls les skills du catalogue peuvent être désinstallés
   const { plugins } = await catalogue.fetchCatalogue();
   const catalogueNames = new Set(plugins.map((p) => p.name));
 
-  let targets;
+  let targets: string[];
   if (skillName) {
     if (!catalogueNames.has(skillName)) {
       console.error(`"${skillName}" n'est pas un skill du catalogue ezai.`);
@@ -66,7 +77,7 @@ async function runUninstall(skillName, options, catalogue) {
     }
   }
 
-  targets.forEach(assertSafePluginName);
+  for (const name of targets) assertSafePluginName(name);
 
   const platformDirs = options._platformDirs || resolvePlatforms(options);
 
@@ -84,5 +95,3 @@ async function runUninstall(skillName, options, catalogue) {
   const label = targets.length === 1 ? `"${targets[0]}"` : `${targets.length} skills`;
   console.info(`\n${label} désinstallé(s) de ${agentsSkillsDir}\n`);
 }
-
-module.exports = { runUninstall, unlinkFromPlatforms, resolvePlatforms };

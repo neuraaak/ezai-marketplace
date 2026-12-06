@@ -1,4 +1,6 @@
-function formatCapabilities(capabilities) {
+import type { CatalogueSource, Plugin } from '../types';
+
+function formatCapabilities(capabilities: Plugin['capabilities']): string {
   if (!capabilities || capabilities.length === 0) return '';
   const lines = capabilities
     .map((c) => {
@@ -11,7 +13,7 @@ function formatCapabilities(capabilities) {
   return `Capacités:\n${lines}\n`;
 }
 
-function formatInfo(plugin) {
+export function formatInfo(plugin: Plugin | null): string {
   if (!plugin) return 'Plugin introuvable dans le catalogue.';
   return [
     `\nNom      : ${plugin.name}`,
@@ -25,10 +27,8 @@ function formatInfo(plugin) {
     .join('\n');
 }
 
-async function runInfo(name, catalogue) {
+export async function runInfo(name: string, catalogue: CatalogueSource): Promise<void> {
   const { plugins } = await catalogue.fetchCatalogue();
   const plugin = plugins.find((p) => p.name === name) || null;
   console.info(formatInfo(plugin));
 }
-
-module.exports = { formatInfo, runInfo };
