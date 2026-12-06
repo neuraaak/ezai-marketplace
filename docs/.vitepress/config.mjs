@@ -81,6 +81,10 @@ export default defineVersionedConfig(
                 text: 'How skill installation works',
                 link: '/concepts/how-skills-work',
               },
+              {
+                text: 'Agent session modes',
+                link: '/concepts/agent-session-modes',
+              },
             ],
           },
           {
