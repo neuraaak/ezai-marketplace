@@ -1,486 +1,510 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "ezai-marketplace",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "description": "Curated marketplace of AI skills for senior developers (Python / JS/TS)",
   "owner": {
     "name": "ezai",
     "email": "floriansalort@outlook.fr"
   },
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "plugins": [
     {
       "name": "ezai-agent-session",
       "description": "Shared session between two coding agents open on the same project (Claude Code and Codex, or any pair): one opens the session, the other joins. By default they pass a single token through files so only one works at a time; in parallel mode each works its own scope at once and they exchange requests through messages. No daemon, no external API; every blocking state is reported to the user.",
       "source": "./plugins/experts/ezai-agent-session",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "create-session",
-          "description": "Open a session as main: create it, wait for the other agent to join, send the plan"
-        },
-        {
-          "id": "join-session",
-          "description": "Join an open session as assistant and enter the turn loop"
-        },
-        {
-          "id": "turn-loop",
-          "description": "Wait for the token, claim it, do the work, hand it off with a self-sufficient summary"
-        },
-        {
-          "id": "parallel-mode",
-          "description": "Split the work by scope, work at the same time, exchange requests through messages"
-        },
-        {
-          "id": "close-session",
-          "description": "Report to the user and close the session, so both agents leave the loop"
-        }
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "create-session",
+            "description": "Open a session as main: create it, wait for the other agent to join, send the plan"
+          },
+          {
+            "id": "join-session",
+            "description": "Join an open session as assistant and enter the turn loop"
+          },
+          {
+            "id": "turn-loop",
+            "description": "Wait for the token, claim it, do the work, hand it off with a self-sufficient summary"
+          },
+          {
+            "id": "parallel-mode",
+            "description": "Split the work by scope, work at the same time, exchange requests through messages"
+          },
+          {
+            "id": "close-session",
+            "description": "Report to the user and close the session, so both agents leave the loop"
+          }
+        ]
+      }
     },
     {
       "name": "ezai-cicd-expert",
       "description": "CI/CD expert for GitHub Actions and GitLab CI: write, audit, and debug pipelines; caching, matrix builds, OIDC publishing, reusable workflows, and deployment gates for Python and JS/TS projects.",
       "source": "./plugins/experts/ezai-cicd-expert",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "write-github-actions",
-          "description": "Generate a complete .github/workflows/*.yml from detected toolchain"
-        },
-        {
-          "id": "write-gitlab-ci",
-          "description": "Generate a complete .gitlab-ci.yml from detected toolchain"
-        },
-        {
-          "id": "audit-pipeline",
-          "description": "Audit an existing pipeline: security → correctness → speed → style"
-        },
-        {
-          "id": "debug-ci-failure",
-          "description": "Diagnose a failing job from logs; request debug logs if needed"
-        },
-        {
-          "id": "python-ci-pipeline",
-          "description": "Python jobs: uv/poetry/pdm, ruff/mypy/ty, pytest, OIDC PyPI trusted publishing"
-        },
-        {
-          "id": "javascript-ci-pipeline",
-          "description": "JS/TS jobs: pnpm/npm/yarn, eslint/tsc/vitest, OIDC npm provenance publishing"
-        },
-        {
-          "id": "release-orchestration",
-          "description": "Release patterns: tag-sync → publish → docs, validation/release modes, reusable workflows"
-        }
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "write-github-actions",
+            "description": "Generate a complete .github/workflows/*.yml from detected toolchain"
+          },
+          {
+            "id": "write-gitlab-ci",
+            "description": "Generate a complete .gitlab-ci.yml from detected toolchain"
+          },
+          {
+            "id": "audit-pipeline",
+            "description": "Audit an existing pipeline: security → correctness → speed → style"
+          },
+          {
+            "id": "debug-ci-failure",
+            "description": "Diagnose a failing job from logs; request debug logs if needed"
+          },
+          {
+            "id": "python-ci-pipeline",
+            "description": "Python jobs: uv/poetry/pdm, ruff/mypy/ty, pytest, OIDC PyPI trusted publishing"
+          },
+          {
+            "id": "javascript-ci-pipeline",
+            "description": "JS/TS jobs: pnpm/npm/yarn, eslint/tsc/vitest, OIDC npm provenance publishing"
+          },
+          {
+            "id": "release-orchestration",
+            "description": "Release patterns: tag-sync → publish → docs, validation/release modes, reusable workflows"
+          }
+        ]
+      }
     },
     {
       "name": "ezai-code-formatter",
       "description": "Apply source file visual structure to match project conventions: section header comments, import ordering, spacing, and formatting — without touching logic.",
       "source": "./plugins/experts/ezai-code-formatter",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "section-separators",
-          "description": "Add or replace main # /// and sub # --- section markers"
-        },
-        {
-          "id": "import-ordering",
-          "description": "stdlib → third-party → local, alphabetical within groups"
-        },
-        {
-          "id": "class-member-grouping",
-          "description": "Reorder class members: constructor → public → private"
-        },
-        {
-          "id": "comment-cleanup",
-          "description": "Remove redundant inline comments, preserve rationale"
-        },
-        {
-          "id": "docstring-normalization",
-          "description": "Google (Python) / JSDoc (JS/TS) canonical docstring style"
-        },
-        {
-          "id": "multi-language-routing",
-          "description": "Auto-detect language from extension, route to style file"
-        }
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "section-separators",
+            "description": "Add or replace main # /// and sub # --- section markers"
+          },
+          {
+            "id": "import-ordering",
+            "description": "stdlib → third-party → local, alphabetical within groups"
+          },
+          {
+            "id": "class-member-grouping",
+            "description": "Reorder class members: constructor → public → private"
+          },
+          {
+            "id": "comment-cleanup",
+            "description": "Remove redundant inline comments, preserve rationale"
+          },
+          {
+            "id": "docstring-normalization",
+            "description": "Google (Python) / JSDoc (JS/TS) canonical docstring style"
+          },
+          {
+            "id": "multi-language-routing",
+            "description": "Auto-detect language from extension, route to style file"
+          }
+        ]
+      }
     },
     {
       "name": "ezai-docs-writer",
       "description": "Write a single documentation artifact for a software project: one .md page (a Diátaxis page for developer docs, or a product page for end users and admins), release notes, a README, docstrings, or a badge block. For whole-site audits and upgrades, use ezai-docs-specialist-persona.",
       "source": "./plugins/experts/ezai-docs-writer",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "badges",
-          "description": "Badge block (README + docs/index.md)"
-        },
-        {
-          "id": "readme",
-          "description": "Full README.md generation or audit"
-        },
-        {
-          "id": "api-ref",
-          "description": "Docstrings → reference page"
-        },
-        {
-          "id": "tutorial",
-          "description": "Tutorial page (Diátaxis)"
-        },
-        {
-          "id": "how-to",
-          "description": "How-To guide (Diátaxis)"
-        },
-        {
-          "id": "explanation",
-          "description": "Explanation page (Diátaxis)"
-        },
-        {
-          "id": "examples",
-          "description": "Examples page (minimal runnable snippets)"
-        },
-        {
-          "id": "product-page",
-          "description": "Product page: Get started, Task, Concept, Reference, Troubleshooting, FAQ"
-        },
-        {
-          "id": "release-notes",
-          "description": "User-facing release notes (product profile)"
-        }
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "badges",
+            "description": "Badge block (README + docs/index.md)"
+          },
+          {
+            "id": "readme",
+            "description": "Full README.md generation or audit"
+          },
+          {
+            "id": "api-ref",
+            "description": "Docstrings → reference page"
+          },
+          {
+            "id": "tutorial",
+            "description": "Tutorial page (Diátaxis)"
+          },
+          {
+            "id": "how-to",
+            "description": "How-To guide (Diátaxis)"
+          },
+          {
+            "id": "explanation",
+            "description": "Explanation page (Diátaxis)"
+          },
+          {
+            "id": "examples",
+            "description": "Examples page (minimal runnable snippets)"
+          },
+          {
+            "id": "product-page",
+            "description": "Product page: Get started, Task, Concept, Reference, Troubleshooting, FAQ"
+          },
+          {
+            "id": "release-notes",
+            "description": "User-facing release notes (product profile)"
+          }
+        ]
+      }
     },
     {
       "name": "ezai-project-architect",
       "description": "Architecture and design standards for Python and JS/TS projects: module structure, public API surface, design patterns (Repository, Factory, Composition), Hexagonal architecture, and type system contracts.",
       "source": "./plugins/experts/ezai-project-architect",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "feature-based-module-structure",
-          "description": "Organize or refactor a project into feature-based modules"
-        },
-        {
-          "id": "public-api-surface",
-          "description": "Define what is public vs internal in a module"
-        },
-        {
-          "id": "repository-pattern",
-          "description": "Abstract all data access behind a repository interface"
-        },
-        {
-          "id": "hexagonal-architecture",
-          "description": "Apply Ports & Adapters for projects with multiple external boundaries"
-        },
-        {
-          "id": "value-objects",
-          "description": "Encapsulate primitives with strong domain semantics"
-        },
-        {
-          "id": "architecture-decision-watchguard",
-          "description": "Evaluate Hexagonal vs Simple Layered before choosing an architecture"
-        },
-        {
-          "id": "type-system-contracts",
-          "description": "Protocols (Python), interfaces (TS), branded types"
-        },
-        {
-          "id": "design-patterns-factory-composition",
-          "description": "Apply Factory and Composition patterns with full code output"
-        }
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "feature-based-module-structure",
+            "description": "Organize or refactor a project into feature-based modules"
+          },
+          {
+            "id": "public-api-surface",
+            "description": "Define what is public vs internal in a module"
+          },
+          {
+            "id": "repository-pattern",
+            "description": "Abstract all data access behind a repository interface"
+          },
+          {
+            "id": "hexagonal-architecture",
+            "description": "Apply Ports & Adapters for projects with multiple external boundaries"
+          },
+          {
+            "id": "value-objects",
+            "description": "Encapsulate primitives with strong domain semantics"
+          },
+          {
+            "id": "architecture-decision-watchguard",
+            "description": "Evaluate Hexagonal vs Simple Layered before choosing an architecture"
+          },
+          {
+            "id": "type-system-contracts",
+            "description": "Protocols (Python), interfaces (TS), branded types"
+          },
+          {
+            "id": "design-patterns-factory-composition",
+            "description": "Apply Factory and Composition patterns with full code output"
+          }
+        ]
+      }
     },
     {
       "name": "ezai-project-config",
       "description": "Toolchain setup, project configuration, and infrastructure standards for Python and JS/TS projects: pyproject.toml, package.json, linters, Docker, lockfiles, env vars, and observability.",
       "source": "./plugins/experts/ezai-project-config",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "pyproject-toml-structure",
-          "description": "Initialize or audit a Python project's pyproject.toml"
-        },
-        {
-          "id": "package-json-structure",
-          "description": "Initialize or audit a JS/TS project's package.json"
-        },
-        {
-          "id": "linting-formatting-typecheck",
-          "description": "Configure ruff, ty (Python) or ESLint, tsc (JS/TS)"
-        },
-        {
-          "id": "docker-multistage",
-          "description": "Write a production-ready multi-stage Dockerfile for Python or Node.js"
-        },
-        {
-          "id": "lockfile-reproducibility",
-          "description": "Set up uv.lock, pnpm-lock.yaml, and deterministic CI installs"
-        },
-        {
-          "id": "env-vars-secrets",
-          "description": "Configure .env, vault patterns, and secure secret handling"
-        },
-        {
-          "id": "observability-opentelemetry",
-          "description": "Add OpenTelemetry structured logs and traces"
-        },
-        {
-          "id": "monorepo-tooling",
-          "description": "Set up uv (Python) or pnpm workspaces (JS/TS)"
-        },
-        {
-          "id": "pre-commit-setup",
-          "description": "Configure pre-commit hooks with lint-staged or husky"
-        }
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "pyproject-toml-structure",
+            "description": "Initialize or audit a Python project's pyproject.toml"
+          },
+          {
+            "id": "package-json-structure",
+            "description": "Initialize or audit a JS/TS project's package.json"
+          },
+          {
+            "id": "linting-formatting-typecheck",
+            "description": "Configure ruff, ty (Python) or ESLint, tsc (JS/TS)"
+          },
+          {
+            "id": "docker-multistage",
+            "description": "Write a production-ready multi-stage Dockerfile for Python or Node.js"
+          },
+          {
+            "id": "lockfile-reproducibility",
+            "description": "Set up uv.lock, pnpm-lock.yaml, and deterministic CI installs"
+          },
+          {
+            "id": "env-vars-secrets",
+            "description": "Configure .env, vault patterns, and secure secret handling"
+          },
+          {
+            "id": "observability-opentelemetry",
+            "description": "Add OpenTelemetry structured logs and traces"
+          },
+          {
+            "id": "monorepo-tooling",
+            "description": "Set up uv (Python) or pnpm workspaces (JS/TS)"
+          },
+          {
+            "id": "pre-commit-setup",
+            "description": "Configure pre-commit hooks with lint-staged or husky"
+          }
+        ]
+      }
     },
     {
       "name": "ezai-project-performance",
       "description": "Concurrency, async patterns, and performance optimization for Python and JS/TS projects: async/await, threading vs multiprocessing, profiling, streaming, and cancellation patterns.",
       "source": "./plugins/experts/ezai-project-performance",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "concurrency-model-selection",
-          "description": "Choose between async/await, threading, and multiprocessing for I/O vs CPU-bound work"
-        },
-        {
-          "id": "async-profiling-guidance",
-          "description": "Profile before optimizing — identify bottlenecks first"
-        },
-        {
-          "id": "streaming-large-datasets",
-          "description": "Handle multi-GB files with generators or async iterables to prevent OOM"
-        },
-        {
-          "id": "async-cancellation",
-          "description": "Implement timeouts, cancellable requests, and proper async cleanup"
-        },
-        {
-          "id": "build-performance-js",
-          "description": "Tree-shaking, lazy loading, and bundler optimization for JS/TS"
-        },
-        {
-          "id": "python-optimization-patterns",
-          "description": "__slots__, lru_cache, NumPy, uvloop for Python performance"
-        },
-        {
-          "id": "semaphore-concurrency-limiting",
-          "description": "Limit concurrent operations with semaphores to prevent resource exhaustion"
-        }
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "concurrency-model-selection",
+            "description": "Choose between async/await, threading, and multiprocessing for I/O vs CPU-bound work"
+          },
+          {
+            "id": "async-profiling-guidance",
+            "description": "Profile before optimizing — identify bottlenecks first"
+          },
+          {
+            "id": "streaming-large-datasets",
+            "description": "Handle multi-GB files with generators or async iterables to prevent OOM"
+          },
+          {
+            "id": "async-cancellation",
+            "description": "Implement timeouts, cancellable requests, and proper async cleanup"
+          },
+          {
+            "id": "build-performance-js",
+            "description": "Tree-shaking, lazy loading, and bundler optimization for JS/TS"
+          },
+          {
+            "id": "python-optimization-patterns",
+            "description": "__slots__, lru_cache, NumPy, uvloop for Python performance"
+          },
+          {
+            "id": "semaphore-concurrency-limiting",
+            "description": "Limit concurrent operations with semaphores to prevent resource exhaustion"
+          }
+        ]
+      }
     },
     {
       "name": "ezai-project-quality",
       "description": "Testing, security, and input validation for Python and JS/TS projects: write tests, secure endpoints, validate schemas, manage secrets, and harden production code.",
       "source": "./plugins/experts/ezai-project-quality",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "tests",
-          "description": "Unit tests, parametrized cases, property-based invariants (pytest / Vitest)"
-        },
-        {
-          "id": "validation",
-          "description": "Schema validation at I/O boundaries (Pydantic / Zod)"
-        },
-        {
-          "id": "security",
-          "description": "Endpoint hardening, SQL injection, XSS, auth patterns"
-        },
-        {
-          "id": "secrets",
-          "description": "Secret management for dev and production environments"
-        },
-        {
-          "id": "logging",
-          "description": "Structured logging with correlation IDs"
-        },
-        {
-          "id": "review",
-          "description": "Quality and security review of existing code"
-        }
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "tests",
+            "description": "Unit tests, parametrized cases, property-based invariants (pytest / Vitest)"
+          },
+          {
+            "id": "validation",
+            "description": "Schema validation at I/O boundaries (Pydantic / Zod)"
+          },
+          {
+            "id": "security",
+            "description": "Endpoint hardening, SQL injection, XSS, auth patterns"
+          },
+          {
+            "id": "secrets",
+            "description": "Secret management for dev and production environments"
+          },
+          {
+            "id": "logging",
+            "description": "Structured logging with correlation IDs"
+          },
+          {
+            "id": "review",
+            "description": "Quality and security review of existing code"
+          }
+        ]
+      }
     },
     {
       "name": "ezai-uiux-expert",
       "description": "Interface usability and accessibility expert: review a screen, flow, form or component against the Nielsen heuristics and WCAG 2.2, fix a conformance defect, check a flow for deceptive design, or give the visual direction a sector implies. Evaluates and advises; implementation is routed to the UI skills installed. For a whole-product audit with a plan, use ezai-uiux-specialist-persona.",
       "source": "./plugins/experts/ezai-uiux-expert",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "ux-review",
-          "description": "Usability findings on a screen or flow, each with a heuristic and a severity"
-        },
-        {
-          "id": "a11y-review",
-          "description": "WCAG findings, each with its criterion, level and evidence"
-        },
-        {
-          "id": "conformance-fix",
-          "description": "Applied correction to a verifiable defect — never a visual redesign"
-        },
-        {
-          "id": "dark-pattern-check",
-          "description": "Deceptive-design review of a flow, with the legal frame and its scope limits"
-        },
-        {
-          "id": "ui-direction",
-          "description": "Direction note: the visual register the sector implies, under 15 lines"
-        },
-        {
-          "id": "research-plan",
-          "description": "Which research method answers the open question, and how to run it"
-        },
-        {
-          "id": "metrics-plan",
-          "description": "What to measure, which instrument, and how to read the result"
-        }
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "ux-review",
+            "description": "Usability findings on a screen or flow, each with a heuristic and a severity"
+          },
+          {
+            "id": "a11y-review",
+            "description": "WCAG findings, each with its criterion, level and evidence"
+          },
+          {
+            "id": "conformance-fix",
+            "description": "Applied correction to a verifiable defect — never a visual redesign"
+          },
+          {
+            "id": "dark-pattern-check",
+            "description": "Deceptive-design review of a flow, with the legal frame and its scope limits"
+          },
+          {
+            "id": "ui-direction",
+            "description": "Direction note: the visual register the sector implies, under 15 lines"
+          },
+          {
+            "id": "research-plan",
+            "description": "Which research method answers the open question, and how to run it"
+          },
+          {
+            "id": "metrics-plan",
+            "description": "What to measure, which instrument, and how to read the result"
+          }
+        ]
+      }
     },
     {
       "name": "ezai-docs-specialist-persona",
       "description": "Audit and upgrade an entire documentation site through a 5-stage multi-subagent pipeline: detection, audit, planning (with human gate), generation (via ezai-docs-writer), and validation.",
       "source": "./plugins/personas/ezai-docs-specialist-persona",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "docs-audit",
-          "description": "Full site audit: structure gaps vs the documentation profile, coherence findings"
-        },
-        {
-          "id": "docs-upgrade-plan",
-          "description": "Prioritized fix plan with severity levels and human gate"
-        },
-        {
-          "id": "docs-apply",
-          "description": "Apply plan via ezai-docs-writer with bounded validation loop"
-        }
-      ],
-      "composes": [
-        "ezai-docs-writer"
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "docs-audit",
+            "description": "Full site audit: structure gaps vs the documentation profile, coherence findings"
+          },
+          {
+            "id": "docs-upgrade-plan",
+            "description": "Prioritized fix plan with severity levels and human gate"
+          },
+          {
+            "id": "docs-apply",
+            "description": "Apply plan via ezai-docs-writer with bounded validation loop"
+          }
+        ],
+        "composes": [
+          "ezai-docs-writer"
+        ]
+      }
     },
     {
       "name": "ezai-senior-dev-persona",
       "description": "Elite Senior Developer persona for enterprise-grade Python and JavaScript/TypeScript projects. Apply for significant development tasks requiring senior-level judgment.",
       "source": "./plugins/personas/ezai-senior-dev-persona",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "feature-implementation",
-          "description": "Implement a new feature end-to-end with production-ready code"
-        },
-        {
-          "id": "code-review",
-          "description": "Review a module for quality, correctness, and architecture compliance"
-        },
-        {
-          "id": "refactoring",
-          "description": "Refactor existing code to reduce technical debt and improve structure"
-        },
-        {
-          "id": "architecture-decision",
-          "description": "Evaluate and recommend an architecture or design pattern"
-        },
-        {
-          "id": "debugging",
-          "description": "Diagnose and fix bugs with root-cause analysis"
-        }
-      ],
-      "composes": [
-        "ezai-project-architect",
-        "ezai-project-config",
-        "ezai-project-performance",
-        "ezai-project-quality",
-        "ezai-cicd-expert"
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "feature-implementation",
+            "description": "Implement a new feature end-to-end with production-ready code"
+          },
+          {
+            "id": "code-review",
+            "description": "Review a module for quality, correctness, and architecture compliance"
+          },
+          {
+            "id": "refactoring",
+            "description": "Refactor existing code to reduce technical debt and improve structure"
+          },
+          {
+            "id": "architecture-decision",
+            "description": "Evaluate and recommend an architecture or design pattern"
+          },
+          {
+            "id": "debugging",
+            "description": "Diagnose and fix bugs with root-cause analysis"
+          }
+        ],
+        "composes": [
+          "ezai-project-architect",
+          "ezai-project-config",
+          "ezai-project-performance",
+          "ezai-project-quality",
+          "ezai-cicd-expert"
+        ]
+      }
     },
     {
       "name": "ezai-uiux-specialist-persona",
       "description": "Audit and upgrade an entire interface through a 6-stage multi-subagent pipeline: detection, audit (usability, accessibility, visual direction), planning with a human gate, generation of the conformance fixes via ezai-uiux-expert, validation, and routing of the remaining visual work to the UI skills installed.",
       "source": "./plugins/personas/ezai-uiux-specialist-persona",
       "category": "development",
-      "version": "1.11.0",
+      "version": "1.11.1",
       "author": {
         "name": "ezai",
         "email": "floriansalort@outlook.fr"
       },
-      "capabilities": [
-        {
-          "id": "uiux-audit",
-          "description": "Full audit: usability heuristics, WCAG conformance, and visual direction"
-        },
-        {
-          "id": "uiux-upgrade-plan",
-          "description": "Prioritized fix plan with severity levels and a human gate"
-        },
-        {
-          "id": "uiux-apply",
-          "description": "Apply the conformance fixes via ezai-uiux-expert, with a bounded validation loop"
-        },
-        {
-          "id": "uiux-routing",
-          "description": "Route the remaining visual work to the UI skills installed, with the prompt for each"
-        }
-      ],
-      "composes": [
-        "ezai-uiux-expert"
-      ]
+      "metadata": {
+        "capabilities": [
+          {
+            "id": "uiux-audit",
+            "description": "Full audit: usability heuristics, WCAG conformance, and visual direction"
+          },
+          {
+            "id": "uiux-upgrade-plan",
+            "description": "Prioritized fix plan with severity levels and a human gate"
+          },
+          {
+            "id": "uiux-apply",
+            "description": "Apply the conformance fixes via ezai-uiux-expert, with a bounded validation loop"
+          },
+          {
+            "id": "uiux-routing",
+            "description": "Route the remaining visual work to the UI skills installed, with the prompt for each"
+          }
+        ],
+        "composes": [
+          "ezai-uiux-expert"
+        ]
+      }
     }
   ]
 }

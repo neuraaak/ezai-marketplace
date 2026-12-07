@@ -32,7 +32,7 @@ src/                               TypeScript sources (compiled to dist/)
     info.ts                        ezai info <plugin>
 dist/                              Compiled CommonJS output — committed, never edited by hand
 plugins/{experts,personas}/<name>/
-  .claude-plugin/plugin.json       Plugin metadata
+  .claude-plugin/plugin.json       Plugin metadata (own fields — category, capabilities, composes — under `metadata`)
   SKILL.md                         Skill content (always at plugin root)
   references/<lang>/*.md           Language-specific references (loaded on demand)
   references/common/*.md           Cross-cutting references

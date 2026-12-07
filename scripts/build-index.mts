@@ -12,9 +12,47 @@ interface CatalogueEntry {
   category: string;
   version?: string;
   author?: unknown;
-  capabilities?: unknown;
-  composes?: unknown;
+  metadata?: { capabilities?: unknown; composes?: unknown };
 }
+
+// Clés de premier niveau reconnues par Claude Code dans plugin.json
+// (https://code.claude.com/docs/en/plugins/manifest-reference). Toute autre clé
+// est retirée au chargement, avec un avertissement dans l'interface des
+// marketplaces : nos données propres vont dans `metadata`.
+const PLUGIN_JSON_KEYS = new Set([
+  '$schema',
+  'name',
+  'displayName',
+  'version',
+  'description',
+  'author',
+  'homepage',
+  'repository',
+  'license',
+  'keywords',
+  'metadata',
+  'icon',
+  'documentationUrl',
+  'supportUrl',
+  'privacyPolicyUrl',
+  'termsOfServiceUrl',
+  'defaultEnabled',
+  'engines',
+  'dependencies',
+  'network',
+  'userConfig',
+  'types',
+  'channels',
+  'skills',
+  'commands',
+  'agents',
+  'hooks',
+  'mcpServers',
+  'lspServers',
+  'outputStyles',
+  'workflows',
+  'experimental',
+]);
 
 interface Assertion {
   id?: string;
@@ -57,17 +95,28 @@ function buildIndex(): Json & { plugins: CatalogueEntry[] } {
     .map((pluginDir) => {
       const pluginJsonPath = path.join(pluginDir, '.claude-plugin', 'plugin.json');
       const meta = JSON.parse(fs.readFileSync(pluginJsonPath, 'utf8'));
+      const unknownKeys = Object.keys(meta).filter((k) => !PLUGIN_JSON_KEYS.has(k));
+      if (unknownKeys.length > 0) {
+        console.warn(
+          `  [plugin.json] ${meta.name} : clé(s) non reconnue(s) par Claude Code : ${unknownKeys.join(', ')} (à déplacer dans metadata)`
+        );
+      }
+      const custom = meta.metadata ?? {};
       const relSource = path.relative(ROOT, pluginDir).replaceAll('\\', '/');
       const entry: CatalogueEntry = {
         name: meta.name,
         description: meta.description || '',
         source: `./${relSource}`,
-        category: meta.category || 'development',
+        category: custom.category || 'development',
       };
       if (meta.version) entry.version = meta.version;
       if (meta.author) entry.author = meta.author;
-      if (meta.capabilities) entry.capabilities = meta.capabilities;
-      if (meta.composes) entry.composes = meta.composes;
+      // `capabilities` et `composes` ne sont pas des champs d'entrée de marketplace :
+      // ils vont dans `metadata`, objet libre que Claude Code ne lit pas.
+      const entryMeta: NonNullable<CatalogueEntry['metadata']> = {};
+      if (custom.capabilities) entryMeta.capabilities = custom.capabilities;
+      if (custom.composes) entryMeta.composes = custom.composes;
+      if (Object.keys(entryMeta).length > 0) entry.metadata = entryMeta;
       return entry;
     })
     .filter(Boolean);

@@ -7,6 +7,14 @@ User-visible changes, newest version first. Upgrade with
 For the full commit-level history, see the
 [developer changelog](../changelog.md).
 
+## 1.11.1 — 2026-12-07
+
+### Fixed
+
+- The Claude marketplace manager no longer warns, for every skill, that `plugin.json` has
+  unrecognized keys `capabilities` and `category`. Those fields now sit under `metadata`,
+  where Claude Code expects data of its own. Nothing changes in how the skills work.
+
 ## 1.11.0 — 2026-12-06
 
 ### New
