@@ -10,7 +10,11 @@ export interface Plugin {
   description: string;
   path?: string;
   source?: string | { path?: string };
-  capabilities?: Array<string | Capability>;
+  /** Champs propres au catalogue, hors schéma Claude Code (que Claude Code ignore). */
+  metadata?: {
+    capabilities?: Array<string | Capability>;
+    composes?: string[];
+  };
 }
 
 export interface Catalogue {

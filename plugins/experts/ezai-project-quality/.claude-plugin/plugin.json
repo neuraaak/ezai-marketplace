@@ -6,31 +6,33 @@
     "name": "ezai",
     "email": "floriansalort@outlook.fr"
   },
-  "category": "development",
-  "capabilities": [
-    {
-      "id": "tests",
-      "description": "Unit tests, parametrized cases, property-based invariants (pytest / Vitest)"
-    },
-    {
-      "id": "validation",
-      "description": "Schema validation at I/O boundaries (Pydantic / Zod)"
-    },
-    {
-      "id": "security",
-      "description": "Endpoint hardening, SQL injection, XSS, auth patterns"
-    },
-    {
-      "id": "secrets",
-      "description": "Secret management for dev and production environments"
-    },
-    {
-      "id": "logging",
-      "description": "Structured logging with correlation IDs"
-    },
-    {
-      "id": "review",
-      "description": "Quality and security review of existing code"
-    }
-  ]
+  "metadata": {
+    "category": "development",
+    "capabilities": [
+      {
+        "id": "tests",
+        "description": "Unit tests, parametrized cases, property-based invariants (pytest / Vitest)"
+      },
+      {
+        "id": "validation",
+        "description": "Schema validation at I/O boundaries (Pydantic / Zod)"
+      },
+      {
+        "id": "security",
+        "description": "Endpoint hardening, SQL injection, XSS, auth patterns"
+      },
+      {
+        "id": "secrets",
+        "description": "Secret management for dev and production environments"
+      },
+      {
+        "id": "logging",
+        "description": "Structured logging with correlation IDs"
+      },
+      {
+        "id": "review",
+        "description": "Quality and security review of existing code"
+      }
+    ]
+  }
 }

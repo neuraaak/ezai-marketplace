@@ -6,35 +6,37 @@
     "name": "ezai",
     "email": "floriansalort@outlook.fr"
   },
-  "category": "development",
-  "capabilities": [
-    {
-      "id": "write-github-actions",
-      "description": "Generate a complete .github/workflows/*.yml from detected toolchain"
-    },
-    {
-      "id": "write-gitlab-ci",
-      "description": "Generate a complete .gitlab-ci.yml from detected toolchain"
-    },
-    {
-      "id": "audit-pipeline",
-      "description": "Audit an existing pipeline: security → correctness → speed → style"
-    },
-    {
-      "id": "debug-ci-failure",
-      "description": "Diagnose a failing job from logs; request debug logs if needed"
-    },
-    {
-      "id": "python-ci-pipeline",
-      "description": "Python jobs: uv/poetry/pdm, ruff/mypy/ty, pytest, OIDC PyPI trusted publishing"
-    },
-    {
-      "id": "javascript-ci-pipeline",
-      "description": "JS/TS jobs: pnpm/npm/yarn, eslint/tsc/vitest, OIDC npm provenance publishing"
-    },
-    {
-      "id": "release-orchestration",
-      "description": "Release patterns: tag-sync → publish → docs, validation/release modes, reusable workflows"
-    }
-  ]
+  "metadata": {
+    "category": "development",
+    "capabilities": [
+      {
+        "id": "write-github-actions",
+        "description": "Generate a complete .github/workflows/*.yml from detected toolchain"
+      },
+      {
+        "id": "write-gitlab-ci",
+        "description": "Generate a complete .gitlab-ci.yml from detected toolchain"
+      },
+      {
+        "id": "audit-pipeline",
+        "description": "Audit an existing pipeline: security → correctness → speed → style"
+      },
+      {
+        "id": "debug-ci-failure",
+        "description": "Diagnose a failing job from logs; request debug logs if needed"
+      },
+      {
+        "id": "python-ci-pipeline",
+        "description": "Python jobs: uv/poetry/pdm, ruff/mypy/ty, pytest, OIDC PyPI trusted publishing"
+      },
+      {
+        "id": "javascript-ci-pipeline",
+        "description": "JS/TS jobs: pnpm/npm/yarn, eslint/tsc/vitest, OIDC npm provenance publishing"
+      },
+      {
+        "id": "release-orchestration",
+        "description": "Release patterns: tag-sync → publish → docs, validation/release modes, reusable workflows"
+      }
+    ]
+  }
 }

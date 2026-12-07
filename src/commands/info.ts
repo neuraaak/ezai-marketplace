@@ -1,6 +1,6 @@
 import type { CatalogueSource, Plugin } from '../types';
 
-function formatCapabilities(capabilities: Plugin['capabilities']): string {
+function formatCapabilities(capabilities: NonNullable<Plugin['metadata']>['capabilities']): string {
   if (!capabilities || capabilities.length === 0) return '';
   const lines = capabilities
     .map((c) => {
@@ -21,7 +21,7 @@ export function formatInfo(plugin: Plugin | null): string {
     `Catégorie: ${plugin.category}`,
     `Desc.    : ${plugin.description}`,
     `Chemin   : ${plugin.path || 'n/a'}`,
-    formatCapabilities(plugin.capabilities),
+    formatCapabilities(plugin.metadata?.capabilities),
   ]
     .filter(Boolean)
     .join('\n');

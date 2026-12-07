@@ -24,7 +24,7 @@ function formatInfo(plugin) {
         `Catégorie: ${plugin.category}`,
         `Desc.    : ${plugin.description}`,
         `Chemin   : ${plugin.path || 'n/a'}`,
-        formatCapabilities(plugin.capabilities),
+        formatCapabilities(plugin.metadata?.capabilities),
     ]
         .filter(Boolean)
         .join('\n');

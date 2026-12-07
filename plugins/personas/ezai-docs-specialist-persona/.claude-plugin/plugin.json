@@ -6,22 +6,24 @@
     "name": "ezai",
     "email": "floriansalort@outlook.fr"
   },
-  "category": "development",
-  "capabilities": [
-    {
-      "id": "docs-audit",
-      "description": "Full site audit: structure gaps vs the documentation profile, coherence findings"
-    },
-    {
-      "id": "docs-upgrade-plan",
-      "description": "Prioritized fix plan with severity levels and human gate"
-    },
-    {
-      "id": "docs-apply",
-      "description": "Apply plan via ezai-docs-writer with bounded validation loop"
-    }
-  ],
-  "composes": [
-    "ezai-docs-writer"
-  ]
+  "metadata": {
+    "category": "development",
+    "capabilities": [
+      {
+        "id": "docs-audit",
+        "description": "Full site audit: structure gaps vs the documentation profile, coherence findings"
+      },
+      {
+        "id": "docs-upgrade-plan",
+        "description": "Prioritized fix plan with severity levels and human gate"
+      },
+      {
+        "id": "docs-apply",
+        "description": "Apply plan via ezai-docs-writer with bounded validation loop"
+      }
+    ],
+    "composes": [
+      "ezai-docs-writer"
+    ]
+  }
 }

@@ -44,6 +44,16 @@ describe('formatInfo', () => {
     expect(output).toContain('1.0.0');
   });
 
+  it('affiche les capacités lues dans metadata', () => {
+    const output = formatInfo({
+      ...plugins[0],
+      metadata: { capabilities: [{ id: 'audit', description: 'Audit SEO' }, 'report'] },
+    });
+    expect(output).toContain('Capacités:');
+    expect(output).toContain('audit: Audit SEO');
+    expect(output).toContain('- report');
+  });
+
   it('retourne un message si plugin non trouvé', () => {
     const output = formatInfo(null);
     expect(output).toContain('introuvable');
