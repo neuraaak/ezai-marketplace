@@ -8,7 +8,7 @@ The building blocks of a `.gitlab-ci.yml`. For release automation (parent-child 
 stages: [lint, test, build, deploy]
 
 default:
-  image: node:22-bookworm-slim     # pinned, not :latest
+  image: node:26-bookworm-slim     # pinned, not :latest
 
 workflow:                          # control when the whole pipeline runs
   rules:

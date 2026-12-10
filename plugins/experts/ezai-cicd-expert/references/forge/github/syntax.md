@@ -71,7 +71,7 @@ Most setup actions cache natively — prefer that over hand-rolled `actions/cach
 ```yaml
 - uses: actions/setup-node@<sha>
   with:
-    node-version: "22"
+    node-version: "26"
     cache: pnpm                    # keyed on pnpm-lock.yaml automatically
 ```
 

@@ -34,7 +34,7 @@ Each entry: **tool** — detect via · logo slug · brand hex
 - pnpm — `pnpm-lock.yaml` · `pnpm` · `F69220`
 - npm — `package-lock.json` · `npm` · `CB3837`
 - yarn — `yarn.lock` · `yarn` · `2C8EBB`
-- bun — `bun.lockb` · `bun` · `FBF0DF`
+- bun — `bun.lock` or `bun.lockb` · `bun` · `FBF0DF`
 
 ### Linter
 

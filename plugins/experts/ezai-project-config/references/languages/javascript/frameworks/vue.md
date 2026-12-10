@@ -37,7 +37,7 @@ import vue from "@vitejs/plugin-vue";
 
 export default defineConfig({
   plugins: [vue()],
-  build: { target: "ES2026", sourcemap: true },
+  build: { sourcemap: true },  // keep Vite's default browser target — not an ES edition
 });
 ```
 
@@ -100,10 +100,10 @@ The base Node runtime stage is replaced by a static server (no Node at runtime):
 
 ```dockerfile
 # Build stage
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
-RUN corepack enable && pnpm install --frozen-lockfile
+RUN npm install --global pnpm@12.29.0 && pnpm install --frozen-lockfile   # same version as packageManager
 COPY . .
 RUN pnpm run build
 

@@ -89,7 +89,7 @@ class Money {
 }
 ```
 
-## TypeScript type system (TS 5.x)
+## TypeScript type system (TypeScript 6 / 7)
 
 ```typescript
 // strict: true in tsconfig.json — non-negotiable

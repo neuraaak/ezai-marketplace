@@ -12,11 +12,11 @@ Lint / format-check / type-check / security-scan are independent and gate the re
 
 ## JS/TS-specific concerns
 
-- **Version matrix:** test the project's supported Node range — the `engines.node` floor up to current LTS (e.g. `["22", "24"]`). A project pinned to one exact Node version in `engines` has a single-cell matrix; don't invent a range it doesn't support.
+- **Version matrix:** test the project's supported Node range — the `engines.node` floor up to current LTS (e.g. `["24", "26"]`). A project pinned to one exact Node version in `engines` has a single-cell matrix; don't invent a range it doesn't support.
 - **Runner prefix:** prefer the project's own `package.json` scripts (`pnpm lint`, `pnpm build`) over raw tool calls — they encode the intended invocation. Use `pnpm exec <tool>` only when there's no script.
 - **Frozen installs:** the install command must respect the lockfile — `pnpm install --frozen-lockfile`, `npm ci`, `yarn install --immutable`, `bun install --frozen-lockfile`.
-- **Pin the package manager:** either `pnpm/action-setup` with an explicit `version:`, or `corepack enable && corepack prepare pnpm@<version> --activate`. Pick one — `packageManager` in `package.json` plus a floating action version is how pnpm drifts between runners.
-- **Publish auth:** prefer OIDC + `npm publish --provenance` (signed attestation); fall back to `NPM_TOKEN`. Both resolutions are in the registry.
+- **Pin the package manager:** `pnpm/action-setup` with an explicit `version:` matching `packageManager`. Corepack is no longer bundled with Node.js from 25 on, so `corepack enable` is not an option on current runners — a floating action version is how pnpm drifts between runners.
+- **Publish auth:** prefer OIDC trusted publishing (npm ≥ 11.5.1) — from GitHub Actions or GitLab it publishes the provenance attestation automatically; fall back to `NPM_TOKEN` + `--provenance`. Both resolutions are in the registry.
 - **Always `--ignore-scripts` on publish:** the publish job holds the release credential; a compromised `prepublishOnly` must not run there.
 - **`--ignore-scripts` on a docs/build install too**, then `pnpm rebuild <pkg…>` for the handful of packages that genuinely need a native binary (esbuild, sharp…). This cuts arbitrary install-time code execution down to an explicit list.
 - **Dependency audit scope:** `pnpm audit --audit-level high --prod`. The dev tree routinely carries advisories with no upstream fix — gating on them blocks every PR without making the shipped package any safer.
@@ -34,9 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@<sha>      # pin every action to a SHA (principles.md)
       - uses: pnpm/action-setup@<sha>
-        with: { version: "11" }
+        with: { version: "12" }
       - uses: actions/setup-node@<sha>
-        with: { node-version: "24", cache: pnpm }
+        with: { node-version: "26", cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm exec tsc --noEmit
@@ -48,11 +48,11 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      matrix: { node: ["22", "24"] }
+      matrix: { node: ["24", "26"] }
     steps:
       - uses: actions/checkout@<sha>
       - uses: pnpm/action-setup@<sha>
-        with: { version: "11" }
+        with: { version: "12" }
       - uses: actions/setup-node@<sha>
         with: { node-version: "${{ matrix.node }}", cache: pnpm }
       - run: pnpm install --frozen-lockfile

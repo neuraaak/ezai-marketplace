@@ -71,7 +71,7 @@ const API_KEY = process.env.API_KEY ?? "";
 
 - `node:crypto` or Web Crypto API — never legacy `crypto-js`.
 - Strict Zod validation on all external and LLM-generated data before processing.
-- Node.js `--permission` flag (Node 24+) for sandboxing scripts.
+- Node.js `--permission` flag (stable since Node 22.13) for sandboxing scripts.
 - `helmet` (Express) or equivalent for HTTP security headers (CSP, HSTS, etc.).
 - `pnpm audit` in CI for dependency vulnerability scanning.
 
