@@ -64,7 +64,7 @@ Ask once. Never open a second round of questions, and skip this step entirely wh
 | Language                | File                                        |
 | :---------------------- | :------------------------------------------ |
 | Python                  | `references/languages/python/config.md` + `versions.md` (+ `package-managers.md` when not on uv) |
-| JavaScript / TypeScript | `references/languages/javascript/config.md` |
+| JavaScript / TypeScript | `references/languages/javascript/config.md` + `versions.md` (+ `package-managers.md` when not on pnpm) |
 | PHP                     | `references/languages/php/config.md`        |
 
 For monorepos spanning both languages, load both files and apply each to its respective subdirectory. If a file is inaccessible, notify the user and fall back to `references/common/config.md`.

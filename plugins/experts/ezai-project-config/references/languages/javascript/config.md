@@ -2,9 +2,9 @@
 
 ## Rules
 
-- **VERSION**: ES2026 / Node.js 24+ minimum.
+- **VERSION**: Node.js 26 (Active LTS) for new projects; an existing project keeps its `engines.node`. Gate every feature on that floor — see `versions.md`.
 - **ESM**: always `"type": "module"` in `package.json`. Never CommonJS for new projects.
-- **MANAGER**: `pnpm` as the package manager; commit `pnpm-lock.yaml`.
+- **MANAGER**: `pnpm` as the package manager; commit `pnpm-lock.yaml`. A project already on npm, Yarn, Bun or Deno keeps it — see `package-managers.md`.
 - **DETERMINISM**: `pnpm install --frozen-lockfile` in CI.
 
 ## Version pinning
