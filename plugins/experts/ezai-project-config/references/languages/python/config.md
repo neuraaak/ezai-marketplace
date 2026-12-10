@@ -158,7 +158,7 @@ plugins:
 ## Core syntax (3.13+)
 
 ```python
-from __future__ import annotations  # deferred annotations — always
+from __future__ import annotations  # only while requires-python < 3.14
 
 from pathlib import Path             # pathlib only, not os.path
 
@@ -167,11 +167,11 @@ def read_file(path: str | Path) -> bytes:   # union with |, not Union[]
         return f.read()
 ```
 
-- `from __future__ import annotations` in every file
+- `from __future__ import annotations` in every file **while the floor is below 3.14**. From a 3.14 floor, annotations are deferred by default (PEP 649/749) and the import is deprecated: don't add it to new files; it keeps working until at least 3.13's end of life (2029-10)
 - `pathlib.Path` exclusively for filesystem operations
 - Union syntax `int | str` (not `Union`)
 - `with` statements for any resource cleanup
-- `t-strings` (PEP 750) for safe templating in 3.14+
+- `t-strings` (PEP 750) for safe templating once the floor is 3.14+
 
 ## Docker multi-stage (Python)
 
@@ -217,7 +217,7 @@ API_KEY = get_env("API_KEY")
 
 - `uv` exclusively for package management; `uv.lock` committed.
 - `pyproject.toml` is the single source of truth.
-- `from __future__ import annotations` in every Python file.
+- `from __future__ import annotations` in every Python file while `requires-python` is below 3.14.
 - `hatchling` as the build backend.
 - `ruff lint` + `ruff format` configured with commented rules.
 - Dev commands declared once in `[tool.poe.tasks]` — not duplicated across README, CI and `pre-commit`.

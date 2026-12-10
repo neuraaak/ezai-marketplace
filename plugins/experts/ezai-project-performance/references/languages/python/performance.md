@@ -75,7 +75,7 @@ except asyncio.CancelledError:
     pass  # cleanup if needed
 ```
 
-## Threading — CPU-bound (3.14+)
+## Threading — CPU-bound (free-threaded build only, 3.14+)
 
 ```python
 from concurrent.futures import ThreadPoolExecutor
@@ -142,4 +142,4 @@ for stat in top[:5]:
 - `asyncio.Semaphore` to bound concurrency.
 - Generators for processing large files/streams.
 - No premature optimization — profile first.
-- Python 3.14+: `threading` preferred over `multiprocessing` for CPU-bound work.
+- CPU-bound: `multiprocessing` on the default build; `threading` only on the free-threaded build (`python3.14t`, PEP 779) with GIL-safe extensions.

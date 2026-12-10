@@ -98,7 +98,7 @@ class User:
 ## Type system
 
 ```python
-from __future__ import annotations
+from __future__ import annotations  # only while requires-python < 3.14
 from typing import Protocol, TypedDict, Literal, Annotated, Mapping
 
 # Native generics (not typing.List / typing.Dict)
@@ -108,7 +108,7 @@ counts: dict[str, int]
 # Literal — fixed set of values
 Status = Literal["pending", "active", "closed"]
 
-# Immutable config — Mapping, or frozendict in 3.14+
+# Immutable config — Mapping, or the frozendict builtin once the floor is 3.15+ (PEP 814)
 Config = Mapping[str, str]
 ```
 
@@ -177,5 +177,5 @@ def test_process_order() -> None:
 - Fakes (not complex mocks) used to test Ports.
 - `@dataclass(frozen=True)` for immutable Value Objects.
 - `TypedDict` for external data without logic.
-- `from __future__ import annotations` at the top of every file.
+- `from __future__ import annotations` at the top of every file while `requires-python` is below 3.14 (deferred by default from 3.14, PEP 649/749).
 - Zero `Any`, zero `typing.List`/`typing.Dict`.
