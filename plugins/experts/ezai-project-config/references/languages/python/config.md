@@ -8,7 +8,8 @@
 - **LINT (deep)**: `ruff` covers PEP8 + a dozen tools, but `pylint` adds inter-file semantic analysis Ruff doesn't yet do — add it as a **CI-only second pass** if the project needs it, never as a pre-commit gate (too slow/noisy).
 - **BACKEND**: `hatchling` as the build backend — no `setuptools`, no `flit`.
 - **CENTRAL**: all tool config in `pyproject.toml` — no `setup.cfg`, no `tox.ini`.
-- **VERSION**: Python 3.13+ minimum. Pin in `.python-version`.
+- **VERSION**: Python 3.13+ minimum. Pin in `.python-version`. Gate every feature on `requires-python` — see `versions.md`.
+- **MANAGER**: uv by default; a project already on Poetry, PDM, conda or pixi keeps it — see `package-managers.md`.
 
 ## Environment
 
@@ -54,6 +55,8 @@ build-backend = "hatchling.build"
 name = "my-project"
 version = "0.1.0"
 requires-python = ">=3.13"
+license = "MIT"                 # PEP 639 — SPDX expression, not a table
+license-files = ["LICENSE*"]
 dependencies = []
 
 # 🧰 Dev tooling (PEP 735 — installed by `uv sync` by default)

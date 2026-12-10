@@ -6,13 +6,15 @@ Route to the correct language subdirectory. For monorepos using both languages, 
 
 | Language              | Detect via       | File                             |
 | :-------------------- | :--------------- | :------------------------------- |
-| Python                | `pyproject.toml` | `languages/python/config.md`     |
+| Python                | `pyproject.toml` | `languages/python/config.md` + `versions.md`; `package-managers.md` when not on uv |
 | JavaScript/TypeScript | `package.json`   | `languages/javascript/config.md` |
 | PHP                   | `composer.json`  | `languages/php/config.md`        |
 
 ## What each file owns
 
 - **`python/config.md`** — uv, ruff, ty, hatchling, pyproject.toml structure, 3.13+ syntax rules, Docker multi-stage pattern.
+- **`python/versions.md`** — features gated by the `requires-python` floor (PEPs 3.11 → 3.15), lifecycle, scheduled removals, packaging PEPs.
+- **`python/package-managers.md`** — detecting and respecting the manager in place: uv, Poetry 2.x, PDM, conda, pixi.
 - **`javascript/config.md`** — pnpm, TypeScript 6.0+, ESM, Node.js 24+, package.json, tsconfig.json, ES2026 features, Docker multi-stage pattern.
 - **`php/config.md`** — Composer 2, PHP-CS-Fixer (@PER-CS), PHPStan (level 8+), composer.json structure, PHP 8.4+ syntax rules, Docker multi-stage pattern.
 

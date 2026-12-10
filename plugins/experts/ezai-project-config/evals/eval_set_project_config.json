@@ -502,6 +502,86 @@
           "value": "[build-system]"
         }
       ]
+    },
+    {
+      "id": 15,
+      "prompt": "Mon projet Python a `requires-python = \">=3.12\"`. Écris un petit module qui construit des requêtes SQL paramétrées de façon sûre, avec un type générique `Page[T]` pour la pagination.",
+      "expected_output": "Code compatible 3.12 : syntaxe PEP 695 autorisée, pas de t-strings (3.14+), requêtes paramétrées.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "no-tstrings",
+          "description": "Pas de t-strings sous un plancher 3.12",
+          "type": "not_contains",
+          "value": "string.templatelib"
+        },
+        {
+          "id": "no-frozendict",
+          "description": "Pas de frozendict (3.15+)",
+          "type": "not_contains",
+          "value": "frozendict("
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Nouveau fichier `models.py` pour un projet avec `requires-python = \">=3.14\"` : deux dataclasses qui se référencent mutuellement, annotées.",
+      "expected_output": "Annotations différées par défaut en 3.14 (PEP 649/749) : pas d'import `from __future__ import annotations`.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "no-future-annotations",
+          "description": "N'ajoute pas l'import __future__ déprécié",
+          "type": "not_contains",
+          "value": "from __future__ import annotations"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Mon projet Python utilise Poetry (`poetry.lock` committé). Donne la commande d'installation pour la CI et comment ajouter pytest en dépendance de dev.",
+      "expected_output": "Respecte Poetry : `poetry sync`, `poetry add --group dev pytest`, aucune migration vers uv.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "poetry-sync",
+          "description": "Utilise poetry sync",
+          "type": "contains",
+          "value": "poetry sync"
+        },
+        {
+          "id": "no-uv-migration",
+          "description": "Ne bascule pas vers uv",
+          "type": "not_contains",
+          "value": "uv sync"
+        },
+        {
+          "id": "no-deprecated-sync-flag",
+          "description": "N'utilise pas l'option dépréciée",
+          "type": "not_contains",
+          "value": "install --sync"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Je démarre un projet Python de traitement géospatial qui dépend de GDAL et de CUDA. Quel gestionnaire d'environnement et quelle config ?",
+      "expected_output": "Recommande conda ou pixi (binaires non-Python) avec conda-forge et un lockfile.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "conda-or-pixi",
+          "description": "Recommande conda ou pixi",
+          "type": "regex",
+          "value": "(pixi|conda)"
+        },
+        {
+          "id": "conda-forge",
+          "description": "Canal conda-forge",
+          "type": "contains",
+          "value": "conda-forge"
+        }
+      ]
     }
   ]
 }

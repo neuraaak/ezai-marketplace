@@ -63,7 +63,7 @@ Ask once. Never open a second round of questions, and skip this step entirely wh
 
 | Language                | File                                        |
 | :---------------------- | :------------------------------------------ |
-| Python                  | `references/languages/python/config.md`     |
+| Python                  | `references/languages/python/config.md` + `versions.md` (+ `package-managers.md` when not on uv) |
 | JavaScript / TypeScript | `references/languages/javascript/config.md` |
 | PHP                     | `references/languages/php/config.md`        |
 
