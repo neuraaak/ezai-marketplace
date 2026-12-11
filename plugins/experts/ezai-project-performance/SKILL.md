@@ -1,7 +1,7 @@
 ---
 name: ezai-project-performance
 description: >
-  Performance optimization and concurrency models for Python and JS/TS.
+  Performance optimization and concurrency models for Python, JS/TS and PHP.
   Covers: async/await vs threading vs multiprocessing selection, Web Workers,
   generators/async iterables for large datasets, profiling, caching, cancellation.
 

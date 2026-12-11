@@ -1,6 +1,6 @@
 {
   "name": "ezai-project-quality",
-  "description": "Testing, security, and input validation for Python and JS/TS projects: write tests, secure endpoints, validate schemas, manage secrets, and harden production code.",
+  "description": "Testing, security, and input validation for Python, JS/TS and PHP projects: write tests, secure endpoints, validate schemas, manage secrets, and harden production code.",
   "version": "1.11.1",
   "author": {
     "name": "ezai",

@@ -1,7 +1,7 @@
 ---
 name: ezai-project-quality
 description:
-  "Testing, security, and input validation standards for Python and JS/TS
+  "Testing, security, and input validation standards for Python, JS/TS and PHP
   projects. Use for writing tests, adding schema validation, securing endpoints,
   managing secrets, or hardening production code.
 

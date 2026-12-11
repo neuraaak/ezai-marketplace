@@ -179,7 +179,7 @@
     },
     {
       "name": "ezai-project-architect",
-      "description": "Architecture and design standards for Python and JS/TS projects: module structure, public API surface, design patterns (Repository, Factory, Composition), Hexagonal architecture, and type system contracts.",
+      "description": "Architecture and design standards for Python, JS/TS and PHP projects: module structure, public API surface, design patterns (Repository, Factory, Composition), Hexagonal architecture, and type system contracts.",
       "source": "./plugins/experts/ezai-project-architect",
       "category": "development",
       "version": "1.11.1",
@@ -226,7 +226,7 @@
     },
     {
       "name": "ezai-project-config",
-      "description": "Toolchain setup, project configuration, and infrastructure standards for Python and JS/TS projects: pyproject.toml, package.json, linters, Docker, lockfiles, env vars, and observability.",
+      "description": "Toolchain setup, project configuration, and infrastructure standards for Python, JS/TS and PHP projects: pyproject.toml, package.json, composer.json, runtime version floors, package managers, linters, Docker, lockfiles, env vars, and observability.",
       "source": "./plugins/experts/ezai-project-config",
       "category": "development",
       "version": "1.11.1",
@@ -245,16 +245,28 @@
             "description": "Initialize or audit a JS/TS project's package.json"
           },
           {
+            "id": "composer-json-structure",
+            "description": "Initialize or audit a PHP project's composer.json"
+          },
+          {
             "id": "linting-formatting-typecheck",
-            "description": "Configure ruff, ty (Python) or ESLint, tsc (JS/TS)"
+            "description": "Configure ruff, ty (Python), Biome or ESLint, tsc (JS/TS), PHPStan, PHP-CS-Fixer (PHP)"
           },
           {
             "id": "docker-multistage",
-            "description": "Write a production-ready multi-stage Dockerfile for Python or Node.js"
+            "description": "Write a production-ready multi-stage Dockerfile for Python, Node.js or PHP"
           },
           {
             "id": "lockfile-reproducibility",
-            "description": "Set up uv.lock, pnpm-lock.yaml, and deterministic CI installs"
+            "description": "Set up uv.lock, pnpm-lock.yaml, composer.lock, and deterministic CI installs"
+          },
+          {
+            "id": "runtime-version-floor",
+            "description": "Gate language and runtime features on the project floor (requires-python, engines.node, require.php)"
+          },
+          {
+            "id": "package-manager-detection",
+            "description": "Detect and keep the package manager in place (uv, Poetry, conda, pnpm, npm, Yarn, Bun)"
           },
           {
             "id": "env-vars-secrets",
@@ -277,7 +289,7 @@
     },
     {
       "name": "ezai-project-performance",
-      "description": "Concurrency, async patterns, and performance optimization for Python and JS/TS projects: async/await, threading vs multiprocessing, profiling, streaming, and cancellation patterns.",
+      "description": "Concurrency, async patterns, and performance optimization for Python, JS/TS and PHP projects: async/await, threading vs multiprocessing, profiling, streaming, and cancellation patterns.",
       "source": "./plugins/experts/ezai-project-performance",
       "category": "development",
       "version": "1.11.1",
@@ -320,7 +332,7 @@
     },
     {
       "name": "ezai-project-quality",
-      "description": "Testing, security, and input validation for Python and JS/TS projects: write tests, secure endpoints, validate schemas, manage secrets, and harden production code.",
+      "description": "Testing, security, and input validation for Python, JS/TS and PHP projects: write tests, secure endpoints, validate schemas, manage secrets, and harden production code.",
       "source": "./plugins/experts/ezai-project-quality",
       "category": "development",
       "version": "1.11.1",
