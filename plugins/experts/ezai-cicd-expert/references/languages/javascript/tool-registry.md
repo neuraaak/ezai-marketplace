@@ -10,7 +10,7 @@ Never hard-code a fixed stack. An npm + biome + jest project must yield a differ
 
 **Prefer the project's own scripts.** If `package.json` defines `"lint"`, `"test"`, `"build"`, call `pnpm lint`, `pnpm test`, `pnpm build` — they encode the intended invocation and stay correct as the project evolves. Use `pnpm exec <tool>` only when no script wraps it.
 
-**Pin the package manager version** — either `pnpm/action-setup` with an explicit `version:`, or `corepack enable && corepack prepare pnpm@<version> --activate`. One mechanism only; mixing them is how a runner ends up on a different pnpm than the lockfile expects.
+**Pin the package manager version** — `pnpm/action-setup` with an explicit `version:` matching `packageManager` (Corepack is no longer bundled with Node.js from 25 on). A floating version is how a runner ends up on a different pnpm than the lockfile expects.
 
 **If multiple candidates match,** the one with a config file/lockfile present wins. If still ambiguous, ask.
 
@@ -21,7 +21,7 @@ Never hard-code a fixed stack. An npm + biome + jest project must yield a differ
 - pnpm — `pnpm-lock.yaml` · `pnpm install --frozen-lockfile`
 - npm — `package-lock.json` · `npm ci`
 - yarn — `yarn.lock` · `yarn install --immutable`
-- bun — `bun.lockb` · `bun install --frozen-lockfile`
+- bun — `bun.lock` (text, Bun ≥ 1.2; `bun.lockb` on older projects) · `bun install --frozen-lockfile`
 
 ## Lint
 

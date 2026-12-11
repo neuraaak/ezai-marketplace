@@ -16,7 +16,7 @@ handles database isolation between tests.
 ```json
 {
     "require-dev": {
-        "phpunit/phpunit": "^11.0"
+        "phpunit/phpunit": "^13.0"
     }
 }
 ```

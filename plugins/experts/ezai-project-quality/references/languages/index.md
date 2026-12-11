@@ -14,7 +14,7 @@ Route to the correct language subdirectory. For mixed repos, load both language 
 
 - **`python/quality.md`** — pytest, hypothesis, Pydantic validation, secret management, python-dotenv, bcrypt, structured logging.
 - **`javascript/quality.md`** — node:test / Vitest, Zod validation, fast-check, secret management, Node.js permission model.
-- **`php/quality.md`** — PHPUnit 11+ (#[Test] / #[DataProvider]), fakes over mocks, symfony/validator, argon2id, PDO prepared statements, Monolog JsonFormatter.
+- **`php/quality.md`** — PHPUnit 12+ (#[Test] / #[DataProvider]), fakes over mocks, symfony/validator, argon2id, PDO prepared statements, Monolog JsonFormatter.
 
 ## Frameworks (delta-only)
 

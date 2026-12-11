@@ -6,15 +6,21 @@ Route to the correct language subdirectory. For monorepos using both languages, 
 
 | Language              | Detect via       | File                             |
 | :-------------------- | :--------------- | :------------------------------- |
-| Python                | `pyproject.toml` | `languages/python/config.md`     |
-| JavaScript/TypeScript | `package.json`   | `languages/javascript/config.md` |
-| PHP                   | `composer.json`  | `languages/php/config.md`        |
+| Python                | `pyproject.toml` | `languages/python/config.md` + `versions.md`; `package-managers.md` when not on uv |
+| JavaScript/TypeScript | `package.json`   | `languages/javascript/config.md` + `versions.md`; `package-managers.md` when not on pnpm |
+| PHP                   | `composer.json`  | `languages/php/config.md` + `versions.md`; `tooling.md` for CI, extensions, servers |
 
 ## What each file owns
 
 - **`python/config.md`** — uv, ruff, ty, hatchling, pyproject.toml structure, 3.13+ syntax rules, Docker multi-stage pattern.
-- **`javascript/config.md`** — pnpm, TypeScript 6.0+, ESM, Node.js 24+, package.json, tsconfig.json, ES2026 features, Docker multi-stage pattern.
-- **`php/config.md`** — Composer 2, PHP-CS-Fixer (@PER-CS), PHPStan (level 8+), composer.json structure, PHP 8.4+ syntax rules, Docker multi-stage pattern.
+- **`python/versions.md`** — features gated by the `requires-python` floor (PEPs 3.11 → 3.15), lifecycle, scheduled removals, packaging PEPs.
+- **`python/package-managers.md`** — detecting and respecting the manager in place: uv, Poetry 2.x, PDM, conda, pixi.
+- **`javascript/config.md`** — pnpm, TypeScript 6–7, ESM, Node.js 26, package.json, tsconfig.json, Docker multi-stage pattern.
+- **`javascript/versions.md`** — features gated by the `engines.node` floor: TC39 stages, ES2022 → ES2027, Node.js lines and feature stability, TypeScript 6 → 7.
+- **`javascript/package-managers.md`** — detecting and respecting the manager in place: pnpm, npm, Yarn, Bun, Deno; pinning without Corepack.
+- **`php/config.md`** — Composer 2, PHP-CS-Fixer (@PER-CS), PHPStan (level 8+), composer.json structure, PHP 8.5 syntax rules, Docker multi-stage pattern.
+- **`php/versions.md`** — features gated by the `require.php` floor (RFCs 8.1 → 8.6), lifecycle, ecosystem floors (Symfony, Laravel, PHPUnit, Pest), PSR/PER.
+- **`php/tooling.md`** — Composer in CI and its security policies, PIE for extensions, application servers (FPM, FrankenPHP, Octane).
 
 ## Frameworks (delta-only)
 

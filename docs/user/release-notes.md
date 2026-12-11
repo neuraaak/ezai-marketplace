@@ -7,6 +7,43 @@ User-visible changes, newest version first. Upgrade with
 For the full commit-level history, see the
 [developer changelog](../changelog.md).
 
+## 1.12.0 — 2026-12-11
+
+### New
+
+- `ezai-project-config` now checks which language features your project may use. It reads
+  the minimum version the project declares (`requires-python`, `engines.node` or
+  `require.php`) and only suggests what that version supports: no t-strings on a Python
+  3.12 project, no `Temporal` on Node 22, no pipe operator on PHP 8.2. Each language has a
+  version reference with its support calendar, features by version and scheduled
+  removals: PEPs for Python, TC39, Node.js and TypeScript for JS, RFCs and PSR/PER for PHP.
+- The skill also respects the package manager already in place instead of moving the
+  project to the default one: Poetry, PDM, conda or pixi for Python; npm, Yarn, Bun or
+  Deno for JS. For PHP, a tooling reference covers Composer in CI and its security
+  policies, PIE for extensions, and application servers (FPM, FrankenPHP, Octane).
+
+### Changed
+
+- New projects now default to Python 3.13, Node.js 26 and PHP 8.5.
+- Docker and CI examples no longer use Corepack, which Node.js stopped bundling in
+  version 25. They install pnpm at the version pinned in `packageManager`.
+- Examples follow current releases: TypeScript 6 and 7, pnpm 12, Symfony 8, Laravel 13,
+  PHPUnit 13 and Composer 2.11.
+
+### Fixed
+
+- Python: `frozendict` is listed for 3.15, not 3.14. `from __future__ import annotations`
+  is recommended only below 3.14. Threads for CPU-bound work are advised only on the
+  free-threaded build. `poetry install --sync`, now deprecated, is replaced by
+  `poetry sync`.
+- JS/TS: `tsconfig` examples use `target: "ES2025"`, because TypeScript 6 and 7 reject
+  `ES2026`. `Temporal` is listed from Node.js 26, not 24.
+- PHP: the CI instructions no longer use `composer install --frozen-lockfile`, which does
+  not exist. They run `composer validate --strict --check-lock` before
+  `composer install`. Dockerfiles no longer install OPcache, which is built into PHP 8.5.
+
+Run [Update installed skills](./tasks/update-skills.md) after upgrading.
+
 ## 1.11.1 — 2026-12-07
 
 ### Fixed

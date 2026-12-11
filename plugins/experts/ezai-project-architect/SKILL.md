@@ -1,7 +1,7 @@
 ---
 name: ezai-project-architect
 description: >
-  Architecture and design standards for Python and JS/TS projects.
+  Architecture and design standards for Python, JS/TS and PHP projects.
   Covers: modular structure, public API surface, design patterns
   (Repository, Factory, Composition), Hexagonal architecture (Ports & Adapters),
   Value Objects, and type-system contracts.

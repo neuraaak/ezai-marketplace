@@ -21,7 +21,7 @@ tests/
 
 Tag integration tests with `@group integration` to allow fast unit-only runs in CI.
 
-## PHPUnit 11+ — unit tests
+## PHPUnit 12+ — unit tests (13 on PHP 8.4+)
 
 ```php
 <?php
@@ -280,7 +280,7 @@ $logger->error('Payment failed', [
 
 ## Success criteria
 
-- Tests are `final` classes, use `#[Test]` + `#[DataProvider]` attributes (PHPUnit 11+).
+- Tests are `final` classes, use `#[Test]` + `#[DataProvider]` attributes (PHPUnit 12+; 11 and older are out of bugfix support).
 - Fakes implement the domain interface — no `createMock()` for internal ports.
 - All I/O boundaries validated (HTTP, CLI, queue) with `symfony/validator` or equivalent.
 - `password_hash(PASSWORD_ARGON2ID)` for passwords; `random_bytes()` for tokens.

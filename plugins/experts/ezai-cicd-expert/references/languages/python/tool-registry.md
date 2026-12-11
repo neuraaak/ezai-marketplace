@@ -19,7 +19,7 @@ Never hard-code a fixed stack. A poetry + mypy + sphinx project must yield a poe
 ## Package install (reproducible)
 
 - uv — `uv.lock` or `[tool.uv]` · `uv sync --frozen` (add `--extra <name>` / `--all-extras` for optional groups)
-- poetry — `poetry.lock` or `[tool.poetry]` · `poetry install --no-interaction --sync`
+- poetry — `poetry.lock` or `[tool.poetry]` · `poetry sync --no-interaction` (Poetry 2.x; `install --sync` is deprecated)
 - pdm — `pdm.lock` or `[tool.pdm]` · `pdm install --frozen-lockfile`
 - pip — `requirements*.txt` · `pip install -r requirements.txt` (commit a pinned/hashed file)
 

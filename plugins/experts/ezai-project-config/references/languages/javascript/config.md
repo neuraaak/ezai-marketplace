@@ -2,20 +2,21 @@
 
 ## Rules
 
-- **VERSION**: ES2026 / Node.js 24+ minimum.
+- **VERSION**: Node.js 26 (Active LTS) for new projects; an existing project keeps its `engines.node`. Gate every feature on that floor — see `versions.md`.
 - **ESM**: always `"type": "module"` in `package.json`. Never CommonJS for new projects.
-- **MANAGER**: `pnpm` as the package manager; commit `pnpm-lock.yaml`.
+- **MANAGER**: `pnpm` as the package manager; commit `pnpm-lock.yaml`. A project already on npm, Yarn, Bun or Deno keeps it — see `package-managers.md`.
 - **DETERMINISM**: `pnpm install --frozen-lockfile` in CI.
 
 ## Version pinning
 
-Pin the package manager via corepack (the standard) — committed in `package.json`,
-enabled with `corepack enable`:
+Pin the package manager in `package.json` with `packageManager`. Corepack is no longer
+bundled with Node.js from 25 on: don't rely on `corepack enable` — install pnpm explicitly
+(`npm install --global pnpm@<version>`, or `pnpm/action-setup` in CI).
 
 ```json
 {
-  "packageManager": "pnpm@11.22.0",
-  "engines": { "node": ">=24" }
+  "packageManager": "pnpm@12.29.0",
+  "engines": { "node": ">=26" }
 }
 ```
 
@@ -23,7 +24,7 @@ Pin the Node version separately via `.nvmrc`:
 
 ```text
 # .nvmrc
-24
+26
 ```
 
 Volta remains an alternative that pins both Node and pnpm in one place:
@@ -31,8 +32,8 @@ Volta remains an alternative that pins both Node and pnpm in one place:
 ```json
 {
   "volta": {
-    "node": "24.1.0",
-    "pnpm": "9.12.0"
+    "node": "26.15.0",
+    "pnpm": "12.29.0"
   }
 }
 ```
@@ -42,7 +43,7 @@ Volta remains an alternative that pins both Node and pnpm in one place:
 ```json
 {
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": { "node": ">=26" },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "lint": "eslint src/",
@@ -53,12 +54,12 @@ Volta remains an alternative that pins both Node and pnpm in one place:
 }
 ```
 
-## `tsconfig.json` (TS 5.x)
+## `tsconfig.json` (TypeScript 6 / 7)
 
 ```json
 {
   "compilerOptions": {
-    "target": "ES2026",
+    "target": "ES2025",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "strict": true,
@@ -71,14 +72,17 @@ Volta remains an alternative that pins both Node and pnpm in one place:
 }
 ```
 
-- `strict: true` non-negotiable
-- `types: []` speeds up compilation by disabling automatic type inclusion
+- `strict: true` non-negotiable (the default since TS 6.0 — keep it explicit)
+- `types: []` disables automatic type inclusion (also the TS 6.0 default)
 - `noUncheckedIndexedAccess` catches array-index bugs
+- `target` stops at `ES2025` in TS 6.0 and 7.0 — `ES2026` is rejected; use `ESNext` to
+  emit newer syntax unchanged
 
-> **Forward note — TypeScript 7 (`tsgo`):** the compiler is being rewritten in Go
-> (~10× faster, semantically identical). Available today as a preview
-> (`@typescript/native-preview`); becomes the stable `tsc` in TS 7 GA (~mid-2026).
-> The swap is drop-in — keep using `tsc --noEmit`, adopt on GA.
+TypeScript 7.0 (July 2026) is the Go compiler, as `typescript` on npm — ~10× faster, same
+`tsc` commands. It removes every option TS 6.0 deprecated (`target: ES5`,
+`moduleResolution: node10`, `baseUrl`, AMD/UMD/System, `esModuleInterop: false`): clear
+TS 6.0 deprecation warnings before upgrading. Tools calling the compiler API stay on 6.x
+until the 7.1 API ships.
 
 ## Linting & formatting — pick one toolchain
 
@@ -131,11 +135,11 @@ export default tseslint.config(
 );
 ```
 
-## Modern syntax (ES2026 / Node 24+)
+## Modern syntax (Node 26+)
 
 ```typescript
-// Temporal API — prefer over Date for new date/time code where the runtime
-// ships it (Node 24+ / modern browsers); fall back to Date or a polyfill otherwise
+// Temporal — enabled by default from Node 26; not yet Baseline in browsers,
+// so front-end code needs a polyfill or Date
 const now = Temporal.Now.plainDateTimeISO();
 
 // Explicit Resource Management — automatic cleanup at end of scope
@@ -172,15 +176,15 @@ const API_KEY = getEnv("API_KEY");
 
 ```dockerfile
 # Build stage
-FROM node:24-alpine AS builder
+FROM node:26-alpine AS builder
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
-RUN corepack enable && pnpm install --frozen-lockfile
+RUN npm install --global pnpm@12.29.0 && pnpm install --frozen-lockfile   # same version as packageManager
 COPY src/ src/ tsconfig.json ./
 RUN pnpm run build
 
 # Runtime stage
-FROM node:24-alpine
+FROM node:26-alpine
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 USER appuser
 WORKDIR /app
@@ -190,7 +194,7 @@ HEALTHCHECK --interval=30s --timeout=5s CMD node -e "fetch('http://localhost:300
 CMD ["node", "dist/index.js"]
 ```
 
-## Node.js Permission Model (Node 24+)
+## Node.js Permission Model (stable since Node 22.13)
 
 ```bash
 node --permission --allow-fs-read="./data" --allow-fs-write="./output" app.js
@@ -202,7 +206,7 @@ node --permission --allow-fs-read="./data" --allow-fs-write="./output" app.js
 - `strict: true` in `tsconfig.json`.
 - `pnpm-lock.yaml` committed; `--frozen-lockfile` in CI.
 - One lint/format toolchain: Biome (recommended) or ESLint flat config + Prettier.
-- Prefer the `Temporal` API over `Date` for new code where the runtime ships it.
+- `Temporal` over `Date` for new server code on Node 26+; front-end code needs a polyfill.
 - `using` / `await using` for resource management.
 - Secrets via environment variables — validated at startup.
 - Multi-stage Docker images, non-root, pinned tags.

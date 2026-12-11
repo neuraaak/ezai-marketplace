@@ -1,7 +1,7 @@
 {
   "name": "ezai-project-config",
-  "description": "Toolchain setup, project configuration, and infrastructure standards for Python and JS/TS projects: pyproject.toml, package.json, linters, Docker, lockfiles, env vars, and observability.",
-  "version": "1.11.1",
+  "description": "Toolchain setup, project configuration, and infrastructure standards for Python, JS/TS and PHP projects: pyproject.toml, package.json, composer.json, runtime version floors, package managers, linters, Docker, lockfiles, env vars, and observability.",
+  "version": "1.12.0",
   "author": {
     "name": "ezai",
     "email": "floriansalort@outlook.fr"
@@ -18,16 +18,28 @@
         "description": "Initialize or audit a JS/TS project's package.json"
       },
       {
+        "id": "composer-json-structure",
+        "description": "Initialize or audit a PHP project's composer.json"
+      },
+      {
         "id": "linting-formatting-typecheck",
-        "description": "Configure ruff, ty (Python) or ESLint, tsc (JS/TS)"
+        "description": "Configure ruff, ty (Python), Biome or ESLint, tsc (JS/TS), PHPStan, PHP-CS-Fixer (PHP)"
       },
       {
         "id": "docker-multistage",
-        "description": "Write a production-ready multi-stage Dockerfile for Python or Node.js"
+        "description": "Write a production-ready multi-stage Dockerfile for Python, Node.js or PHP"
       },
       {
         "id": "lockfile-reproducibility",
-        "description": "Set up uv.lock, pnpm-lock.yaml, and deterministic CI installs"
+        "description": "Set up uv.lock, pnpm-lock.yaml, composer.lock, and deterministic CI installs"
+      },
+      {
+        "id": "runtime-version-floor",
+        "description": "Gate language and runtime features on the project floor (requires-python, engines.node, require.php)"
+      },
+      {
+        "id": "package-manager-detection",
+        "description": "Detect and keep the package manager in place (uv, Poetry, conda, pnpm, npm, Yarn, Bun)"
       },
       {
         "id": "env-vars-secrets",

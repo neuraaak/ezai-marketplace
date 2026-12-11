@@ -9,13 +9,13 @@
 
 ## Test stack delta
 
-Symfony tests use **`symfony/phpunit-bridge`** on top of PHPUnit 11+. It adds
+Symfony tests use **`symfony/phpunit-bridge`** on top of PHPUnit 12+ (13 on PHP 8.4+). It adds
 deprecation reporting and the `KernelTestCase` / `WebTestCase` base classes.
 
 ```json
 {
     "require-dev": {
-        "symfony/phpunit-bridge": "^7.2",
+        "symfony/phpunit-bridge": "^8.2",
         "dama/doctrine-test-bundle": "^8.0"
     }
 }

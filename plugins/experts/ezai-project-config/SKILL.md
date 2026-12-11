@@ -1,17 +1,20 @@
 ---
 name: ezai-project-config
 description: >
-  Toolchain setup, project configuration, and infrastructure standards for Python
-  and JS/TS projects. Covers pyproject.toml / package.json structure, build backends,
-  linters, type checkers, Docker multi-stage builds, lockfiles, env vars, and
-  observability setup.
+  Toolchain setup, project configuration, and infrastructure standards for Python,
+  JS/TS and PHP projects. Covers pyproject.toml / package.json / composer.json
+  structure, runtime version floors (which features a Python, Node or PHP version
+  allows), package managers, build backends, linters, type checkers, Docker
+  multi-stage builds, lockfiles, env vars, and observability setup.
 
   Load from ezai-senior-dev-persona or directly for any config task.
 
   Triggers on: "set up the project", "configure ruff/ty/uv", "write a Dockerfile",
   "set up pre-commit", "configure tsconfig", "add OpenTelemetry", "lockfile issue",
   "configure eslint", "monorepo setup", "env vars", "environment variable",
-  "pyproject.toml", "package.json", "configure the project".
+  "pyproject.toml", "package.json", "composer.json", "configure the project",
+  "which Python/Node/PHP version", "can I use this feature", "poetry", "conda",
+  "yarn", "composer install in CI".
 ---
 
 Toolchain, configuration, and project infrastructure. Follows a 4-step workflow: scope the request with the user, identify the language and task type, load the matching language file, then apply the standards with complete config.
@@ -26,17 +29,20 @@ rules.
 
 ## Capabilities
 
-| Key                            | Description                                                           |
-| :----------------------------- | :-------------------------------------------------------------------- |
-| `pyproject-toml-structure`     | Initialize or audit a Python project's pyproject.toml                 |
-| `package-json-structure`       | Initialize or audit a JS/TS project's package.json                    |
-| `linting-formatting-typecheck` | Configure ruff, ty (Python) or ESLint, tsc (JS/TS)                    |
-| `docker-multistage`            | Write a production-ready multi-stage Dockerfile for Python or Node.js |
-| `lockfile-reproducibility`     | Set up uv.lock, pnpm-lock.yaml, and deterministic CI installs         |
-| `env-vars-secrets`             | Configure .env, vault patterns, and secure secret handling            |
-| `observability-opentelemetry`  | Add OpenTelemetry structured logs and traces                          |
-| `monorepo-tooling`             | Set up uv (Python) or pnpm workspaces (JS/TS)                         |
-| `pre-commit-setup`             | Configure pre-commit hooks with lint-staged or husky                  |
+| Key                            | Description                                                                                          |
+| :----------------------------- | :--------------------------------------------------------------------------------------------------- |
+| `pyproject-toml-structure`     | Initialize or audit a Python project's pyproject.toml                                                |
+| `package-json-structure`       | Initialize or audit a JS/TS project's package.json                                                   |
+| `composer-json-structure`      | Initialize or audit a PHP project's composer.json                                                    |
+| `linting-formatting-typecheck` | Configure ruff, ty (Python), Biome or ESLint, tsc (JS/TS), PHPStan, PHP-CS-Fixer (PHP)               |
+| `docker-multistage`            | Write a production-ready multi-stage Dockerfile for Python, Node.js or PHP                           |
+| `lockfile-reproducibility`     | Set up uv.lock, pnpm-lock.yaml, composer.lock, and deterministic CI installs                         |
+| `runtime-version-floor`        | Gate language and runtime features on the project floor (requires-python, engines.node, require.php) |
+| `package-manager-detection`    | Detect and keep the package manager in place (uv, Poetry, conda, pnpm, npm, Yarn, Bun)               |
+| `env-vars-secrets`             | Configure .env, vault patterns, and secure secret handling                                           |
+| `observability-opentelemetry`  | Add OpenTelemetry structured logs and traces                                                         |
+| `monorepo-tooling`             | Set up uv (Python) or pnpm workspaces (JS/TS)                                                        |
+| `pre-commit-setup`             | Configure pre-commit hooks with lint-staged or husky                                                 |
 
 ## Scope
 
@@ -63,9 +69,9 @@ Ask once. Never open a second round of questions, and skip this step entirely wh
 
 | Language                | File                                        |
 | :---------------------- | :------------------------------------------ |
-| Python                  | `references/languages/python/config.md`     |
-| JavaScript / TypeScript | `references/languages/javascript/config.md` |
-| PHP                     | `references/languages/php/config.md`        |
+| Python                  | `references/languages/python/config.md` + `versions.md` (+ `package-managers.md` when not on uv) |
+| JavaScript / TypeScript | `references/languages/javascript/config.md` + `versions.md` (+ `package-managers.md` when not on pnpm) |
+| PHP                     | `references/languages/php/config.md` + `versions.md` (+ `tooling.md` for CI, extensions, servers) |
 
 For monorepos spanning both languages, load both files and apply each to its respective subdirectory. If a file is inaccessible, notify the user and fall back to `references/common/config.md`.
 

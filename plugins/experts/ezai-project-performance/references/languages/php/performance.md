@@ -97,7 +97,7 @@ Never `file()` or `file_get_contents()` on multi-MB files — use generators wit
 
 ## OPcache — production tuning
 
-OPcache compiles PHP to bytecode and caches it in shared memory — the single most impactful PHP performance setting.
+OPcache compiles PHP to bytecode and caches it in shared memory — the single most impactful PHP performance setting. From PHP 8.5 it is always built in: configure it, don't install it (and drop any `zend_extension=opcache` line).
 
 ```ini
 ; php.ini / conf.d/opcache.ini
@@ -105,7 +105,7 @@ opcache.enable=1
 opcache.memory_consumption=256       ; MB — tune to your app size
 opcache.max_accelerated_files=20000  ; raise if opcache.hit_rate drops below 99%
 opcache.validate_timestamps=0        ; PRODUCTION only — disable file-change checks
-opcache.jit=tracing                  ; PHP 8.0+ JIT — beneficial for CPU-bound code
+opcache.jit=tracing                  ; off by default since 8.4 — enable only for measured CPU-bound gains
 opcache.jit_buffer_size=64M
 ```
 

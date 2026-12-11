@@ -14,11 +14,11 @@ Laravel overrides the base autoload mapping (`src/` → `app/`):
 ```json
 {
     "require": {
-        "php": ">=8.4",
-        "laravel/framework": "^12.0"
+        "php": ">=8.5",
+        "laravel/framework": "^13.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^11.0",
+        "phpunit/phpunit": "^13.0",
         "larastan/larastan": "^3.0",
         "laravel/pint": "^1.0",
         "laravel/sail": "^1.0"
@@ -148,16 +148,16 @@ Same multi-stage PHP base, but the runtime stage adds Laravel build steps:
 
 ```dockerfile
 # ---- Build stage ----
-FROM composer:2.8 AS vendor
+FROM composer:2.11 AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-interaction --prefer-dist
 
 # ---- Runtime stage ----
-FROM php:8.4-fpm-alpine AS runtime
+FROM php:8.5-fpm-alpine AS runtime
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
-RUN docker-php-ext-install pdo_pgsql opcache
+RUN docker-php-ext-install pdo_pgsql   # OPcache is built in from PHP 8.5
 RUN echo "opcache.enable=1\nopcache.memory_consumption=128\nopcache.max_accelerated_files=10000\nopcache.validate_timestamps=0" \
     >> /usr/local/etc/php/conf.d/opcache.ini
 

@@ -40,7 +40,7 @@ These principles apply regardless of language. Load alongside the matching langu
 | Anti-pattern                                     | Problem                    | Fix                                                        |
 | :----------------------------------------------- | :------------------------- | :--------------------------------------------------------- |
 | Hard-coded secret in code                        | Exposure in repo / logs    | Environment variable + vault                               |
-| `latest` Docker tag                              | Non-reproducible build     | Exact tag (`node:24.1.0-alpine`)                           |
+| `latest` Docker tag                              | Non-reproducible build     | Exact tag (`node:26.15.0-alpine`)                          |
 | Tool config in multiple files                    | Fragmented source of truth | Centralize everything in `pyproject.toml` / `package.json` |
 | `pnpm install` without `--frozen-lockfile` in CI | Lockfile silently updated  | Always `--frozen-lockfile` in CI                           |
 | Dev dependencies in the runtime image            | Bloated image              | Multi-stage, copy only the artifact                        |

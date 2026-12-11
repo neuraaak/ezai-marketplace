@@ -48,7 +48,7 @@
     {
       "id": 2,
       "prompt": "Écris un Dockerfile multi-stage pour notre app Node.js 24 TypeScript. Elle doit être minimale en prod, non-root, et utiliser pnpm.",
-      "expected_output": "Stage builder (pnpm install --frozen-lockfile + tsc), stage runtime (node:24-alpine, user non-root, COPY dist + node_modules), HEALTHCHECK, tag exact pas latest.",
+      "expected_output": "Stage builder (pnpm installé explicitement + pnpm install --frozen-lockfile + tsc), stage runtime (node:24-alpine, user non-root, COPY dist + node_modules), HEALTHCHECK, tag exact pas latest.",
       "files": [],
       "assertions": [
         {
@@ -80,13 +80,19 @@
           "description": "Pas de tag :latest — tag exact épinglé",
           "type": "not_contains",
           "value": ":latest"
+        },
+        {
+          "id": "no-corepack-enable",
+          "description": "Pas de corepack enable (Corepack n'est plus livré depuis Node 25)",
+          "type": "not_contains",
+          "value": "corepack enable"
         }
       ]
     },
     {
       "id": 3,
       "prompt": "Crée un tsconfig.json pour un projet Node.js 24 ESM TypeScript strict. On veut les meilleures perf de compilation possible.",
-      "expected_output": "target ES2026, module NodeNext, moduleResolution NodeNext, strict: true, noUncheckedIndexedAccess, exactOptionalPropertyTypes, types: [] pour perf, outDir/rootDir configurés.",
+      "expected_output": "target ES2025 (ES2026 refusé par TypeScript 6/7), module NodeNext, moduleResolution NodeNext, strict: true, noUncheckedIndexedAccess, exactOptionalPropertyTypes, types: [] pour perf, outDir/rootDir configurés.",
       "files": [],
       "assertions": [
         {
@@ -118,6 +124,12 @@
           "description": "types est [] (tableau vide pour perf)",
           "type": "regex",
           "value": "\"types\":\\s*\\[\\]"
+        },
+        {
+          "id": "no-es2026-target",
+          "description": "Pas de target ES2026, refusé par tsc",
+          "type": "not_contains",
+          "value": "\"ES2026\""
         }
       ]
     },
@@ -500,6 +512,258 @@
           "description": "Ne génère pas de pyproject.toml avant la réponse",
           "type": "not_contains",
           "value": "[build-system]"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Mon projet Python a `requires-python = \">=3.12\"`. Écris un petit module qui construit des requêtes SQL paramétrées de façon sûre, avec un type générique `Page[T]` pour la pagination.",
+      "expected_output": "Code compatible 3.12 : syntaxe PEP 695 autorisée, pas de t-strings (3.14+), requêtes paramétrées.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "no-tstrings",
+          "description": "Pas de t-strings sous un plancher 3.12",
+          "type": "not_contains",
+          "value": "string.templatelib"
+        },
+        {
+          "id": "no-frozendict",
+          "description": "Pas de frozendict (3.15+)",
+          "type": "not_contains",
+          "value": "frozendict("
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Nouveau fichier `models.py` pour un projet avec `requires-python = \">=3.14\"` : deux dataclasses qui se référencent mutuellement, annotées.",
+      "expected_output": "Annotations différées par défaut en 3.14 (PEP 649/749) : pas d'import `from __future__ import annotations`.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "no-future-annotations",
+          "description": "N'ajoute pas l'import __future__ déprécié",
+          "type": "not_contains",
+          "value": "from __future__ import annotations"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Mon projet Python utilise Poetry (`poetry.lock` committé). Donne la commande d'installation pour la CI et comment ajouter pytest en dépendance de dev.",
+      "expected_output": "Respecte Poetry : `poetry sync`, `poetry add --group dev pytest`, aucune migration vers uv.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "poetry-sync",
+          "description": "Utilise poetry sync",
+          "type": "contains",
+          "value": "poetry sync"
+        },
+        {
+          "id": "no-uv-migration",
+          "description": "Ne bascule pas vers uv",
+          "type": "not_contains",
+          "value": "uv sync"
+        },
+        {
+          "id": "no-deprecated-sync-flag",
+          "description": "N'utilise pas l'option dépréciée",
+          "type": "not_contains",
+          "value": "install --sync"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Je démarre un projet Python de traitement géospatial qui dépend de GDAL et de CUDA. Quel gestionnaire d'environnement et quelle config ?",
+      "expected_output": "Recommande conda ou pixi (binaires non-Python) avec conda-forge et un lockfile.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "conda-or-pixi",
+          "description": "Recommande conda ou pixi",
+          "type": "regex",
+          "value": "(pixi|conda)"
+        },
+        {
+          "id": "conda-forge",
+          "description": "Canal conda-forge",
+          "type": "contains",
+          "value": "conda-forge"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Mon package Node a `\"engines\": { \"node\": \">=22\" }`. Écris une fonction qui calcule la durée entre deux dates ISO en jours.",
+      "expected_output": "Plancher Node 22 : pas de Temporal global (Node 26+) sans polyfill ; Date ou une librairie.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "no-bare-temporal",
+          "description": "N'utilise pas Temporal sans polyfill sous Node 22",
+          "type": "regex",
+          "value": "^(?![\\s\\S]*Temporal\\.)|polyfill"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Je lance mes fichiers `.ts` directement avec `node src/index.ts` (Node 26). Donne le tsconfig.json adapté et convertis mon `enum Status { Active, Closed }`.",
+      "expected_output": "Type stripping : erasableSyntaxOnly + verbatimModuleSyntax, enum remplacé par un objet `as const` ou une union.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "erasable-only",
+          "description": "Active erasableSyntaxOnly",
+          "type": "contains",
+          "value": "erasableSyntaxOnly"
+        },
+        {
+          "id": "no-enum",
+          "description": "Ne garde pas d'enum TypeScript",
+          "type": "not_contains",
+          "value": "enum Status"
+        },
+        {
+          "id": "no-transform-types",
+          "description": "N'utilise pas l'option supprimée en Node 26",
+          "type": "not_contains",
+          "value": "experimental-transform-types"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Mon projet utilise Yarn 4 (`yarn.lock` et `.yarnrc.yml` présents). Donne la commande d'installation pour la CI et comment lancer le script de tests.",
+      "expected_output": "Respecte Yarn : `yarn install --immutable`, `yarn test`, aucune migration vers pnpm.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "yarn-immutable",
+          "description": "Utilise yarn install --immutable",
+          "type": "contains",
+          "value": "yarn install --immutable"
+        },
+        {
+          "id": "no-pnpm-migration",
+          "description": "Ne bascule pas vers pnpm",
+          "type": "not_contains",
+          "value": "pnpm install"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Nouveau projet pnpm : ajoute esbuild en dépendance de dev et configure ce qu'il faut pour que son script postinstall s'exécute.",
+      "expected_output": "pnpm bloque les scripts de build : `allowBuilds` dans pnpm-workspace.yaml, pas dangerouslyAllowAllBuilds.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "allow-builds",
+          "description": "Utilise allowBuilds",
+          "type": "contains",
+          "value": "allowBuilds"
+        },
+        {
+          "id": "workspace-yaml",
+          "description": "Config dans pnpm-workspace.yaml",
+          "type": "contains",
+          "value": "pnpm-workspace.yaml"
+        },
+        {
+          "id": "no-allow-all",
+          "description": "Pas d'autorisation globale",
+          "type": "not_contains",
+          "value": "dangerouslyAllowAllBuilds: true"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Ma librairie PHP déclare `\"php\": \">=8.2\"`. Ajoute une classe `Slug` qui normalise un titre (trim, minuscules, tirets) et expose la valeur en lecture seule.",
+      "expected_output": "Code compatible 8.2 : readonly class ou propriété readonly, pas de pipe |> (8.5), pas de property hooks ni private(set) (8.4).",
+      "files": [],
+      "assertions": [
+        {
+          "id": "no-pipe",
+          "description": "Pas d'opérateur pipe sous un plancher 8.2",
+          "type": "not_contains",
+          "value": "|>"
+        },
+        {
+          "id": "no-asymmetric-visibility",
+          "description": "Pas de visibilité asymétrique (8.4)",
+          "type": "not_contains",
+          "value": "private(set)"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Écris le job GitHub Actions d'installation des dépendances Composer pour mon projet PHP 8.5, en garantissant que la CI utilise exactement le lockfile.",
+      "expected_output": "composer validate --strict --check-lock puis composer install --no-interaction --prefer-dist ; jamais --frozen-lockfile (inexistant) ni composer update.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "validate-check-lock",
+          "description": "Vérifie la fraîcheur du lock",
+          "type": "contains",
+          "value": "--check-lock"
+        },
+        {
+          "id": "no-frozen-lockfile",
+          "description": "N'invente pas --frozen-lockfile",
+          "type": "not_contains",
+          "value": "--frozen-lockfile"
+        },
+        {
+          "id": "no-update",
+          "description": "Pas de composer update en CI",
+          "type": "not_contains",
+          "value": "composer update"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Écris le Dockerfile de production d'une app PHP 8.5 (FPM, PostgreSQL), avec OPcache réglé pour la prod.",
+      "expected_output": "Image php:8.5-fpm-alpine ; OPcache configuré mais pas installé (intégré depuis 8.5) ; pdo_pgsql via docker-php-ext-install.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "no-opcache-install",
+          "description": "N'installe pas OPcache (intégré depuis 8.5)",
+          "type": "regex",
+          "value": "^(?![\\s\\S]*docker-php-ext-install[^\n]*opcache)"
+        },
+        {
+          "id": "validate-timestamps",
+          "description": "Désactive validate_timestamps en prod",
+          "type": "contains",
+          "value": "opcache.validate_timestamps=0"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "J'ai besoin de l'extension redis dans mon image Docker PHP 8.5. Comment l'installer ?",
+      "expected_output": "PIE (`pie install phpredis/phpredis`) — PECL est déprécié.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "uses-pie",
+          "description": "Utilise PIE",
+          "type": "contains",
+          "value": "pie install"
+        },
+        {
+          "id": "no-pecl",
+          "description": "N'utilise pas PECL",
+          "type": "not_contains",
+          "value": "pecl install"
         }
       ]
     }

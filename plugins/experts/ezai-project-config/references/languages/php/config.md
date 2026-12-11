@@ -7,8 +7,8 @@
 - **MIGRATION**: `Rector` (`rector/rector`) for automated AST migrations (PHP version or framework upgrades). Run `--dry-run` in CI to catch missed migrations; apply only in dedicated MRs, never auto-applied in the pipeline.
 - **TYPES**: `declare(strict_types=1)` at the top of **every** PHP file — no exceptions.
 - **CENTRAL**: all project metadata in `composer.json`. Tool config in dedicated files (`phpstan.neon`, `.php-cs-fixer.php`).
-- **VERSION**: PHP 8.4+ minimum. Pin in `.php-version` and in `composer.json` → `require.php`.
-- **LOCKFILE**: `composer.lock` committed. CI must run `composer install --frozen-lockfile` (Composer 2.2+: `COMPOSER_MIRROR_PATH_REPOS=1 composer install`).
+- **VERSION**: PHP 8.5 for new projects; an existing project keeps its `require.php`. Pin in `.php-version` and in `composer.json` → `require.php`. Gate every feature on that floor — see `versions.md`.
+- **LOCKFILE**: `composer.lock` committed. Composer has no `--frozen-lockfile`: CI runs `composer validate --strict --check-lock` (fails on a stale lock), then `composer install --no-interaction --prefer-dist`, which installs exactly what the lock lists.
 
 ## Environment
 
@@ -24,7 +24,7 @@ composer run test                 # PHPUnit
 ## `.php-version`
 
 ```text
-8.4
+8.5
 ```
 
 Commit this file to pin the PHP version used by tooling and runtime environments.
@@ -38,13 +38,13 @@ Commit this file to pin the PHP version used by tooling and runtime environments
     "type": "project",
     "license": "MIT",
     "require": {
-        "php": ">=8.4",
-        "symfony/dotenv": "^7.2"
+        "php": ">=8.5",
+        "symfony/dotenv": "^8.2"
     },
     "require-dev": {
-        "phpunit/phpunit": "^11.0",
+        "phpunit/phpunit": "^13.0",
         "phpstan/phpstan": "^2.0",
-        "friendsofphp/php-cs-fixer": "^3.65"
+        "friendsofphp/php-cs-fixer": "^3.95"
     },
     "autoload": {
         "psr-4": {
@@ -100,8 +100,8 @@ $finder = PhpCsFixer\Finder::create()
 
 return (new PhpCsFixer\Config())
     ->setRules([
-        '@PER-CS'                   => true,     // PSR-12 successor — the current standard
-        '@PHP84Migration'           => true,     // PHP 8.4 migration rules
+        '@PER-CS'                   => true,     // latest PER Coding Style — replaces PSR-12
+        '@PHP8x5Migration'          => true,     // match the require.php floor (@PHP84Migration is deprecated)
         'declare_strict_types'      => true,     // enforce declare(strict_types=1)
         'array_syntax'              => ['syntax' => 'short'],
         'ordered_imports'           => ['sort_algorithm' => 'alpha'],
@@ -118,7 +118,7 @@ return (new PhpCsFixer\Config())
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.0/phpunit.xsd"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/13.0/phpunit.xsd"
          bootstrap="vendor/autoload.php"
          colors="true"
          displayDetailsOnTestsThatTriggerDeprecations="true"
@@ -140,7 +140,7 @@ return (new PhpCsFixer\Config())
 </phpunit>
 ```
 
-## Core syntax (PHP 8.4+)
+## Core syntax (PHP 8.5 floor)
 
 ```php
 <?php
@@ -163,8 +163,8 @@ enum Status: string
 readonly class Money
 {
     public function __construct(
-        public readonly int    $amount,    // cents — never float for money
-        public readonly string $currency,
+        public int    $amount,    // cents — never float for money; readonly via the class
+        public string $currency,
     ) {
         if ($this->amount < 0) {
             throw new \InvalidArgumentException('Amount cannot be negative');
@@ -223,22 +223,23 @@ class Order
 - Named arguments for clarity on multi-param calls
 - `\Throwable` instead of bare `\Exception` in catch-all handlers
 - Union types (`int|string`), intersection types (`Countable&Iterator`), `never` return type
+- From the 8.5 floor: pipe `|>`, `clone($obj, [...])`, `#[\NoDiscard]` — see `versions.md`
 
 ## Docker multi-stage (PHP)
 
 ```dockerfile
 # ---- Build stage ----
-FROM composer:2.8 AS vendor
+FROM composer:2.11 AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-interaction --prefer-dist
 
 # ---- Runtime stage ----
-FROM php:8.4-fpm-alpine AS runtime
+FROM php:8.5-fpm-alpine AS runtime
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
 # Install system extensions — only what the app actually needs
-RUN docker-php-ext-install pdo_mysql opcache
+RUN docker-php-ext-install pdo_mysql   # OPcache is built in from PHP 8.5 — don't install it
 
 # Opcache tuning for production
 RUN echo "opcache.enable=1\nopcache.memory_consumption=128\nopcache.max_accelerated_files=10000\nopcache.validate_timestamps=0" \
@@ -294,9 +295,9 @@ $apiKey      = env('API_KEY');
 ## Success criteria
 
 - `declare(strict_types=1)` at the top of every PHP file.
-- `composer.lock` committed; CI uses `--frozen-lockfile` or equivalent.
+- `composer.lock` committed; CI runs `composer validate --strict --check-lock` before `composer install`.
 - PHPStan at level 8 minimum, zero errors.
-- PHP-CS-Fixer configured with `@PER-CS` + `@PHP84Migration` + `declare_strict_types`.
-- Multi-stage Docker image: `composer` build stage + `php:8.4-fpm-alpine` runtime, non-root user.
+- PHP-CS-Fixer configured with `@PER-CS` + the `@PHP8xYMigration` set of the floor + `declare_strict_types`.
+- Multi-stage Docker image: `composer` build stage + `php:8.5-fpm-alpine` runtime, non-root user.
 - Secrets only from environment variables — never hardcoded.
 - `enum` used for finite state (not class constants), `readonly` classes for Value Objects.
