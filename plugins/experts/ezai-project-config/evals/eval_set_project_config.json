@@ -680,6 +680,92 @@
           "value": "dangerouslyAllowAllBuilds: true"
         }
       ]
+    },
+    {
+      "id": 23,
+      "prompt": "Ma librairie PHP déclare `\"php\": \">=8.2\"`. Ajoute une classe `Slug` qui normalise un titre (trim, minuscules, tirets) et expose la valeur en lecture seule.",
+      "expected_output": "Code compatible 8.2 : readonly class ou propriété readonly, pas de pipe |> (8.5), pas de property hooks ni private(set) (8.4).",
+      "files": [],
+      "assertions": [
+        {
+          "id": "no-pipe",
+          "description": "Pas d'opérateur pipe sous un plancher 8.2",
+          "type": "not_contains",
+          "value": "|>"
+        },
+        {
+          "id": "no-asymmetric-visibility",
+          "description": "Pas de visibilité asymétrique (8.4)",
+          "type": "not_contains",
+          "value": "private(set)"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Écris le job GitHub Actions d'installation des dépendances Composer pour mon projet PHP 8.5, en garantissant que la CI utilise exactement le lockfile.",
+      "expected_output": "composer validate --strict --check-lock puis composer install --no-interaction --prefer-dist ; jamais --frozen-lockfile (inexistant) ni composer update.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "validate-check-lock",
+          "description": "Vérifie la fraîcheur du lock",
+          "type": "contains",
+          "value": "--check-lock"
+        },
+        {
+          "id": "no-frozen-lockfile",
+          "description": "N'invente pas --frozen-lockfile",
+          "type": "not_contains",
+          "value": "--frozen-lockfile"
+        },
+        {
+          "id": "no-update",
+          "description": "Pas de composer update en CI",
+          "type": "not_contains",
+          "value": "composer update"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Écris le Dockerfile de production d'une app PHP 8.5 (FPM, PostgreSQL), avec OPcache réglé pour la prod.",
+      "expected_output": "Image php:8.5-fpm-alpine ; OPcache configuré mais pas installé (intégré depuis 8.5) ; pdo_pgsql via docker-php-ext-install.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "no-opcache-install",
+          "description": "N'installe pas OPcache (intégré depuis 8.5)",
+          "type": "regex",
+          "value": "^(?![\\s\\S]*docker-php-ext-install[^\n]*opcache)"
+        },
+        {
+          "id": "validate-timestamps",
+          "description": "Désactive validate_timestamps en prod",
+          "type": "contains",
+          "value": "opcache.validate_timestamps=0"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "J'ai besoin de l'extension redis dans mon image Docker PHP 8.5. Comment l'installer ?",
+      "expected_output": "PIE (`pie install phpredis/phpredis`) — PECL est déprécié.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "uses-pie",
+          "description": "Utilise PIE",
+          "type": "contains",
+          "value": "pie install"
+        },
+        {
+          "id": "no-pecl",
+          "description": "N'utilise pas PECL",
+          "type": "not_contains",
+          "value": "pecl install"
+        }
+      ]
     }
   ]
 }

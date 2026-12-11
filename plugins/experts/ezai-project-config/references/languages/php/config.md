@@ -7,7 +7,7 @@
 - **MIGRATION**: `Rector` (`rector/rector`) for automated AST migrations (PHP version or framework upgrades). Run `--dry-run` in CI to catch missed migrations; apply only in dedicated MRs, never auto-applied in the pipeline.
 - **TYPES**: `declare(strict_types=1)` at the top of **every** PHP file — no exceptions.
 - **CENTRAL**: all project metadata in `composer.json`. Tool config in dedicated files (`phpstan.neon`, `.php-cs-fixer.php`).
-- **VERSION**: PHP 8.5 for new projects; an existing project keeps its `require.php`. Pin in `.php-version` and in `composer.json` → `require.php`.
+- **VERSION**: PHP 8.5 for new projects; an existing project keeps its `require.php`. Pin in `.php-version` and in `composer.json` → `require.php`. Gate every feature on that floor — see `versions.md`.
 - **LOCKFILE**: `composer.lock` committed. Composer has no `--frozen-lockfile`: CI runs `composer validate --strict --check-lock` (fails on a stale lock), then `composer install --no-interaction --prefer-dist`, which installs exactly what the lock lists.
 
 ## Environment
@@ -223,6 +223,7 @@ class Order
 - Named arguments for clarity on multi-param calls
 - `\Throwable` instead of bare `\Exception` in catch-all handlers
 - Union types (`int|string`), intersection types (`Countable&Iterator`), `never` return type
+- From the 8.5 floor: pipe `|>`, `clone($obj, [...])`, `#[\NoDiscard]` — see `versions.md`
 
 ## Docker multi-stage (PHP)
 
