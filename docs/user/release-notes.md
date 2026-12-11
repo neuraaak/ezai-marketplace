@@ -7,6 +7,15 @@ User-visible changes, newest version first. Upgrade with
 For the full commit-level history, see the
 [developer changelog](../changelog.md).
 
+## 1.13.0 — 2026-12-11
+
+### Changed
+
+- Senior Dev reviews record the declared runtime floor, development pin and CI targets.
+  Each assigned standards check reports evidence or explains what remains unverified.
+- Python configuration audits explicitly cover applicable packaging standards, including
+  SPDX license metadata (PEP 639) and PyPI attestations (PEP 740).
+
 ## 1.12.0 — 2026-12-11
 
 ### New
