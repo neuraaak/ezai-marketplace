@@ -1,7 +1,7 @@
 {
   "name": "ezai-project-architect",
   "description": "Architecture and design standards for Python, JS/TS and PHP projects: module structure, public API surface, design patterns (Repository, Factory, Composition), Hexagonal architecture, and type system contracts.",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "author": {
     "name": "ezai",
     "email": "floriansalort@outlook.fr"

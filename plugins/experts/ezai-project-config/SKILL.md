@@ -75,6 +75,28 @@ Ask once. Never open a second round of questions, and skip this step entirely wh
 
 For monorepos spanning both languages, load both files and apply each to its respective subdirectory. If a file is inaccessible, notify the user and fall back to `references/common/config.md`.
 
+## Standards checks for audits
+
+Use the language configuration and version references for every in-scope
+package. Compare the declared floor, development pin, lint and type-check
+targets, CI matrix and documented support. Gate language features on the
+declared floor. Check the package manager and lockfile against the project's
+tooling references where applicable.
+
+For Python, load `references/languages/python/config.md` and
+`references/languages/python/versions.md` before assessing version or packaging
+standards. For an in-scope Python package, check applicable PEPs individually,
+including build and project metadata (517/518 and 621), SPDX license metadata
+(639), development dependency groups (735), and the typed-library marker (561).
+Inspect distribution metadata when available. For PyPI publishing in scope,
+inspect the workflow's Trusted Publishing and attestation settings separately
+(740), using the platform guidance from `ezai-cicd-expert`.
+
+Record each applicable check with its reference, status and repository evidence.
+Under the senior review pipeline, use its `standards_checks` contract. For a
+standalone audit, include the same results in the report. Record checks that
+require an unavailable tool or platform as unverified, with the reason.
+
 ## Framework routing
 
 Framework files are **deltas**: load them *in addition to* the language file, never instead of it. Cascade is `common → language → framework`.
