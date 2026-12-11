@@ -16,14 +16,14 @@ Never hard-code a fixed stack. A Laravel + Pest + Psalm project must yield a Lar
 
 ## Package install (reproducible)
 
-- composer — `composer.lock` present · `composer install --no-interaction --prefer-dist`
+- composer — `composer.lock` present · `composer validate --strict --check-lock && composer install --no-interaction --prefer-dist` (there is no `--frozen-lockfile`)
 
 > Never use `composer update` in CI — always install from the committed lockfile.
 
 ## PHP setup (runner)
 
 - shivammathur/setup-php — GitHub Actions · `uses: shivammathur/setup-php@v2` with `php-version`, `extensions`, `coverage`
-- GitLab Docker image — `.gitlab-ci.yml` · `image: php:8.4-cli` + `apt-get install` for extensions
+- GitLab Docker image — `.gitlab-ci.yml` · `image: php:8.5-cli` + `docker-php-ext-install` (bundled) or PIE (others) for extensions
 
 ## Lint
 

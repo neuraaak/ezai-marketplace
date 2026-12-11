@@ -12,20 +12,20 @@
 ```json
 {
     "require": {
-        "php": ">=8.4",
-        "symfony/framework-bundle": "^7.2",
-        "symfony/console": "^7.2",
-        "symfony/dotenv": "^7.2",
-        "symfony/runtime": "^7.2"
+        "php": ">=8.5",
+        "symfony/framework-bundle": "^8.2",
+        "symfony/console": "^8.2",
+        "symfony/dotenv": "^8.2",
+        "symfony/runtime": "^8.2"
     },
     "require-dev": {
         "symfony/maker-bundle": "^1.60",
-        "phpunit/phpunit": "^11.0",
+        "phpunit/phpunit": "^13.0",
         "phpstan/phpstan": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",
-        "friendsofphp/php-cs-fixer": "^3.65",
-        "symfony/browser-kit": "^7.2",
-        "symfony/css-selector": "^7.2"
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "symfony/browser-kit": "^8.2",
+        "symfony/css-selector": "^8.2"
     }
 }
 ```
@@ -118,16 +118,16 @@ Same multi-stage base, but the runtime stage adds Symfony-specific build steps:
 
 ```dockerfile
 # ---- Build stage ----
-FROM composer:2.8 AS vendor
+FROM composer:2.11 AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-interaction --prefer-dist
 
 # ---- Runtime stage ----
-FROM php:8.4-fpm-alpine AS runtime
+FROM php:8.5-fpm-alpine AS runtime
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
-RUN docker-php-ext-install pdo_pgsql opcache
+RUN docker-php-ext-install pdo_pgsql   # OPcache is built in from PHP 8.5
 RUN echo "opcache.enable=1\nopcache.memory_consumption=128\nopcache.max_accelerated_files=10000\nopcache.validate_timestamps=0" \
     >> /usr/local/etc/php/conf.d/opcache.ini
 

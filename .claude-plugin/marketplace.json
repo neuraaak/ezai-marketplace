@@ -7,7 +7,7 @@
     "name": "ezai",
     "email": "floriansalort@outlook.fr"
   },
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "plugins": [
     {
       "name": "ezai-agent-session",
