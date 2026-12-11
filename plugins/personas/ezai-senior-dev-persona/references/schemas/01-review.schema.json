@@ -6,7 +6,9 @@
   "properties": {
     "stage": {
       "type": "string",
-      "enum": ["REVIEW"]
+      "enum": [
+        "REVIEW"
+      ]
     },
     "date": {
       "type": "string",
@@ -22,7 +24,12 @@
     },
     "domain": {
       "type": "string",
-      "enum": ["ARCH", "QUAL", "PERF", "CONF"]
+      "enum": [
+        "ARCH",
+        "QUAL",
+        "PERF",
+        "CONF"
+      ]
     },
     "findings": {
       "type": "array",
@@ -35,7 +42,11 @@
           },
           "severity": {
             "type": "string",
-            "enum": ["bloquant", "majeur", "mineur"],
+            "enum": [
+              "bloquant",
+              "majeur",
+              "mineur"
+            ],
             "description": "bloquant breaks the contract, majeur degrades quality, mineur is polish"
           },
           "title": {
@@ -54,11 +65,72 @@
             "description": "One sentence"
           }
         },
-        "required": ["id", "severity", "title", "what", "where", "fix"],
+        "required": [
+          "id",
+          "severity",
+          "title",
+          "what",
+          "where",
+          "fix"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "standards_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Matching criterion key from 00-context.json"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "compliant",
+              "gap",
+              "unverified",
+              "not_applicable"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "description": "File, artifact, or command output supporting the status, or reason the check could not run or does not apply"
+          },
+          "finding_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Matching finding ID in this report for an actionable gap"
+            }
+          },
+          "existing_issues": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Verified issue URL for a gap already tracked"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "status",
+          "evidence",
+          "finding_ids",
+          "existing_issues"
+        ],
         "additionalProperties": false
       }
     }
   },
-  "required": ["stage", "date", "inputs_read", "domain", "findings"],
+  "required": [
+    "stage",
+    "date",
+    "inputs_read",
+    "domain",
+    "findings",
+    "standards_checks"
+  ],
   "additionalProperties": false
 }

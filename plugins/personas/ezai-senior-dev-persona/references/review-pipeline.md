@@ -40,7 +40,8 @@ The orchestrator validates each artifact before the next stage reads it.
 3. **Otherwise check it.** The subagent writes the file following the schema; the orchestrator checks that it parses as JSON, that every required field is present, that there is no extra field, and that every enum value is allowed.
 4. **Cross-reference IDs.** Every ID is `01-<DOMAIN>-NNN` and matches its file's domain; every `02-plan.json` ID exists in a review file; every `03-changes.json` ID exists in the plan; `04-validation.json` lists every review finding exactly once.
    Structured outputs cannot express array counts, so also check that `00-context.json` lists each of the four domains exactly once, and that the `summary` counts of `04-validation.json` match its findings' statuses.
-5. **On failure**, re-dispatch the stage once with the list of errors. A second failure stops the pipeline: tell the user which stage failed and which fields or IDs are wrong.
+5. **Check standards coverage.** Criteria in `standards_scope` have unique keys and belong to selected domains. Each key appears exactly once in its assigned domain's `standards_checks`. Every result contains evidence or a reason. A `gap` links to at least one finding from that report or a verified existing issue. Other statuses leave both link arrays empty.
+6. **On failure**, re-dispatch the stage once with the list of errors. A second failure stops the pipeline: tell the user which stage failed and which fields or IDs are wrong.
 
 ---
 
@@ -63,6 +64,9 @@ files/modules), `pyproject.toml`, `package.json`, file extensions.
    reason (e.g. no async/concurrent code ⇒ skip `performance`). When the
    `domains` answer restricts the review, keep only those domains and mark the
    others `skipped` with the reason `user scope`.
+
+4. **Runtime targets** — record each reviewed package's manifest, declared minimum, pinned development runtime and CI versions/platforms in `runtime_targets`. Use `unknown` when evidence is missing. Include the manifests and workflows in `inputs_read`.
+5. **Standards scope** — use the selected sub-skills' language routing and repository rules to list concrete criteria, their source references and their owning domains in `standards_scope`. Respect the user scope. When configuration is in scope, assign runtime floors, CI coverage and packaging to CONF. For Python, load `ezai-project-config` and consult its audit checklist and Python `config.md` and `versions.md` to enumerate applicable checks. Assign release provenance to CONF when publishing is in scope, using the CI/CD expert's platform guidance. If a reference is unavailable, retain the affected in-scope criteria and let REVIEW report the verification limit.
 
 `domains` lists all four domains, each `selected` or `skipped` with its reason.
 REVIEW never starts on an artifact that failed validation.
@@ -88,6 +92,14 @@ Domain → sub-skill mapping:
 | PERF        | `ezai-project-performance` |
 | CONF        | `ezai-project-config`      |
 
+Load the references named for the assigned criteria and record their paths in
+`inputs_read`. Report one `standards_checks` entry for every assigned key, even
+when `findings` is empty. Use `compliant` for evidence that meets the criterion,
+`gap` for a verified discrepancy, `unverified` for missing evidence or an
+unavailable platform, and `not_applicable` with the reason when inspection rules
+out applicability. Use the existing issue URL when the gap is already tracked.
+If a reference cannot be loaded, record the affected checks as `unverified`.
+
 Each finding carries a stable ID, a severity, a title, and the `what` / `where`
 (`file:line`) / `fix` fields of the `code-review` format in `report-format.md`.
 
@@ -109,6 +121,8 @@ on approval the orchestrator sets `approved: true`. APPLY never runs on a plan
 whose `approved` is `false`.
 
 Each TODO carries the finding ID so VALIDATION can cross-reference.
+Summarize the standards results in the user-facing report, including unverified
+criteria and existing issue links. Only findings enter the fix plan.
 
 ---
 

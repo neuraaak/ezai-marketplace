@@ -6,7 +6,9 @@
   "properties": {
     "stage": {
       "type": "string",
-      "enum": ["DETECTION"]
+      "enum": [
+        "DETECTION"
+      ]
     },
     "date": {
       "type": "string",
@@ -32,12 +34,19 @@
           "description": "Scope answer, or the default applied"
         }
       },
-      "required": ["target", "domains"],
+      "required": [
+        "target",
+        "domains"
+      ],
       "additionalProperties": false
     },
     "language": {
       "type": "string",
-      "enum": ["python", "javascript", "typescript"]
+      "enum": [
+        "python",
+        "javascript",
+        "typescript"
+      ]
     },
     "review_scope": {
       "type": "array",
@@ -53,23 +62,112 @@
         "properties": {
           "domain": {
             "type": "string",
-            "enum": ["architect", "quality", "performance", "config"]
+            "enum": [
+              "architect",
+              "quality",
+              "performance",
+              "config"
+            ]
           },
           "status": {
             "type": "string",
-            "enum": ["selected", "skipped"]
+            "enum": [
+              "selected",
+              "skipped"
+            ]
           },
           "reason": {
             "type": "string",
             "description": "One line; 'user scope' when the Scope answer excluded it"
           }
         },
-        "required": ["domain", "status", "reason"],
+        "required": [
+          "domain",
+          "status",
+          "reason"
+        ],
         "additionalProperties": false
       },
       "description": "Exactly one entry per domain"
+    },
+    "runtime_targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "manifest": {
+            "type": "string",
+            "description": "Path to the manifest for the reviewed package"
+          },
+          "minimum": {
+            "type": "string",
+            "description": "Declared runtime floor or unknown"
+          },
+          "development": {
+            "type": "string",
+            "description": "Pinned development runtime or unknown"
+          },
+          "ci": {
+            "type": "string",
+            "description": "Runtime versions and platforms found in CI, or unknown"
+          }
+        },
+        "required": [
+          "manifest",
+          "minimum",
+          "development",
+          "ci"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "standards_scope": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Unique identifier for the criterion and package in this review"
+          },
+          "criterion": {
+            "type": "string",
+            "description": "Specific check to perform"
+          },
+          "reference": {
+            "type": "string",
+            "description": "Skill reference file and section, or applicable repository standard"
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "ARCH",
+              "QUAL",
+              "PERF",
+              "CONF"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "criterion",
+          "reference",
+          "domain"
+        ],
+        "additionalProperties": false
+      }
     }
   },
-  "required": ["stage", "date", "inputs_read", "user_scope", "language", "review_scope", "domains"],
+  "required": [
+    "stage",
+    "date",
+    "inputs_read",
+    "user_scope",
+    "language",
+    "review_scope",
+    "domains",
+    "runtime_targets",
+    "standards_scope"
+  ],
   "additionalProperties": false
 }
