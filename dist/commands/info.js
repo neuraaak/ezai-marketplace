@@ -18,12 +18,15 @@ function formatCapabilities(capabilities) {
 function formatInfo(plugin) {
     if (!plugin)
         return 'Plugin introuvable dans le catalogue.';
+    const source = typeof plugin.source === 'string' ? plugin.source : plugin.source?.path;
+    const composes = plugin.metadata?.composes;
     return [
         `\nNom      : ${plugin.name}`,
         `Version  : ${plugin.version}`,
         `Catégorie: ${plugin.category}`,
         `Desc.    : ${plugin.description}`,
-        `Chemin   : ${plugin.path || 'n/a'}`,
+        `Chemin   : ${source || plugin.path || 'n/a'}`,
+        composes?.length ? `Composé de : ${composes.join(', ')}` : '',
         formatCapabilities(plugin.metadata?.capabilities),
     ]
         .filter(Boolean)
@@ -31,6 +34,8 @@ function formatInfo(plugin) {
 }
 async function runInfo(name, catalogue) {
     const { plugins } = await catalogue.fetchCatalogue();
-    const plugin = plugins.find((p) => p.name === name) || null;
+    const plugin = plugins.find((p) => p.name === name);
+    if (!plugin)
+        throw new Error(formatInfo(null));
     console.info(formatInfo(plugin));
 }

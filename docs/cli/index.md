@@ -63,7 +63,7 @@ ezai search python
 
 ## `ezai info <skill>`
 
-Displays detailed metadata for a single skill: name, description, category, version, author, and capabilities.
+Displays detailed metadata for a single skill: name, description, category, version, source path, capabilities, and any skills it composes. An unknown skill prints an error and exits with status 1.
 
 ```bash
 ezai info <skill>
