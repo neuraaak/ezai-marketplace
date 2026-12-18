@@ -26,7 +26,7 @@ const versionedSidebars = Object.fromEntries(
     })
 );
 
-export default defineVersionedConfig(
+const config = defineVersionedConfig(
   {
     title: 'ezai-marketplace',
     description:
@@ -118,3 +118,11 @@ export default defineVersionedConfig(
   },
   __dirname
 );
+
+// The plugin lists versions in folder order (1.10 before 1.2): newest first instead.
+const semverKey = (text) =>
+  (text.match(/\d+/g) ?? []).map(Number).reduce((key, part) => key * 1000 + part, 0);
+const switcher = config.themeConfig.nav.find((item) => Array.isArray(item.items));
+switcher?.items.sort((a, b) => semverKey(b.text) - semverKey(a.text));
+
+export default config;

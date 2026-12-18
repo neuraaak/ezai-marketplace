@@ -1,0 +1,64 @@
+[
+  {
+    "text": "Introduction",
+    "items": [
+      {
+        "text": "Getting Started",
+        "link": "/getting-started"
+      }
+    ]
+  },
+  {
+    "text": "Reference",
+    "items": [
+      {
+        "text": "CLI Reference",
+        "link": "/cli/"
+      },
+      {
+        "text": "Available Skills",
+        "link": "/skills/"
+      }
+    ]
+  },
+  {
+    "text": "Guides",
+    "items": [
+      {
+        "text": "Overview",
+        "link": "/guides/"
+      }
+    ]
+  },
+  {
+    "text": "Examples",
+    "items": [
+      {
+        "text": "CLI scenarios",
+        "link": "/examples/"
+      }
+    ]
+  },
+  {
+    "text": "Concepts",
+    "items": [
+      {
+        "text": "Overview",
+        "link": "/concepts/"
+      },
+      {
+        "text": "How skill installation works",
+        "link": "/concepts/how-skills-work"
+      }
+    ]
+  },
+  {
+    "text": "More",
+    "items": [
+      {
+        "text": "Changelog",
+        "link": "/changelog"
+      }
+    ]
+  }
+]
