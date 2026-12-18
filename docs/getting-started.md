@@ -5,6 +5,8 @@ Every way to install ezai-marketplace, including from a clone, for contributors 
 ## 🔧 Prerequisites
 
 - Node.js >= 24.22.1 ([nodejs.org](https://nodejs.org))
+- To work on the repository: pnpm >= 11.22.0 (older pnpm fails the install), then follow
+  [CONTRIBUTING.md](https://github.com/neuraaak/ezai-marketplace/blob/main/CONTRIBUTING.md)
 - One or more AI platforms installed: Codex, Claude Code, Gemini CLI, Copilot, Vibe, or Kimi Code
 
 ## 📝 Step 1 — Install the CLI

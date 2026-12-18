@@ -18,6 +18,25 @@ straight from git — the package bundles every plugin, so installation never ne
 runtime registry fetch (see [Why git/offline install works](#why-gitoffline-install-works)).
 Pick whichever path your environment allows.
 
+### As a plugin marketplace (Claude Code, Codex)
+
+The repository is a plugin marketplace for both clients: each skill is a plugin, in the
+[agentskills.io](https://agentskills.io/specification) layout.
+
+```bash
+# Claude Code (inside a session)
+/plugin marketplace add neuraaak/ezai-marketplace
+/plugin install ezai-docs-writer@ezai-marketplace
+
+# Codex
+codex plugin marketplace add neuraaak/ezai-marketplace
+codex plugin add ezai-docs-writer@ezai-marketplace
+```
+
+Claude Code reads `.claude-plugin/marketplace.json`; Codex reads `.agents/plugins/marketplace.json`
+and each plugin's portable `plugin.json`. The `ezai` CLI below remains the way to install
+for Gemini CLI, Copilot CLI, Vibe and Kimi Code through the shared `~/.agents/skills/` store.
+
 ### From npm (convenience)
 
 ```bash
@@ -53,9 +72,9 @@ node bin/ezai.js install <plugin>
 ### Windows without Node
 
 From a cloned copy, use the bundled batch wrapper. Like `ezai install`, it
-copies `SKILL.md`, `references/` and `scripts/` into `.agents\skills\` and creates junctions
-into the platform skills folders (`~\.claude`, `~\.gemini`, `~\.copilot`) that
-exist:
+copies `SKILL.md`, `references/` and `scripts/` into `.agents\skills\` and creates a
+junction in `%USERPROFILE%\.claude\skills\` when that folder exists. A custom destination
+follows the `--dest` rule (see [Set up on Windows](docs/user/tasks/set-up-on-windows.md)):
 
 ```bat
 scripts\install.bat              REM all plugins
@@ -71,7 +90,7 @@ runtime registry fetch, and the catalogue is local by default (`EZAI_CATALOGUE_U
 overrides the remote _listing_, not installation). So once you have the package by any
 means, `ezai install` works fully offline.
 
-**Requirements:** Node.js >= 24.22.1 (contributors also need pnpm >= 11).
+**Requirements:** Node.js >= 24.22.1 (contributors also need pnpm >= 11.22.0; older pnpm fails the install).
 
 ## 🚀 Quick Start
 
@@ -134,7 +153,9 @@ npm install
 npm run build-index
 ```
 
-The `prepare` script configures a `pre-commit` hook that rebuilds `marketplace.json`, stages it, runs lint-staged, rebuilds `dist/` from the TypeScript sources and stages it, and executes the test suite before each commit.
+The `prepare` script configures a `pre-commit` hook that syncs the plugin versions, rebuilds `marketplace.json`, stages it, runs lint-staged, rebuilds `dist/` from the TypeScript sources and stages it, and executes the test suite before each commit.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## 🎨 Main Components
 

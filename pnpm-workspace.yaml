@@ -5,7 +5,16 @@ strictPeerDependencies: false
 autoInstallPeers: true
 
 allowBuilds:
+  '@parcel/watcher': false # optional jest-haste-map dep, prebuilt binaries
   es5-ext: true
   esbuild: true
   simple-git-hooks: true
   vue-demi: true
+
+# Advisories in dev-only transitive dependencies (#36). vitepress 1.x pins
+# vite 5; drop the vite override once vitepress ships on a patched vite.
+overrides:
+  browserslist: ^4.29.6
+  cross-spawn@7: ^7.1.2
+  js-yaml@3: ^3.15.3
+  vite: ^6.4.6

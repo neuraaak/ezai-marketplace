@@ -25,6 +25,11 @@ plugin versions, regenerate `.claude-plugin/marketplace.json`, run lint-staged,
 rebuild `dist/` and run the tests. Fix the cause when a hook fails: do not
 bypass it with `--no-verify`.
 
+Only `.husky/pre-commit` is shared. Hooks for personal tools stay out of the
+repository: for example, install graphify's hooks with `graphify hook install`
+into your own `.git/hooks/`, never into `.husky/`, since they embed paths from
+your machine.
+
 ## Follow the project conventions
 
 [AGENTS.md](AGENTS.md) is the reference for the layout and the rules. The ones
@@ -37,13 +42,21 @@ that most often matter in a review:
   `fs` call.
 - **Language**: CLI messages and code comments are in French; documentation,
   `AGENTS.md`, plugin descriptions and commit messages are in English.
-- **Skills**: plugin names start with `ezai-`. `SKILL.md` sits at the plugin
-  root and stays a thin router; the content lives in `references/common/` or,
-  only when it is language-specific, in `references/<lang>/`. Eval files use a
+- **Skills**: plugin names start with `ezai-`. The skill lives in
+  `skills/<name>/` inside its plugin, and its frontmatter `name` matches that
+  folder (agentskills.io layout). `SKILL.md` stays a thin router; the content
+  lives in `references/common/` or, only when it is language-specific, in
+  `references/<lang>/`. Eval files stay in the plugin's `evals/` and use a
   `skill_name` prefixed with `ezai-`.
+- **Manifests**: edit only `.claude-plugin/plugin.json`. The pre-commit hook
+  regenerates the portable `plugin.json` and both marketplaces (Claude Code
+  and Codex).
 - **Versions**: do not change the version of a plugin by hand. The pre-commit
   hook aligns every `plugin.json` on the version in `package.json`, which the
-  maintainer bumps at release time.
+  maintainer bumps at release time. Past versions of the documentation site
+  are rebuilt from the release tags by `pnpm docs:archive`, which the docs
+  workflow runs on every build: run it locally (after `git fetch --tags`)
+  only to preview the version switcher.
 
 ## Verify your change
 

@@ -5,7 +5,7 @@ import path from 'node:path';
 
 export const SCRIPT = path.resolve(
   __dirname,
-  '../../plugins/experts/ezai-agent-session/scripts/session.js'
+  '../../plugins/experts/ezai-agent-session/skills/ezai-agent-session/scripts/session.js'
 );
 export const WAIT_TEST_TIMEOUT_MS = 15_000;
 export const WAIT_STARTUP_MS = 1_000;

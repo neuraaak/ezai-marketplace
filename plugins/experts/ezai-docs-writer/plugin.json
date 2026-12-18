@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ezai-docs-writer",
+  "version": "1.14.0",
+  "description": "Write a single documentation artifact for a software project: one .md page (a Diátaxis page for developer docs, or a product page for end users and admins), release notes, a README, docstrings, or a badge block. For whole-site audits and upgrades, use ezai-docs-specialist-persona.",
+  "author": {
+    "name": "ezai",
+    "email": "floriansalort@outlook.fr"
+  },
+  "homepage": "https://github.com/neuraaak/ezai-marketplace#readme",
+  "repository": "https://github.com/neuraaak/ezai-marketplace.git",
+  "license": "MIT"
+}

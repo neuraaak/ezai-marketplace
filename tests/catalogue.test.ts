@@ -1,4 +1,8 @@
-import { fetchCatalogue, filterPlugins } from '../src/catalogue';
+import { fetchCatalogue, filterPlugins, MAX_CATALOGUE_BYTES } from '../src/catalogue';
+
+function mockFetchBody(body: string): void {
+  globalThis.fetch = jest.fn().mockResolvedValue(new Response(body));
+}
 
 describe('fetchCatalogue', () => {
   const originalEnv = process.env.EZAI_CATALOGUE_URL;
@@ -21,8 +25,8 @@ describe('fetchCatalogue', () => {
 
   it('utilise EZAI_CATALOGUE_URL si défini', async () => {
     process.env.EZAI_CATALOGUE_URL = 'https://example.com/catalogue.json';
-    const mockData = { plugins: [{ name: 'skill-test', description: 'test', category: 'dev' }] };
-    globalThis.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => mockData });
+    const mockData = { plugins: [{ name: 'ezai-test', description: 'test', category: 'dev' }] };
+    mockFetchBody(JSON.stringify(mockData));
 
     const result = await fetchCatalogue();
 
@@ -40,6 +44,82 @@ describe('fetchCatalogue', () => {
     await expect(fetchCatalogue()).rejects.toThrow(
       'Impossible de récupérer le catalogue (HTTP 404)'
     );
+  });
+});
+
+describe('fetchCatalogue — validation du catalogue distant', () => {
+  const originalEnv = process.env.EZAI_CATALOGUE_URL;
+
+  afterEach(() => {
+    if (originalEnv) process.env.EZAI_CATALOGUE_URL = originalEnv;
+    else delete process.env.EZAI_CATALOGUE_URL;
+    jest.resetAllMocks();
+  });
+
+  function useRemote(plugins: unknown[], url = 'https://example.com/catalogue.json'): void {
+    process.env.EZAI_CATALOGUE_URL = url;
+    mockFetchBody(JSON.stringify({ plugins }));
+  }
+
+  it('refuse une URL http:// sans contacter le serveur', async () => {
+    useRemote([], 'http://example.com/catalogue.json');
+
+    await expect(fetchCatalogue()).rejects.toThrow('doit utiliser https://');
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+
+  it('accepte http:// vers le loopback', async () => {
+    useRemote([{ name: 'ezai-test', description: 'test' }], 'http://localhost:8080/c.json');
+
+    await expect(fetchCatalogue()).resolves.toHaveProperty('plugins');
+  });
+
+  it('refuse une URL illisible', async () => {
+    useRemote([], 'pas une url');
+
+    await expect(fetchCatalogue()).rejects.toThrow('EZAI_CATALOGUE_URL invalide');
+  });
+
+  it('rejette une entrée sans description', async () => {
+    useRemote([{ name: 'ezai-test' }]);
+
+    await expect(fetchCatalogue()).rejects.toThrow('champ "description" manquant');
+  });
+
+  it('rejette un nom de plugin invalide', async () => {
+    useRemote([{ name: '../evil', description: 'x' }]);
+
+    await expect(fetchCatalogue()).rejects.toThrow('nom de plugin invalide');
+  });
+
+  it('rejette une catégorie non textuelle', async () => {
+    useRemote([{ name: 'ezai-test', description: 'x', category: 42 }]);
+
+    await expect(fetchCatalogue()).rejects.toThrow('"category" non textuel');
+  });
+
+  it("rejette une entrée qui n'est pas un objet", async () => {
+    useRemote([null]);
+
+    await expect(fetchCatalogue()).rejects.toThrow("n'est pas un objet");
+  });
+
+  it('rejette un corps plus grand que la limite', async () => {
+    process.env.EZAI_CATALOGUE_URL = 'https://example.com/catalogue.json';
+    mockFetchBody(' '.repeat(MAX_CATALOGUE_BYTES + 1));
+
+    await expect(fetchCatalogue()).rejects.toThrow('trop volumineux');
+  });
+
+  it('rejette un Content-Length annoncé au-delà de la limite', async () => {
+    process.env.EZAI_CATALOGUE_URL = 'https://example.com/catalogue.json';
+    globalThis.fetch = jest
+      .fn()
+      .mockResolvedValue(
+        new Response('{}', { headers: { 'content-length': String(MAX_CATALOGUE_BYTES + 1) } })
+      );
+
+    await expect(fetchCatalogue()).rejects.toThrow('trop volumineux');
   });
 });
 

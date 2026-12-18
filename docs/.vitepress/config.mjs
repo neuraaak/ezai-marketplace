@@ -1,10 +1,32 @@
-import { dirname } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import defineVersionedConfig from 'vitepress-versioning-plugin';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+// The sidebar lives in JSON so that each release tag carries it for `pnpm docs:archive`.
+const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
+const sidebar = readJson(join(__dirname, 'sidebar.json'));
 
-export default defineVersionedConfig(
+// vitepress-versioning-plugin 1.3 only builds versioned sidebars for declared
+// locales, so a site without locales gets none: build them here instead.
+const prefixLinks = (items, version) =>
+  items.map((item) => ({
+    ...item,
+    ...(item.link ? { link: `/${version}${item.link}` } : {}),
+    ...(item.items ? { items: prefixLinks(item.items, version) } : {}),
+  }));
+const versionedSidebarsDir = join(__dirname, 'sidebars', 'versioned');
+const versionedSidebars = Object.fromEntries(
+  (existsSync(versionedSidebarsDir) ? readdirSync(versionedSidebarsDir) : [])
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => {
+      const version = file.slice(0, -'.json'.length);
+      return [`/${version}/`, prefixLinks(readJson(join(versionedSidebarsDir, file)), version)];
+    })
+);
+
+const config = defineVersionedConfig(
   {
     title: 'ezai-marketplace',
     description:
@@ -30,7 +52,8 @@ export default defineVersionedConfig(
 
     // Version-switcher dropdown — the VitePress analogue of mike. latestVersion must equal package.json version.
     versioning: {
-      latestVersion: '1.13.0',
+      latestVersion: '1.14.0',
+      sidebars: false, // built above (versionedSidebars)
     },
 
     themeConfig: {
@@ -50,48 +73,8 @@ export default defineVersionedConfig(
       // Multi-sidebar object form (keyed by path) — required by vitepress-versioning-plugin;
       // the array form silently disables version-scoped sidebars.
       sidebar: {
-        '/': [
-          {
-            text: 'User guide',
-            items: [
-              { text: 'Overview', link: '/user/' },
-              { text: 'Get started', link: '/user/get-started' },
-              { text: 'Guides', link: '/user/tasks/' },
-              { text: 'Troubleshooting', link: '/user/troubleshooting' },
-              { text: 'FAQ', link: '/user/faq' },
-              { text: 'Release notes', link: '/user/release-notes' },
-            ],
-          },
-          {
-            text: 'Developer reference',
-            items: [{ text: 'Developer setup', link: '/getting-started' }],
-          },
-          {
-            text: 'Reference',
-            items: [
-              { text: 'CLI Reference', link: '/cli/' },
-              { text: 'Available Skills', link: '/skills/' },
-            ],
-          },
-          {
-            text: 'Concepts',
-            items: [
-              { text: 'Overview', link: '/concepts/' },
-              {
-                text: 'How skill installation works',
-                link: '/concepts/how-skills-work',
-              },
-              {
-                text: 'Agent session modes',
-                link: '/concepts/agent-session-modes',
-              },
-            ],
-          },
-          {
-            text: 'More',
-            items: [{ text: 'Changelog', link: '/changelog' }],
-          },
-        ],
+        ...versionedSidebars,
+        '/': sidebar,
       },
 
       // Right-hand on-page table of contents.
@@ -135,3 +118,11 @@ export default defineVersionedConfig(
   },
   __dirname
 );
+
+// The plugin lists versions in folder order (1.10 before 1.2): newest first instead.
+const semverKey = (text) =>
+  (text.match(/\d+/g) ?? []).map(Number).reduce((key, part) => key * 1000 + part, 0);
+const switcher = config.themeConfig.nav.find((item) => Array.isArray(item.items));
+switcher?.items.sort((a, b) => semverKey(b.text) - semverKey(a.text));
+
+export default config;

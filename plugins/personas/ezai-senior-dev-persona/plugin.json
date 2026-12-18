@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ezai-senior-dev-persona",
+  "version": "1.14.0",
+  "description": "Elite Senior Developer persona for enterprise-grade Python and JavaScript/TypeScript projects. Apply for significant development tasks requiring senior-level judgment.",
+  "author": {
+    "name": "ezai",
+    "email": "floriansalort@outlook.fr"
+  },
+  "homepage": "https://github.com/neuraaak/ezai-marketplace#readme",
+  "repository": "https://github.com/neuraaak/ezai-marketplace.git",
+  "license": "MIT"
+}

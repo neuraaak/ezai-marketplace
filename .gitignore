@@ -86,3 +86,7 @@ $RECYCLE.BIN/
 .claude/settings.json
 
 .env
+
+# Archived docs, rebuilt from release tags by `pnpm docs:archive`
+docs/versions/*/
+docs/.vitepress/sidebars/versioned/

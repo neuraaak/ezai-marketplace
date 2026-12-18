@@ -1,0 +1,152 @@
+{
+  "name": "ezai-marketplace",
+  "interface": {
+    "displayName": "ezai marketplace"
+  },
+  "plugins": [
+    {
+      "name": "ezai-agent-session",
+      "source": {
+        "source": "local",
+        "path": "./plugins/experts/ezai-agent-session"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "ezai-cicd-expert",
+      "source": {
+        "source": "local",
+        "path": "./plugins/experts/ezai-cicd-expert"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "ezai-code-formatter",
+      "source": {
+        "source": "local",
+        "path": "./plugins/experts/ezai-code-formatter"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "ezai-docs-writer",
+      "source": {
+        "source": "local",
+        "path": "./plugins/experts/ezai-docs-writer"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "ezai-project-architect",
+      "source": {
+        "source": "local",
+        "path": "./plugins/experts/ezai-project-architect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "ezai-project-config",
+      "source": {
+        "source": "local",
+        "path": "./plugins/experts/ezai-project-config"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "ezai-project-performance",
+      "source": {
+        "source": "local",
+        "path": "./plugins/experts/ezai-project-performance"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "ezai-project-quality",
+      "source": {
+        "source": "local",
+        "path": "./plugins/experts/ezai-project-quality"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "ezai-uiux-expert",
+      "source": {
+        "source": "local",
+        "path": "./plugins/experts/ezai-uiux-expert"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "ezai-docs-specialist-persona",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personas/ezai-docs-specialist-persona"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "ezai-senior-dev-persona",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personas/ezai-senior-dev-persona"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    },
+    {
+      "name": "ezai-uiux-specialist-persona",
+      "source": {
+        "source": "local",
+        "path": "./plugins/personas/ezai-uiux-specialist-persona"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
+    }
+  ]
+}

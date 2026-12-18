@@ -6,7 +6,7 @@ list your team maintains.
 ## 🔧 Prerequisites
 
 - The `ezai` command is available ([Get started](../get-started.md))
-- A reachable URL returning a JSON document with a `plugins` array
+- An `https://` URL returning a JSON document with a `plugins` array, no larger than 1 MiB
 - Network access from your machine
 
 ## 📝 Steps
@@ -28,6 +28,17 @@ list your team maintains.
 
 The command uses the remote list instead of the bundled one. The request times out after
 10 seconds.
+
+`ezai` rejects the whole list, and changes nothing on disk, when any of these rules fails:
+
+- The URL uses `https://`. Plain `http://` is accepted only for `localhost`, `127.0.0.1`
+  and `[::1]`, for local testing.
+- The response is 1 MiB or smaller.
+- Every entry has a `name` that starts with `ezai-` and contains only lowercase letters,
+  digits and hyphens, and a `description` string. A `category`, when present, is a string.
+
+The list is rejected rather than trimmed because `purge` removes every installed `ezai-`
+skill the list does not name: a dropped entry would delete that skill.
 
 ::: warning A remote list does not ship the skill files
 `install` still copies from the skill files bundled inside your installed
