@@ -57,7 +57,8 @@ jobs:
       - name: Verify catalogue is up to date
         run: |
           pnpm build-index
-          git diff --exit-code .claude-plugin/marketplace.json
+          git diff --exit-code .claude-plugin/marketplace.json .agents/plugins/marketplace.json plugins/
+          test -z "$(git status --porcelain plugins/ .agents/)" # no untracked generated manifest
 
   security:
     name: Security scan

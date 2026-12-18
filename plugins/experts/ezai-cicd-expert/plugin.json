@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ezai-cicd-expert",
+  "version": "1.13.0",
+  "description": "CI/CD expert for GitHub Actions and GitLab CI: write, audit, and debug pipelines; caching, matrix builds, OIDC publishing, reusable workflows, and deployment gates for Python and JS/TS projects.",
+  "author": {
+    "name": "ezai",
+    "email": "floriansalort@outlook.fr"
+  },
+  "homepage": "https://github.com/neuraaak/ezai-marketplace#readme",
+  "repository": "https://github.com/neuraaak/ezai-marketplace.git",
+  "license": "MIT"
+}

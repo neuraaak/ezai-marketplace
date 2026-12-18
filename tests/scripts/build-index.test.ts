@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -71,4 +71,47 @@ describe('build-index catalogue timestamp', () => {
     fs.writeFileSync(output, '{');
     expect(JSON.parse(build()).plugins).toHaveLength(1);
   });
+
+  it('writes the Codex marketplace and a portable plugin.json', () => {
+    build();
+
+    const codex = JSON.parse(
+      fs.readFileSync(path.join(root, '.agents', 'plugins', 'marketplace.json'), 'utf8')
+    );
+    expect(codex.plugins).toEqual([
+      {
+        name: 'ezai-test',
+        source: { source: 'local', path: './plugins/ezai-test' },
+        policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' },
+        category: 'Development',
+      },
+    ]);
+    const portable = JSON.parse(
+      fs.readFileSync(path.join(root, 'plugins', 'ezai-test', 'plugin.json'), 'utf8')
+    );
+    expect(portable).toEqual(
+      expect.objectContaining({ name: 'ezai-test', description: 'Original description' })
+    );
+    expect(portable).not.toHaveProperty('metadata');
+  });
+
+  it('warns when the skill is not at skills/<name>/SKILL.md', () => {
+    const skillDir = path.join(root, 'plugins', 'ezai-test', 'skills', 'ezai-test');
+
+    expect(spawnStderr()).toContain('skills/ezai-test/SKILL.md introuvable');
+
+    fs.mkdirSync(skillDir, { recursive: true });
+    fs.writeFileSync(path.join(skillDir, 'SKILL.md'), '---\nname: other\n---\n');
+    expect(spawnStderr()).toContain('name "other" du frontmatter');
+
+    fs.writeFileSync(path.join(skillDir, 'SKILL.md'), '---\nname: ezai-test\n---\n');
+    expect(spawnStderr()).not.toContain('[skill]');
+  });
+
+  function spawnStderr(): string {
+    const result = spawnSync(process.execPath, [path.join(root, 'scripts', 'build-index.mts')], {
+      encoding: 'utf8',
+    });
+    return result.stderr;
+  }
 });

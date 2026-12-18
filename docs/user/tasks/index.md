@@ -8,12 +8,13 @@ is not, start with [Get started](../get-started.md).
 
 ## 📚 Everyday tasks
 
-| Task                                                | When you do it                                      |
-| :-------------------------------------------------- | :-------------------------------------------------- |
-| [Find a skill before installing](./find-a-skill.md) | You want to browse or search the catalogue first    |
-| [Install skills](./install-skills.md)               | You want every skill, or one skill by name          |
-| [Update installed skills](./update-skills.md)       | You upgraded the package and want the new catalogue |
-| [Remove a skill](./remove-a-skill.md)               | You no longer want a skill on your machine          |
+| Task                                                                  | When you do it                                      |
+| :-------------------------------------------------------------------- | :-------------------------------------------------- |
+| [Find a skill before installing](./find-a-skill.md)                   | You want to browse or search the catalogue first    |
+| [Install skills](./install-skills.md)                                 | You want every skill, or one skill by name          |
+| [Install as plugins in Claude Code or Codex](./install-as-plugins.md) | You prefer the client's own plugin manager          |
+| [Update installed skills](./update-skills.md)                         | You upgraded the package and want the new catalogue |
+| [Remove a skill](./remove-a-skill.md)                                 | You no longer want a skill on your machine          |
 
 ## 📚 Choosing where things go
 

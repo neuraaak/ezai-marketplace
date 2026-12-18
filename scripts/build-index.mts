@@ -2,6 +2,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
+import {
+  codexMarketplace,
+  type PackageMeta,
+  portableManifest,
+  validateSkillLayout,
+  writeJson,
+} from './lib/agent-manifests.mts';
 import { findPluginDirs } from './lib/find-plugins.mts';
 
 type Json = Record<string, unknown>;
@@ -69,10 +76,13 @@ interface EvalCase {
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PLUGINS_DIR = path.join(ROOT, 'plugins');
-const { version: PKG_VERSION } = JSON.parse(
-  fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')
-);
+const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as PackageMeta & {
+  version: string;
+};
+const PKG_VERSION = PKG.version;
 const OUTPUT = path.join(ROOT, '.claude-plugin', 'marketplace.json');
+const CODEX_OUTPUT = path.join(ROOT, '.agents', 'plugins', 'marketplace.json');
+const skillWarnings: string[] = [];
 
 function today(): string {
   return new Date().toISOString().slice(0, 10);
@@ -102,6 +112,8 @@ function buildIndex(): Json & { plugins: CatalogueEntry[] } {
           `  [plugin.json] ${meta.name} : clé(s) non reconnue(s) par Claude Code : ${unknownKeys.join(', ')} (à déplacer dans metadata)`
         );
       }
+      skillWarnings.push(...validateSkillLayout(pluginDir, meta.name));
+      writeJson(path.join(pluginDir, 'plugin.json'), portableManifest(meta, PKG));
       const custom = meta.metadata ?? {};
       const relSource = path.relative(ROOT, pluginDir).replaceAll('\\', '/');
       const entry: CatalogueEntry = {
@@ -244,5 +256,8 @@ preserveCatalogueDate(catalogue);
 fs.writeFileSync(OUTPUT, JSON.stringify(catalogue, null, 2), 'utf8');
 console.info(`\nCatalogue régénéré : ${catalogue.plugins.length} plugin(s) indexé(s).`);
 console.info(`Fichier : ${OUTPUT}`);
+writeJson(CODEX_OUTPUT, codexMarketplace(String(catalogue.name), catalogue.plugins));
+console.info(`Catalogue Codex : ${CODEX_OUTPUT} (+ plugin.json portable par plugin)`);
+for (const warning of skillWarnings) console.warn(warning);
 validateEvals(PLUGINS_DIR);
 console.info();

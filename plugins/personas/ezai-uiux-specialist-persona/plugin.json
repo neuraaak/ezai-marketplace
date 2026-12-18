@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ezai-uiux-specialist-persona",
+  "version": "1.13.0",
+  "description": "Audit and upgrade an entire interface through a 6-stage multi-subagent pipeline: detection, audit (usability, accessibility, visual direction), planning with a human gate, generation of the conformance fixes via ezai-uiux-expert, validation, and routing of the remaining visual work to the UI skills installed.",
+  "author": {
+    "name": "ezai",
+    "email": "floriansalort@outlook.fr"
+  },
+  "homepage": "https://github.com/neuraaak/ezai-marketplace#readme",
+  "repository": "https://github.com/neuraaak/ezai-marketplace.git",
+  "license": "MIT"
+}

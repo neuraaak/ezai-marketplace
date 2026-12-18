@@ -8,7 +8,8 @@ REM  install.bat <plugin> <dest>
 REM  install.bat "" <dest>  -> tous les plugins, destination personnalisee
 REM
 REM Decouverte par walk de plugins\experts\* et plugins\personas\* (le nom du
-REM dossier = nom du plugin). Seuls SKILL.md, references\ et scripts\ sont copies.
+REM dossier = nom du plugin). Le skill vit dans <plugin>\skills\<nom>\ (disposition
+REM agentskills.io) ; seuls SKILL.md, references\ et scripts\ en sont copies.
 REM Par defaut, ~\.agents\skills\<nom> est lu par Codex, Gemini CLI, Copilot CLI,
 REM Vibe et Kimi Code ; seul Claude Code a besoin d'une junction, toujours creee
 REM dans %USERPROFILE%\.claude\skills, meme avec un DEST personnalise (comme la CLI).
@@ -95,7 +96,7 @@ REM ---------------------------------------------------------------------------
 REM :install_one <nom> <chemin-plugin>
 :install_one
 set "NAME=%~1"
-set "PLUGIN_DIR=%~2"
+set "PLUGIN_DIR=%~2\skills\%~1"
 
 REM Arret au premier echec, comme la CLI.
 if "%FAILED%"=="1" exit /b 0

@@ -42,10 +42,15 @@ that most often matter in a review:
   `fs` call.
 - **Language**: CLI messages and code comments are in French; documentation,
   `AGENTS.md`, plugin descriptions and commit messages are in English.
-- **Skills**: plugin names start with `ezai-`. `SKILL.md` sits at the plugin
-  root and stays a thin router; the content lives in `references/common/` or,
-  only when it is language-specific, in `references/<lang>/`. Eval files use a
+- **Skills**: plugin names start with `ezai-`. The skill lives in
+  `skills/<name>/` inside its plugin, and its frontmatter `name` matches that
+  folder (agentskills.io layout). `SKILL.md` stays a thin router; the content
+  lives in `references/common/` or, only when it is language-specific, in
+  `references/<lang>/`. Eval files stay in the plugin's `evals/` and use a
   `skill_name` prefixed with `ezai-`.
+- **Manifests**: edit only `.claude-plugin/plugin.json`. The pre-commit hook
+  regenerates the portable `plugin.json` and both marketplaces (Claude Code
+  and Codex).
 - **Versions**: do not change the version of a plugin by hand. The pre-commit
   hook aligns every `plugin.json` on the version in `package.json`, which the
   maintainer bumps at release time.

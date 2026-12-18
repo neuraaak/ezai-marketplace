@@ -12,9 +12,9 @@ exports.runInstall = runInstall;
 const node_fs_1 = __importDefault(require("node:fs"));
 const node_path_1 = __importDefault(require("node:path"));
 const platforms_1 = require("../platforms");
-// Entrées (fichier ou dossier) à la racine d'un plugin qui sont copiées chez
-// l'utilisateur. Tout le reste (`.claude-plugin/`, `evals/`, `graphify-out/`, …)
-// est outillage dev/CI et n'a aucune utilité au runtime du skill.
+// Entrées (fichier ou dossier) du dossier du skill qui sont copiées chez
+// l'utilisateur. Tout le reste (`assets/`, fichiers de travail, …) reste dans le
+// paquet ; les manifestes et `evals/` vivent à la racine du plugin, hors du skill.
 exports.RUNTIME_INCLUDE = ['SKILL.md', 'references', 'scripts'];
 function assertSafeRelPath(p) {
     if (typeof p !== 'string' || p.length === 0)
@@ -118,11 +118,13 @@ function linkToPlatforms(skillNames, agentsDir, platformDirs = platforms_1.DEFAU
     if (linked > 0)
         console.info('');
 }
-function resolvePluginDir(plugin) {
+// Disposition agentskills.io, lue aussi par Claude Code et Codex : le skill d'un
+// plugin vit dans `<plugin>/skills/<nom>/`, et son nom est celui de son dossier.
+function resolveSkillDir(plugin) {
     const rawSource = plugin.source;
     const pluginRelPath = (typeof rawSource === 'string' ? rawSource : rawSource?.path || plugin.path || '').replace(/^\.\//, '');
     assertSafeRelPath(pluginRelPath);
-    return node_path_1.default.join(node_path_1.default.resolve(__dirname, '..', '..'), pluginRelPath);
+    return node_path_1.default.join(node_path_1.default.resolve(__dirname, '..', '..'), pluginRelPath, 'skills', plugin.name);
 }
 async function runInstall(pluginName, options, catalogue) {
     const { plugins } = await catalogue.fetchCatalogue();
@@ -139,21 +141,21 @@ async function runInstall(pluginName, options, catalogue) {
     // référencer un plugin absent de ce paquet, et l'install existante doit survivre.
     const sources = targets.map((plugin) => {
         assertSafePluginName(plugin.name);
-        const pluginDir = resolvePluginDir(plugin);
-        if (!node_fs_1.default.existsSync(node_path_1.default.join(pluginDir, 'SKILL.md'))) {
+        const skillDir = resolveSkillDir(plugin);
+        if (!node_fs_1.default.existsSync(node_path_1.default.join(skillDir, 'SKILL.md'))) {
             console.error(`Plugin "${plugin.name}" absent du paquet local — mettez à jour ezai.`);
             throw new Error(`Plugin "${plugin.name}" absent du paquet local`);
         }
-        return { plugin, pluginDir };
+        return { plugin, skillDir };
     });
-    for (const { plugin, pluginDir } of sources) {
+    for (const { plugin, skillDir } of sources) {
         const destDir = node_path_1.default.join(agentsSkillsDir, plugin.name);
         // Purge le dossier du skill avant copie : une nouvelle version ne doit pas
         // hériter des fichiers d'une install antérieure (ex. evals/ ou graphify-out/
         // retirés de la whitelist, ou une référence supprimée en amont).
         node_fs_1.default.rmSync(destDir, { recursive: true, force: true });
         node_fs_1.default.mkdirSync(destDir, { recursive: true });
-        const files = collectRuntimeFiles(pluginDir);
+        const files = collectRuntimeFiles(skillDir);
         for (const { src, dest } of files) {
             const destFile = node_path_1.default.join(destDir, dest);
             const resolved = node_path_1.default.resolve(destFile);

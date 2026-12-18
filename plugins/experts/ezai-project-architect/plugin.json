@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ezai-project-architect",
+  "version": "1.13.0",
+  "description": "Architecture and design standards for Python, JS/TS and PHP projects: module structure, public API surface, design patterns (Repository, Factory, Composition), Hexagonal architecture, and type system contracts.",
+  "author": {
+    "name": "ezai",
+    "email": "floriansalort@outlook.fr"
+  },
+  "homepage": "https://github.com/neuraaak/ezai-marketplace#readme",
+  "repository": "https://github.com/neuraaak/ezai-marketplace.git",
+  "license": "MIT"
+}

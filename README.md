@@ -18,6 +18,25 @@ straight from git — the package bundles every plugin, so installation never ne
 runtime registry fetch (see [Why git/offline install works](#why-gitoffline-install-works)).
 Pick whichever path your environment allows.
 
+### As a plugin marketplace (Claude Code, Codex)
+
+The repository is a plugin marketplace for both clients: each skill is a plugin, in the
+[agentskills.io](https://agentskills.io/specification) layout.
+
+```bash
+# Claude Code (inside a session)
+/plugin marketplace add neuraaak/ezai-marketplace
+/plugin install ezai-docs-writer@ezai-marketplace
+
+# Codex
+codex plugin marketplace add neuraaak/ezai-marketplace
+codex plugin add ezai-docs-writer@ezai-marketplace
+```
+
+Claude Code reads `.claude-plugin/marketplace.json`; Codex reads `.agents/plugins/marketplace.json`
+and each plugin's portable `plugin.json`. The `ezai` CLI below remains the way to install
+for Gemini CLI, Copilot CLI, Vibe and Kimi Code through the shared `~/.agents/skills/` store.
+
 ### From npm (convenience)
 
 ```bash
