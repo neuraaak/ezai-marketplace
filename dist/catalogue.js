@@ -80,7 +80,8 @@ async function fetchCatalogue() {
         if (!Array.isArray(data.plugins)) {
             throw new TypeError('Catalogue distant invalide : champ "plugins" manquant ou non-tableau');
         }
-        data.plugins.forEach(assertValidEntry);
+        for (const [index, entry] of data.plugins.entries())
+            assertValidEntry(entry, index);
         return data;
     }
     return JSON.parse(node_fs_1.default.readFileSync(LOCAL_CATALOGUE, 'utf8'));

@@ -74,7 +74,7 @@ export async function fetchCatalogue(): Promise<Catalogue> {
     if (!Array.isArray(data.plugins)) {
       throw new TypeError('Catalogue distant invalide : champ "plugins" manquant ou non-tableau');
     }
-    data.plugins.forEach(assertValidEntry);
+    for (const [index, entry] of data.plugins.entries()) assertValidEntry(entry, index);
     return data as Catalogue;
   }
   return JSON.parse(fs.readFileSync(LOCAL_CATALOGUE, 'utf8')) as Catalogue;
