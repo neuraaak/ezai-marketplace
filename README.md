@@ -71,7 +71,7 @@ runtime registry fetch, and the catalogue is local by default (`EZAI_CATALOGUE_U
 overrides the remote _listing_, not installation). So once you have the package by any
 means, `ezai install` works fully offline.
 
-**Requirements:** Node.js >= 24.22.1 (contributors also need pnpm >= 11).
+**Requirements:** Node.js >= 24.22.1 (contributors also need pnpm >= 11.22.0; older pnpm fails the install).
 
 ## 🚀 Quick Start
 
@@ -134,7 +134,9 @@ npm install
 npm run build-index
 ```
 
-The `prepare` script configures a `pre-commit` hook that rebuilds `marketplace.json`, stages it, runs lint-staged, rebuilds `dist/` from the TypeScript sources and stages it, and executes the test suite before each commit.
+The `prepare` script configures a `pre-commit` hook that syncs the plugin versions, rebuilds `marketplace.json`, stages it, runs lint-staged, rebuilds `dist/` from the TypeScript sources and stages it, and executes the test suite before each commit.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## 🎨 Main Components
 

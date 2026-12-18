@@ -9,7 +9,7 @@ Instructions for AI coding agents (Codex, Claude Code, Gemini CLI, Copilot, Vibe
 `ezai-marketplace` is a curated CLI for installing AI skills (Markdown files) into every agent that reads the shared skills store — Codex, Gemini CLI, Copilot CLI, Vibe and Kimi Code — plus Claude Code, which needs a link. Skills are copied to `~/.agents/skills/<name>/`; only Claude Code is symlinked, into `~/.claude/skills/`.
 
 - **Package name:** `ezai-marketplace` — published on npm, used as `npx ezai-marketplace` or `ezai`
-- **Node.js ≥ 24.22.1, pnpm ≥ 11** (see `engines` in `package.json`)
+- **Node.js ≥ 24.22.1, pnpm ≥ 11.22.0** (see `engines` in `package.json`; `engineStrict` makes older pnpm fail the install)
 - **License:** MIT
 
 ---
@@ -66,11 +66,11 @@ pnpm test:coverage   # Jest with coverage report (≥70 % lines required)
 
 - **TypeScript for the CLI** — sources in `src/*.ts` (strict), compiled by `tsc` to CommonJS in `dist/`. Do not add `"type": "module"` to `package.json`.
 - **`dist/` is committed** — git installs (`npm install -g git+…`, even with `--ignore-scripts`) run it without a build. The pre-commit hook rebuilds and stages it; CI fails if it is stale (`pnpm build:check`). Never edit `dist/` by hand.
-- **Repo scripts are TypeScript, run without a build** — `scripts/*.mts` run with `node` directly (native type stripping, Node ≥ 24.22.1): only erasable syntax (types, interfaces), no enums or namespaces, and local imports keep their `.mts` extension. They are type-checked by `pnpm typecheck`.
+- **Repo scripts are TypeScript, run without a build** — `scripts/*.mts` run with `node` directly (native type stripping, Node ≥ 24.22.1): only erasable syntax (types, interfaces), no enums or namespaces, and local imports keep their `.mts` extension. They are type-checked strictly by `pnpm typecheck` (`tsconfig.scripts.json`, with `erasableSyntaxOnly`).
 - **Skill runtime scripts stay JavaScript** — `plugins/*/scripts/` are plain CommonJS `.js`: they run in an installed skill under whatever Node the agent has, which may not strip types.
 - **Language convention** — CLI messages and code comments are in French; documentation (`docs/`, `AGENTS.md`, plugin descriptions, `## Capabilities`) is in English. This split is intentional and must be preserved.
 - **No comments** unless the _why_ is non-obvious. Never describe what the code does.
-- **No magic numbers** — enforced by `herald.config.json`.
+- **No magic numbers** — name the constant. Not enforced by tooling: `herald.config.json` disables its `magic-numbers` rule.
 - **Max 500 lines per file** — enforced by `herald.config.json`.
 - **Path safety** — all plugin paths go through `assertSafeRelPath()` before any `fs` call; never bypass this.
 - **Error handling** — validate at system boundaries (user input, file system). Do not add defensive guards for states that cannot occur.
@@ -92,9 +92,10 @@ pnpm test:coverage   # Jest with coverage report (≥70 % lines required)
 
 ## CI / pre-commit
 
-- **Husky** runs `build-index` and `lint-staged` before each commit.
-- `lint-staged` runs `biome check --write` on `.js`/`.json` then `eslint` on `.js`, and `biome format --write` on `.md/.yml/.yaml`.
-- **GitHub Actions** (`.github/workflows/`): Node 24.22.1, pnpm 11 — see `.github/workflows/README.md`. The `prepare` script skips husky when `CI=true`.
+- **Husky** (`.husky/pre-commit`) runs, in order: `sync-versions` (aligns every `plugin.json` on `package.json`), `build-index`, `lint-staged`, `pnpm build` (stages `dist/`) and `pnpm test`. No other hook is committed; personal hooks (e.g. graphify) stay local, see `CONTRIBUTING.md`.
+- `lint-staged` runs `biome check --write` then `eslint` on `*.{js,ts,mts}`, `biome check --write` on `*.{json,jsonc}`, and `biome format --write` on `*.{md,yml,yaml}`.
+- **GitHub Actions** (`.github/workflows/`): pnpm 11.22; lint, type-check and build on Node 24.22.1 (`.nvmrc`); tests on Node 24.22.1 and 26 (Ubuntu) and 24.22.1 (Windows) — see `.github/workflows/README.md`. The `prepare` script skips husky when `CI=true`.
+- **Dependabot** (`.github/dependabot.yml`) opens weekly npm and GitHub Actions updates; it ignores `@types/node` majors above the engines floor and `typescript` majors.
 - All Jest tests must pass before opening a PR.
 
 ---
