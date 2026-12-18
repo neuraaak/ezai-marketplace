@@ -5,6 +5,7 @@ strictPeerDependencies: false
 autoInstallPeers: true
 
 allowBuilds:
+  '@parcel/watcher': false # optional jest-haste-map dep, prebuilt binaries
   es5-ext: true
   esbuild: true
   simple-git-hooks: true
