@@ -53,9 +53,9 @@ node bin/ezai.js install <plugin>
 ### Windows without Node
 
 From a cloned copy, use the bundled batch wrapper. Like `ezai install`, it
-copies `SKILL.md`, `references/` and `scripts/` into `.agents\skills\` and creates junctions
-into the platform skills folders (`~\.claude`, `~\.gemini`, `~\.copilot`) that
-exist:
+copies `SKILL.md`, `references/` and `scripts/` into `.agents\skills\` and creates a
+junction in `%USERPROFILE%\.claude\skills\` when that folder exists. A custom destination
+follows the `--dest` rule (see [Set up on Windows](docs/user/tasks/set-up-on-windows.md)):
 
 ```bat
 scripts\install.bat              REM all plugins

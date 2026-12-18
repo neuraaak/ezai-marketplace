@@ -116,3 +116,19 @@ jobs:
           name: coverage-report
           path: coverage/
           retention-days: 7
+      # scripts\install.bat is the Node-free fallback of `ezai install` (#38).
+      - name: Smoke-test the Windows batch installer
+        if: runner.os == 'Windows'
+        shell: cmd
+        env:
+          EZAI_ALLOWED_DEST_ROOT: ${{ runner.temp }}
+        run: |
+          mkdir "%RUNNER_TEMP%\ezai-dest" || exit /b 1
+          call scripts\install.bat ezai-docs-writer "%RUNNER_TEMP%\ezai-dest" || exit /b 1
+          if not exist "%RUNNER_TEMP%\ezai-dest\.agents\skills\ezai-docs-writer\SKILL.md" exit /b 1
+          if not exist "%RUNNER_TEMP%\ezai-dest\.agents\skills\ezai-docs-writer\references\" exit /b 1
+          rem A destination outside the allowed roots must be refused.
+          call scripts\install.bat ezai-docs-writer "%SystemDrive%\" && exit /b 1
+          rem An unknown plugin must fail.
+          call scripts\install.bat ezai-does-not-exist "%RUNNER_TEMP%\ezai-dest" && exit /b 1
+          exit /b 0

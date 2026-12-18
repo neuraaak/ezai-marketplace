@@ -36,7 +36,10 @@ No administrator rights are needed either way.
    scripts\install.bat "" <dest>         REM all skills, custom destination
    ```
 
-   When `<dest>` is omitted, `%USERPROFILE%` is used.
+   When `<dest>` is omitted, `%USERPROFILE%` is used. Like `ezai install --dest`, a
+   custom `<dest>` must already exist and sit under `%USERPROFILE%`, under the current
+   folder, or under the absolute path in `EZAI_ALLOWED_DEST_ROOT`; any other destination
+   is refused before anything is deleted.
 
 ## ✅ Result
 
@@ -44,9 +47,9 @@ The skills are installed in `%USERPROFILE%\.agents\skills\`, and a junction is c
 `.claude\skills\` when that directory exists. The other agents read the shared store
 directly and get no junction.
 
-With the three-argument form, both the store and the junction are placed under `<dest>`,
-not under your profile — unlike `ezai install`, which always links under your home
-directory.
+With a custom `<dest>`, the store goes under `<dest>` but the junction stays in
+`%USERPROFILE%\.claude\skills\`, as with `ezai install`. The script stops at the first
+copy that fails and exits with an error.
 
 Windows cannot create symbolic links without elevated rights, so `ezai` uses directory
 junctions instead, automatically and with no configuration. The agents cannot tell the
