@@ -14,12 +14,22 @@ const SIDEBARS = path.join(DOCS, '.vitepress', 'sidebars');
 const TAG = /^v(\d+)\.(\d+)\.(\d+)$/;
 
 // stderr ignoré : un `git show` sans sidebar.json échoue normalement pour un tag ancien.
-function git(args: string[]): Buffer {
+function git(args: string[], env: NodeJS.ProcessEnv = process.env): Buffer {
   return execFileSync('git', args, {
     cwd: ROOT,
+    env,
     maxBuffer: 64 * 1024 * 1024,
     stdio: ['ignore', 'pipe', 'ignore'],
   });
+}
+
+// Extrait docs/ d'un tag par un index git temporaire : ni worktree à nettoyer,
+// ni dépendance à `tar` (absent de certains postes Windows).
+function extractDocs(tag: string, dir: string): void {
+  const env = { ...process.env, GIT_INDEX_FILE: path.join(dir, '.index') };
+  git(['read-tree', `${tag}:docs`], env);
+  git(['checkout-index', '--all', `--prefix=${dir}${path.sep}`], env);
+  fs.rmSync(env.GIT_INDEX_FILE);
 }
 
 const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {
@@ -64,10 +74,10 @@ try {
     const tag = `v${archived}`;
     const extractDir = path.join(tmp, archived);
     fs.mkdirSync(extractDir);
-    execFileSync('tar', ['-x', '-C', extractDir], { input: git(['archive', tag, 'docs']) });
-    for (const entry of fs.readdirSync(path.join(extractDir, 'docs'))) {
+    extractDocs(tag, extractDir);
+    for (const entry of fs.readdirSync(extractDir)) {
       if (entry === '.vitepress' || entry === 'versions') continue;
-      fs.cpSync(path.join(extractDir, 'docs', entry), path.join(VERSIONS, archived, entry), {
+      fs.cpSync(path.join(extractDir, entry), path.join(VERSIONS, archived, entry), {
         recursive: true,
       });
     }
