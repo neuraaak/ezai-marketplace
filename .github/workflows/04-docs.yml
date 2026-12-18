@@ -7,7 +7,8 @@ name: 04 · Docs
 # version is compiled into one static artifact). Deploy is a single GitHub
 # Pages publish of that artifact — no mike, no gh-pages branch.
 #
-#   create  → build + deploy (release; latestVersion in config = package.json)
+#   create  → build + deploy (release; latestVersion in config = package.json;
+#             the previous minor's last patch joins the archived versions)
 #   skip    → build + deploy (main between releases)
 #   preview → build only, no deploy (pipeline check)
 #   PR      → build only, no deploy
@@ -74,6 +75,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm rebuild esbuild es5-ext vue-demi # native binaries needed by vitepress + versioning plugin
+      # Past versions are rebuilt from release tags on every build (needs the
+      # full history above): nothing is committed, so no mode can lose one.
+      - run: pnpm run docs:archive
       - run: pnpm run docs:build
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:

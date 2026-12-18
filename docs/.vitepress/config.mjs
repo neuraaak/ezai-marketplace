@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import defineVersionedConfig from 'vitepress-versioning-plugin';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-// The sidebar lives in JSON so that `pnpm docs:archive` can freeze it with each version.
+// The sidebar lives in JSON so that each release tag carries it for `pnpm docs:archive`.
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const sidebar = readJson(join(__dirname, 'sidebar.json'));
 
