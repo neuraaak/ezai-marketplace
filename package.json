@@ -57,6 +57,7 @@
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
+    "docs:archive": "node scripts/archive-docs.mts",
     "changelog": "git-cliff -o docs/changelog.md",
     "graphify:init": "node .scripts/run_graphify_init.js",
     "graphify:update": "node .scripts/run_graphify_update.js",

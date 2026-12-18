@@ -53,7 +53,10 @@ that most often matter in a review:
   and Codex).
 - **Versions**: do not change the version of a plugin by hand. The pre-commit
   hook aligns every `plugin.json` on the version in `package.json`, which the
-  maintainer bumps at release time.
+  maintainer bumps at release time. Before bumping, the maintainer runs
+  `pnpm docs:archive`, which freezes the current docs under
+  `docs/versions/<old version>/` for the site's version switcher. Never edit an
+  archived version.
 
 ## Verify your change
 
