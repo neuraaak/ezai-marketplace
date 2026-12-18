@@ -54,9 +54,10 @@ for (const tag of git(['tag', '-l', 'v*']).toString().split('\n')) {
 function sidebarFor(tag: string, archived: string): string {
   try {
     return git(['show', `${tag}:docs/.vitepress/sidebar.json`]).toString();
-  } catch {
+  } catch (error) {
     const legacy = path.join(SIDEBARS, 'legacy', `${archived}.json`);
-    if (!fs.existsSync(legacy)) throw new Error(`Sidebar introuvable pour ${tag}`);
+    if (!fs.existsSync(legacy))
+      throw new Error(`Sidebar introuvable pour ${tag}`, { cause: error });
     return fs.readFileSync(legacy, 'utf8');
   }
 }
