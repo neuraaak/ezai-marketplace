@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ezai-project-config",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "description": "Toolchain setup, project configuration, and infrastructure standards for Python, JS/TS and PHP projects: pyproject.toml, package.json, composer.json, runtime version floors, package managers, linters, Docker, lockfiles, env vars, and observability.",
   "author": {
     "name": "ezai",

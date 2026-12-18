@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ezai-project-quality",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "description": "Testing, security, and input validation for Python, JS/TS and PHP projects: write tests, secure endpoints, validate schemas, manage secrets, and harden production code.",
   "author": {
     "name": "ezai",

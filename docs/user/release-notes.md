@@ -7,6 +7,28 @@ User-visible changes, newest version first. Upgrade with
 For the full commit-level history, see the
 [developer changelog](../changelog.md).
 
+## 1.14.0 — 2026-12-18
+
+### New
+
+- The repository is now a plugin marketplace for Claude Code and Codex. Add it with
+  `/plugin marketplace add neuraaak/ezai-marketplace` in Claude Code or
+  `codex plugin marketplace add neuraaak/ezai-marketplace` in Codex, then install each
+  skill as a plugin: see [Install as plugins](./tasks/install-as-plugins.md). The `ezai`
+  CLI keeps working as before.
+
+### Changed
+
+- `EZAI_CATALOGUE_URL` must use `https://` (plain `http://` only for `localhost`). A
+  remote list larger than 1 MiB, or with an invalid entry, is rejected as a whole and
+  nothing on disk changes: see [Use a remote catalogue](./tasks/use-a-remote-catalogue.md).
+- Commands now reject extra arguments: `ezai info a b` stops with an error instead of
+  ignoring `b`.
+- `scripts\install.bat` now behaves like `ezai install`: with a custom destination, the
+  Claude Code junction stays under `%USERPROFILE%`, the destination must sit under your
+  profile, the current folder or `EZAI_ALLOWED_DEST_ROOT`, and the script stops at the
+  first failed copy.
+
 ## 1.13.0 — 2026-12-11
 
 ### Changed

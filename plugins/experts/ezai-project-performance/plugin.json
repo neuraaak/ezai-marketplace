@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ezai-project-performance",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "description": "Concurrency, async patterns, and performance optimization for Python, JS/TS and PHP projects: async/await, threading vs multiprocessing, profiling, streaming, and cancellation patterns.",
   "author": {
     "name": "ezai",
