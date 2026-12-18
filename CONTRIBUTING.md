@@ -25,6 +25,11 @@ plugin versions, regenerate `.claude-plugin/marketplace.json`, run lint-staged,
 rebuild `dist/` and run the tests. Fix the cause when a hook fails: do not
 bypass it with `--no-verify`.
 
+Only `.husky/pre-commit` is shared. Hooks for personal tools stay out of the
+repository: for example, install graphify's hooks with `graphify hook install`
+into your own `.git/hooks/`, never into `.husky/`, since they embed paths from
+your machine.
+
 ## Follow the project conventions
 
 [AGENTS.md](AGENTS.md) is the reference for the layout and the rules. The ones
