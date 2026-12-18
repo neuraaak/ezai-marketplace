@@ -45,7 +45,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "build:check": "tsc -p tsconfig.json && git diff --exit-code -- dist/",
-    "typecheck": "tsc -p tsconfig.test.json",
+    "typecheck": "tsc -p tsconfig.test.json && tsc -p tsconfig.scripts.json",
     "test": "jest",
     "lint": "biome lint .",
     "lint:security": "eslint src/ bin/",

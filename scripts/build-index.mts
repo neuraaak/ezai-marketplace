@@ -75,7 +75,7 @@ const { version: PKG_VERSION } = JSON.parse(
 const OUTPUT = path.join(ROOT, '.claude-plugin', 'marketplace.json');
 
 function today(): string {
-  return new Date().toISOString().split('T')[0];
+  return new Date().toISOString().slice(0, 10);
 }
 
 function buildIndex(): Json & { plugins: CatalogueEntry[] } {

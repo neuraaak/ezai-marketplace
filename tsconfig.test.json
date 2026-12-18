@@ -4,9 +4,10 @@
     "rootDir": ".",
     "noEmit": true,
     "allowImportingTsExtensions": true,
+    "isolatedModules": true,
     "types": ["node", "jest"],
     "strict": false,
     "noUncheckedIndexedAccess": false
   },
-  "include": ["src", "tests", "scripts"]
+  "include": ["src", "tests"]
 }
