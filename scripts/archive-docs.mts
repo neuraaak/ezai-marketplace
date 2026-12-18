@@ -10,10 +10,9 @@ const DOCS = path.join(ROOT, 'docs');
 const EXCLUDED = new Set(['.vitepress', 'versions']);
 const SEMVER = /^\d+\.\d+\.\d+$/;
 
-const version =
-  process.argv[2] ??
-  (JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as { version: string })
-    .version;
+const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {
+  version: string;
+};
 if (!SEMVER.test(version)) {
   console.error(`Version invalide : ${version}`);
   process.exit(1);
