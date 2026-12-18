@@ -148,6 +148,20 @@ JSON that has no `plugins` array. A request that takes more than 10 seconds is a
    unset EZAI_CATALOGUE_URL
    ```
 
+## The remote catalogue is refused
+
+**Symptom** — A command stops with `EZAI_CATALOGUE_URL doit utiliser https://`,
+`Catalogue distant trop volumineux`, or `Catalogue distant invalide : entrée <n> …`.
+
+**Cause** — The URL uses `http://` for a host other than the loopback, the response is larger
+than 1 MiB, or an entry has an invalid `name`, no `description`, or a non-string `category`.
+
+**Fix**
+
+1. Serve the list over `https://`.
+2. Fix the entry the message names: see the rules in
+   [Use a remote catalogue](./tasks/use-a-remote-catalogue.md).
+
 ## A platform directory holds a real directory instead of a link
 
 **Symptom** — The output contains
