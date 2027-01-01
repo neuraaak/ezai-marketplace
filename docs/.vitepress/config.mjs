@@ -52,7 +52,7 @@ const config = defineVersionedConfig(
 
     // Version-switcher dropdown — the VitePress analogue of mike. latestVersion must equal package.json version.
     versioning: {
-      latestVersion: '1.14.0',
+      latestVersion: '1.14.1',
       sidebars: false, // built above (versionedSidebars)
     },
 
