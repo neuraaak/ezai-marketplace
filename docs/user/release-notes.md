@@ -7,6 +7,13 @@ User-visible changes, newest version first. Upgrade with
 For the full commit-level history, see the
 [developer changelog](../changelog.md).
 
+## 1.14.1 — 2027-01-01
+
+### Changed
+
+- The project has a logo, shown in the README and on the documentation site. No change to
+  the CLI or the skills.
+
 ## 1.14.0 — 2026-12-18
 
 ### New
