@@ -9,6 +9,8 @@
 [![linter](https://img.shields.io/badge/linter-biome-60A5FA?style=flat&logo=biome&logoColor=white)](https://biomejs.dev/)
 [![test runner](https://img.shields.io/badge/test%20runner-jest-C21325?style=flat&logo=jest&logoColor=white)](https://jestjs.io/)
 
+<img src="https://raw.githubusercontent.com/neuraaak/ezai-marketplace/main/docs/public/logo.svg" alt="ezai-marketplace logo" width="128">
+
 **ezai-marketplace** is a CLI that installs curated AI skills for Codex, Claude Code, Gemini CLI, Copilot, Vibe, and Kimi Code from a single command.
 
 ## 📦 Installation

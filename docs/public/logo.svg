@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="43 43 426 426" role="img" aria-label="ezai-marketplace">
+  <title>ezai-marketplace</title>
+  <defs>
+    <linearGradient id="f0" gradientUnits="userSpaceOnUse" x1="333.3" y1="132.2" x2="309.8" y2="124.6"><stop stop-color="#615dc0"/><stop offset="1" stop-color="#3b4187"/></linearGradient>
+    <linearGradient id="f1" gradientUnits="userSpaceOnUse" x1="332.9" y1="142.9" x2="324.5" y2="142.5"><stop stop-color="#6a66d2"/><stop offset="1" stop-color="#5957b8"/></linearGradient>
+    <linearGradient id="f2" gradientUnits="userSpaceOnUse" x1="351.4" y1="147.7" x2="316.8" y2="136.2"><stop stop-color="#aca9ff"/><stop offset="1" stop-color="#a1a0fe"/></linearGradient>
+    <linearGradient id="f4" gradientUnits="userSpaceOnUse" x1="367.4" y1="106.7" x2="345.0" y2="115.8"><stop stop-color="#c6d8ff"/><stop offset="1" stop-color="#b3c6ff"/></linearGradient>
+    <linearGradient id="f5" gradientUnits="userSpaceOnUse" x1="362.9" y1="133.9" x2="349.7" y2="138.4"><stop stop-color="#bbcfff"/><stop offset="1" stop-color="#b2c2ff"/></linearGradient>
+    <linearGradient id="f6" gradientUnits="userSpaceOnUse" x1="354.8" y1="121.2" x2="330.8" y2="127.0"><stop stop-color="#b2aeff"/><stop offset="1" stop-color="#a09dfd"/></linearGradient>
+    <linearGradient id="f7" gradientUnits="userSpaceOnUse" x1="306.4" y1="82.0" x2="300.9" y2="113.3"><stop stop-color="#817dee"/><stop offset="1" stop-color="#6162cd"/></linearGradient>
+    <linearGradient id="f9" gradientUnits="userSpaceOnUse" x1="206.2" y1="95.7" x2="183.1" y2="93.9"><stop stop-color="#7d78e0"/><stop offset="1" stop-color="#7572d3"/></linearGradient>
+    <linearGradient id="f10" gradientUnits="userSpaceOnUse" x1="336.2" y1="51.9" x2="271.1" y2="119.6"><stop stop-color="#d5e0ff"/><stop offset="1" stop-color="#ccd1ff"/></linearGradient>
+    <linearGradient id="f11" gradientUnits="userSpaceOnUse" x1="202.6" y1="120.6" x2="184.4" y2="119.0"><stop stop-color="#7d79de"/><stop offset="1" stop-color="#7471d5"/></linearGradient>
+    <linearGradient id="f12" gradientUnits="userSpaceOnUse" x1="330.3" y1="33.7" x2="226.9" y2="88.5"><stop stop-color="#d2dcff"/><stop offset="1" stop-color="#d1d6ff"/></linearGradient>
+    <linearGradient id="f13" gradientUnits="userSpaceOnUse" x1="270.6" y1="83.4" x2="269.3" y2="104.7"><stop stop-color="#7d78e4"/><stop offset="1" stop-color="#6263cf"/></linearGradient>
+    <linearGradient id="f14" gradientUnits="userSpaceOnUse" x1="233.9" y1="120.8" x2="217.7" y2="114.1"><stop stop-color="#737bbf"/><stop offset="1" stop-color="#7276d9"/></linearGradient>
+    <linearGradient id="f15" gradientUnits="userSpaceOnUse" x1="216.9" y1="61.2" x2="191.1" y2="151.4"><stop stop-color="#d2ceff"/><stop offset="1" stop-color="#bebbff"/></linearGradient>
+    <linearGradient id="f16" gradientUnits="userSpaceOnUse" x1="226.7" y1="132.0" x2="211.3" y2="125.3"><stop stop-color="#6c72cd"/><stop offset="1" stop-color="#7c7ee7"/></linearGradient>
+    <linearGradient id="f17" gradientUnits="userSpaceOnUse" x1="234.7" y1="82.4" x2="185.3" y2="133.4"><stop stop-color="#d2cdff"/><stop offset="1" stop-color="#bbbaff"/></linearGradient>
+    <linearGradient id="f18" gradientUnits="userSpaceOnUse" x1="459.5" y1="432.4" x2="357.3" y2="196.0"><stop stop-color="#5b55d3"/><stop offset="1" stop-color="#7064ff"/></linearGradient>
+    <linearGradient id="f19" gradientUnits="userSpaceOnUse" x1="135.9" y1="239.5" x2="93.9" y2="237.5"><stop stop-color="#5d5ca9"/><stop offset="1" stop-color="#5a5d94"/></linearGradient>
+    <linearGradient id="f20" gradientUnits="userSpaceOnUse" x1="363.8" y1="210.3" x2="451.5" y2="319.2"><stop stop-color="#6d62ff"/><stop offset="1" stop-color="#6760f0"/></linearGradient>
+    <linearGradient id="f21" gradientUnits="userSpaceOnUse" x1="393.3" y1="364.4" x2="274.2" y2="468.6"><stop stop-color="#5145c2"/><stop offset="1" stop-color="#5542ae"/></linearGradient>
+    <linearGradient id="f22" gradientUnits="userSpaceOnUse" x1="394.2" y1="507.1" x2="134.4" y2="379.4"><stop stop-color="#4a43a2"/><stop offset="1" stop-color="#674fc1"/></linearGradient>
+    <linearGradient id="f23" gradientUnits="userSpaceOnUse" x1="127.2" y1="343.4" x2="89.6" y2="340.8"><stop stop-color="#5e5ca7"/><stop offset="1" stop-color="#5a5c95"/></linearGradient>
+    <linearGradient id="f24" gradientUnits="userSpaceOnUse" x1="397.6" y1="134.3" x2="200.9" y2="245.2"><stop stop-color="#ada9ff"/><stop offset="1" stop-color="#724dff"/></linearGradient>
+    <linearGradient id="f25" gradientUnits="userSpaceOnUse" x1="368.8" y1="222.8" x2="311.5" y2="311.5"><stop stop-color="#7358f4"/><stop offset="1" stop-color="#5c42b7"/></linearGradient>
+    <linearGradient id="f26" gradientUnits="userSpaceOnUse" x1="276.7" y1="224.7" x2="255.8" y2="394.2"><stop stop-color="#9788ff"/><stop offset="1" stop-color="#4c379e"/></linearGradient>
+    <linearGradient id="f27" gradientUnits="userSpaceOnUse" x1="203.9" y1="409.1" x2="104.1" y2="164.3"><stop stop-color="#7e5fff"/><stop offset="1" stop-color="#876aff"/></linearGradient>
+    <linearGradient id="f28" gradientUnits="userSpaceOnUse" x1="251.0" y1="170.6" x2="227.1" y2="222.6"><stop stop-color="#8a71ff"/><stop offset="1" stop-color="#876aff"/></linearGradient>
+    <linearGradient id="f32" gradientUnits="userSpaceOnUse" x1="274.9" y1="373.8" x2="264.0" y2="375.9"><stop stop-color="#a13a5d"/><stop offset="1" stop-color="#8e3254"/></linearGradient>
+    <linearGradient id="f33" gradientUnits="userSpaceOnUse" x1="285.1" y1="404.7" x2="279.1" y2="406.6"><stop stop-color="#a5446b"/><stop offset="1" stop-color="#983d70"/></linearGradient>
+    <linearGradient id="f34" gradientUnits="userSpaceOnUse" x1="284.1" y1="268.2" x2="257.1" y2="189.2"><stop stop-color="#de4c50"/><stop offset="1" stop-color="#e062bc"/></linearGradient>
+    <linearGradient id="f35" gradientUnits="userSpaceOnUse" x1="345.4" y1="332.1" x2="340.8" y2="312.3"><stop stop-color="#825650"/><stop offset="1" stop-color="#956248"/></linearGradient>
+    <linearGradient id="f36" gradientUnits="userSpaceOnUse" x1="228.9" y1="287.3" x2="231.4" y2="313.7"><stop stop-color="#d35085"/><stop offset="1" stop-color="#e3628d"/></linearGradient>
+    <linearGradient id="f37" gradientUnits="userSpaceOnUse" x1="374.0" y1="327.1" x2="315.9" y2="280.5"><stop stop-color="#fffffe"/><stop offset="1" stop-color="#fff5d8"/></linearGradient>
+    <linearGradient id="f38" gradientUnits="userSpaceOnUse" x1="313.1" y1="369.3" x2="301.1" y2="367.0"><stop stop-color="#986656"/><stop offset="1" stop-color="#9f6b50"/></linearGradient>
+    <linearGradient id="f39" gradientUnits="userSpaceOnUse" x1="279.1" y1="250.7" x2="251.2" y2="250.5"><stop stop-color="#f15f7b"/><stop offset="1" stop-color="#cc496d"/></linearGradient>
+    <linearGradient id="f40" gradientUnits="userSpaceOnUse" x1="317.4" y1="379.7" x2="259.9" y2="361.2"><stop stop-color="#ec913d"/><stop offset="1" stop-color="#c57237"/></linearGradient>
+    <linearGradient id="f41" gradientUnits="userSpaceOnUse" x1="200.4" y1="295.0" x2="202.5" y2="325.8"><stop stop-color="#cf5391"/><stop offset="1" stop-color="#e364a9"/></linearGradient>
+    <linearGradient id="f42" gradientUnits="userSpaceOnUse" x1="330.7" y1="276.6" x2="252.8" y2="235.8"><stop stop-color="#e79358"/><stop offset="1" stop-color="#fbcb9d"/></linearGradient>
+    <linearGradient id="f43" gradientUnits="userSpaceOnUse" x1="318.9" y1="207.7" x2="263.9" y2="293.7"><stop stop-color="#ffac40"/><stop offset="1" stop-color="#ff9f37"/></linearGradient>
+    <linearGradient id="f44" gradientUnits="userSpaceOnUse" x1="289.4" y1="356.0" x2="196.4" y2="303.4"><stop stop-color="#b96826"/><stop offset="1" stop-color="#c57744"/></linearGradient>
+    <linearGradient id="f45" gradientUnits="userSpaceOnUse" x1="270.0" y1="288.6" x2="207.8" y2="357.6"><stop stop-color="#ffae4b"/><stop offset="1" stop-color="#ffb459"/></linearGradient>
+  </defs>
+  <g stroke-width=".8" stroke-linejoin="round">
+    <path d="M325.4 106.5L314.5 104.7L326.2 192.4Z" fill="url(#f0)" stroke="url(#f0)"/>
+    <path d="M325.4 106.5L326.2 192.4L337.2 195.6Z" fill="url(#f1)" stroke="url(#f1)"/>
+    <path d="M325.4 106.5L337.2 195.6L361.2 192.5Z" fill="url(#f2)" stroke="url(#f2)"/>
+    <path d="M369.5 196.1L354.1 67.7L348.0 88.2Z" fill="url(#f4)" stroke="url(#f4)"/>
+    <path d="M369.5 196.1L348.0 88.2L361.2 192.5Z" fill="url(#f5)" stroke="url(#f5)"/>
+    <path d="M325.4 106.5L361.2 192.5L348.0 88.2Z" fill="url(#f6)" stroke="url(#f6)"/>
+    <path d="M233.3 103.6L325.4 106.5L348.0 88.2Z" fill="url(#f7)" stroke="url(#f7)"/>
+    <path d="M209.5 57.4L200.1 56.3L169.0 190.3Z" fill="url(#f9)" stroke="url(#f9)"/>
+    <path d="M354.1 67.7L229.9 81.9L348.0 88.2Z" fill="url(#f10)" stroke="url(#f10)"/>
+    <path d="M209.5 57.4L169.0 190.3L177.9 193.6Z" fill="url(#f11)" stroke="url(#f11)"/>
+    <path d="M354.1 67.7L209.5 57.4L229.9 81.9Z" fill="url(#f12)" stroke="url(#f12)"/>
+    <path d="M233.3 103.6L348.0 88.2L229.9 81.9Z" fill="url(#f13)" stroke="url(#f13)"/>
+    <path d="M212.3 194.0L233.3 103.6L229.9 81.9Z" fill="url(#f14)" stroke="url(#f14)"/>
+    <path d="M209.5 57.4L177.9 193.6L201.4 190.3Z" fill="url(#f15)" stroke="url(#f15)"/>
+    <path d="M212.3 194.0L229.9 81.9L201.4 190.3Z" fill="url(#f16)" stroke="url(#f16)"/>
+    <path d="M209.5 57.4L201.4 190.3L229.9 81.9Z" fill="url(#f17)" stroke="url(#f17)"/>
+    <path d="M429.2 449.0L418.2 165.7L396.4 367.3Z" fill="url(#f18)" stroke="url(#f18)"/>
+    <path d="M141.3 148.7L124.4 150.4L82.8 424.7Z" fill="url(#f19)" stroke="url(#f19)"/>
+    <path d="M418.2 165.7L381.4 229.7L396.4 367.3Z" fill="url(#f20)" stroke="url(#f20)"/>
+    <path d="M429.2 449.0L396.4 367.3L200.9 388.5Z" fill="url(#f21)" stroke="url(#f21)"/>
+    <path d="M94.5 455.7L429.2 449.0L200.9 388.5Z" fill="url(#f22)" stroke="url(#f22)"/>
+    <path d="M141.3 148.7L82.8 424.7L94.5 455.7Z" fill="url(#f23)" stroke="url(#f23)"/>
+    <path d="M418.2 165.7L141.3 148.7L381.4 229.7Z" fill="url(#f24)" stroke="url(#f24)"/>
+    <path d="M396.4 367.3L381.4 229.7L210.1 215.3Z" fill="url(#f25)" stroke="url(#f25)"/>
+    <path d="M200.9 388.5L396.4 367.3L210.1 215.3Z" fill="url(#f26)" stroke="url(#f26)"/>
+    <path d="M141.3 148.7L94.5 455.7L210.1 215.3Z" fill="url(#f27)" stroke="url(#f27)"/>
+    <path d="M141.3 148.7L210.1 215.3L381.4 229.7Z" fill="url(#f28)" stroke="url(#f28)"/>
+    <path d="M94.5 455.7L200.9 388.5L210.1 215.3Z" fill="#8263ff" stroke="#8263ff"/>
+    <path d="M399.6 298.8L379.7 294.2L301.9 277.6Z" fill="#a574c3" stroke="#a574c3"/>
+    <path d="M399.6 298.8L301.9 277.6L315.8 280.9Z" fill="#c694c8" stroke="#c694c8"/>
+    <path d="M263.6 347.0L253.8 338.6L285.9 427.7Z" fill="url(#f32)" stroke="url(#f32)"/>
+    <path d="M263.6 347.0L285.9 427.7L298.3 443.3Z" fill="url(#f33)" stroke="url(#f33)"/>
+    <path d="M281.0 181.0L269.7 185.5L250.0 284.4Z" fill="url(#f34)" stroke="url(#f34)"/>
+    <path d="M319.4 339.0L399.6 298.8L308.8 323.2Z" fill="url(#f35)" stroke="url(#f35)"/>
+    <path d="M259.6 288.3L250.0 284.4L172.0 322.4Z" fill="url(#f36)" stroke="url(#f36)"/>
+    <path d="M399.6 298.8L315.8 280.9L308.8 323.2Z" fill="url(#f37)" stroke="url(#f37)"/>
+    <path d="M298.3 443.3L319.4 339.0L308.8 323.2Z" fill="url(#f38)" stroke="url(#f38)"/>
+    <path d="M281.0 181.0L250.0 284.4L259.6 288.3Z" fill="url(#f39)" stroke="url(#f39)"/>
+    <path d="M263.6 347.0L298.3 443.3L308.8 323.2Z" fill="url(#f40)" stroke="url(#f40)"/>
+    <path d="M259.6 288.3L172.0 322.4L175.1 329.6Z" fill="url(#f41)" stroke="url(#f41)"/>
+    <path d="M315.8 280.9L281.0 181.0L308.8 323.2Z" fill="url(#f42)" stroke="url(#f42)"/>
+    <path d="M281.0 181.0L259.6 288.3L308.8 323.2Z" fill="url(#f43)" stroke="url(#f43)"/>
+    <path d="M175.1 329.6L263.6 347.0L308.8 323.2Z" fill="url(#f44)" stroke="url(#f44)"/>
+    <path d="M259.6 288.3L175.1 329.6L308.8 323.2Z" fill="url(#f45)" stroke="url(#f45)"/>
+  </g>
+</svg>

@@ -57,6 +57,8 @@ const config = defineVersionedConfig(
     },
 
     themeConfig: {
+      logo: '/logo.svg',
+
       // Client-side full-text search — no external service, the analogue of Material's search plugin.
       search: {
         provider: 'local',
